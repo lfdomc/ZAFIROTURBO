@@ -221,6 +221,23 @@
         "fuente": "enlace de Google Maps del equipo (pin del condominio Mar a Mar Caletas)",
         "verificado": false
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.824781,
+          10.252405
+        ]
+      },
+      "properties": {
+        "property_id": "casa-armonia",
+        "name": "Casa Armonía - Hacienda Pinilla",
+        "zone": "Guanacaste · Hacienda Pinilla",
+        "fuente": "pin exacto de Google Maps dado por Luis (2026-12-19)",
+        "verificado": true
+      }
     }
   ]
 }

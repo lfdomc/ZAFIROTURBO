@@ -407,6 +407,17 @@
       "whatsapp": "NO",
       "app": "NO",
       "propertyId": "mar-a-mar-caletas"
+    },
+    {
+      "property": "Casa Armonía - Hacienda Pinilla",
+      "unit": "Casa Armonía",
+      "pax": "8",
+      "parqueo": "Garaje para 2 carros con portón automático",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "casa-armonia"
     }
   ],
   "properties": [
@@ -3456,6 +3467,150 @@
           "Cámaras de seguridad en el exterior",
           "Llegada autónoma con cerradura con teclado"
         ]
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "casa-armonia",
+      "name": "Casa Armonía - Hacienda Pinilla",
+      "zone": "Guanacaste · Hacienda Pinilla (Pinilla)",
+      "group": "guanacaste",
+      "owner": "—",
+      "rules": [],
+      "units": [
+        {
+          "id": "armonia",
+          "num": "",
+          "pax": "8",
+          "name": "Casa Armonía",
+          "extra": [
+            [
+              "Distribución",
+              "4 habitaciones, 6 camas, 5.5 baños"
+            ],
+            [
+              "WiFi",
+              "Brisas 58 / Foresi2022"
+            ],
+            [
+              "Lockbox",
+              "1258"
+            ],
+            [
+              "Nombre Airbnb",
+              "Casa Armonía · Villa 4 hab. con piscina en Pinilla"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Dormitorio 1: cama king, baño privado",
+            "Dormitorio 2: cama queen, baño privado",
+            "Dormitorio 3: dos camas, baño privado",
+            "Dormitorio 4: dos camas, baño privado",
+            "Baño completo en la terraza y medio baño de visitas junto a la entrada (5.5 baños en total)"
+          ],
+          "correo": "NO",
+          "parqueo": "Garaje para 2 carros con portón automático",
+          "whatsapp": "NO",
+          "app": "NO",
+          "checkin": [
+            {
+              "id": "armonia-ingreso",
+              "title": "Check In Casa Armonía – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Casa Armonía, Hacienda Pinilla.\n\n📍 Dirección: https://goo.gl/maps/bsmNdRkzp6AKdq2AA\n\n🔑 Caja de llaves (lockbox): código 1258\n🅿️ Parqueo: garaje para 2 carros con portón automático\n\n📶 Wi-Fi: Brisas 58 / Contraseña: Foresi2022\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "",
+            "beds": 6,
+            "title": "Casa Armonía · Villa 4 hab. con piscina en Pinilla",
+            "guests": 8,
+            "images": [
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1821099943852324724/original/89bdf06d-b3e0-4171-ab97-550ec9e2eb93.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1821099943852324724/original/29f31c89-9b1b-4b6d-a232-86216e776653.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1821099943852324724/original/76ea2cc7-fef4-4006-83cb-eeb7d44bbdb5.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1821099943852324724/original/f8e37f2b-a9fe-4e01-b5a2-f2c6d6b27db5.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1821099943852324724/original/24c99aaf-6f83-439c-bb82-ef600aa13d6c.jpeg"
+            ],
+            "bedrooms": 4,
+            "airbnbUrl": "https://www.airbnb.co.cr/rooms/1821099943852324724",
+            "bathrooms": 5.5,
+            "airbnbTitle": "Casa Armonía · Villa 4 hab. con piscina en Pinilla",
+            "description": "Casa Armonía es una casa de cuatro dormitorios dentro de Hacienda Pinilla, pensada para familias y grupos de amigos que quieren espacio. Cada dormitorio tiene su propio baño. Afuera: piscina privada, terraza con comedor, parrilla y ducha al aire libre. Aire acondicionado, wifi y parqueo gratis. Las mascotas son bienvenidas. Las playas de Pinilla quedan a pocos minutos en carro, y nuestro equipo local cuida la casa durante toda tu estadía."
+          },
+          "enlaces": {
+            "googleMaps": "https://goo.gl/maps/bsmNdRkzp6AKdq2AA",
+            "waze": "https://waze.com/ul?ll=10.252405,-85.824781&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-tamarindo"
+          }
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Puertas",
+          "Caja de llaves (lockbox), llegada autónoma"
+        ],
+        [
+          "Parqueos",
+          "Garaje para 2 carros con portón automático"
+        ],
+        [
+          "Capacidad",
+          "Hasta 8 personas, sin excepción"
+        ],
+        [
+          "Mascotas",
+          "Bienvenidas (avisar al reservar)"
+        ],
+        [
+          "Piscina",
+          "Privada de la casa"
+        ],
+        [
+          "Beach Club",
+          "No incluido con esta casa"
+        ],
+        [
+          "Servicios opcionales",
+          "Cocinera privada con costo adicional (pedir con anticipación)"
+        ],
+        [
+          "Zona",
+          "Hacienda Pinilla, condominio cerrado con entrada controlada. La casa no tiene vista al mar; las playas de Pinilla quedan a pocos minutos en carro."
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "Capacidad máxima de 8 personas, sin excepción.",
+          "Mascotas bienvenidas: avisar al reservar.",
+          "El acceso al Beach Club de Hacienda Pinilla no está incluido con esta casa."
+        ],
+        "nearby": [],
+        "amenities": [
+          "Piscina privada",
+          "Rancho techado con parrilla, mesa para ocho y ducha exterior",
+          "Aire acondicionado en todos los dormitorios",
+          "WiFi",
+          "Zona de trabajo",
+          "Cocina equipada (lavavajillas, horno, microondas)",
+          "Garaje para 2 carros con portón automático",
+          "Televisión",
+          "Lavadora y secadora",
+          "Se permiten mascotas"
+        ]
+      },
+      "requisitosCheckIn": {
+        "resumen": "Hacienda Pinilla pide códigos QR para entrar: tenerlos listos y enviarlos al huésped antes de su llegada, cubriendo todos los días de la estadía.",
+        "detalle": "Hacienda Pinilla es un condominio cerrado con entrada controlada y la seguridad pide códigos QR."
       },
       "camposPersonalizados": {}
     }
