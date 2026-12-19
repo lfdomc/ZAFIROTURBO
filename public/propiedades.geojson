@@ -125,16 +125,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -84.620826888391,
-          9.6045936308635
+          -84.61569499281737,
+          9.605921227469903
         ]
       },
       "properties": {
         "property_id": "praia",
         "name": "Casa Praia",
         "zone": "Jacó",
-        "fuente": "propiedades.json (unidad praia43; praia40/38 difieren ~500 m)",
-        "verificado": false
+        "fuente": "ubicación exacta dada por Luis (2026-12-19)",
+        "verificado": true
       }
     },
     {
