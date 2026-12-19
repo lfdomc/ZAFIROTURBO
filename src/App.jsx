@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useContext, createContext } from "react";
 import { createPortal } from "react-dom";
-import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
 import DATA from "./propiedades.json";
 import MapaView from "./MapaView.jsx";
 import logoSofia from "./assets/logo-sofia.png";
@@ -464,25 +464,49 @@ function GuiaDigitalCard({ guia }) {
   );
 }
 
-// Enlaces del anuncio: Airbnb y ficha Zafiro. Si falta alguno, se marca en rojo.
+// Enlaces de la unidad como botones. Cada botón es {etiqueta, url, icono, estilo}.
+// Si no hay url se muestra una pastilla roja punteada "Falta" (nunca se oculta),
+// para que se vea de un vistazo qué dato falta cargar. Para sumar otro enlace
+// (Google Maps, Waze, Localbird…) basta con agregarlo a la lista `botones`.
+function BotonEnlace({ etiqueta, url, Icono, gradiente }) {
+  if (!url) {
+    return (
+      <div
+        role="status"
+        aria-label={`Falta el link: ${etiqueta}`}
+        className="inline-flex items-center gap-2 min-h-10 px-3.5 rounded-full border border-dashed border-red-400 bg-red-500/10 text-red-500 text-sm font-semibold"
+      >
+        <TriangleAlert size={15} />
+        <span>{etiqueta}</span>
+        <span className="text-[11px] font-bold uppercase tracking-wide bg-red-500 text-white rounded-full px-2 py-0.5">Falta</span>
+      </div>
+    );
+  }
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className={`group inline-flex items-center gap-2 min-h-10 px-4 rounded-full text-white text-sm font-semibold shadow-md shadow-black/20 transition duration-150 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
+    >
+      <Icono size={16} className="shrink-0" />
+      <span>{etiqueta}</span>
+      <ExternalLink size={14} className="shrink-0 opacity-70 transition-opacity group-hover:opacity-100" />
+    </a>
+  );
+}
+
 function EnlacesAnuncio({ listing }) {
   const airbnb = (listing && listing.airbnbUrl) || "";
   const urlGeneral = (listing && listing.url) || "";
   const zafiro = urlGeneral && !/airbnb\./i.test(urlGeneral) ? urlGeneral : "";
-  const fila = (etiqueta, url, color) =>
-    url ? (
-      <a href={url} target="_blank" rel="noreferrer" className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm font-semibold break-all ${color}`}>
-        <span>{etiqueta}</span><span>↗</span>
-      </a>
-    ) : (
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm font-bold text-red-700">
-        <span>{etiqueta}</span><span>⚠ FALTA</span>
-      </div>
-    );
+  const botones = [
+    { etiqueta: "Airbnb", url: airbnb, Icono: Home, gradiente: "bg-gradient-to-r from-[#ff5a5f] to-[#d9264f]" },
+    { etiqueta: "Zafiro PM", url: zafiro, Icono: Sparkles, gradiente: "bg-gradient-to-r from-[#2f6fed] to-[#1e3a8a]" },
+  ];
   return (
-    <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
-      {fila("Anuncio en Airbnb", airbnb, "bg-transparent border-rose-400 text-rose-500")}
-      {fila("Ficha en Zafiro PM", zafiro, "bg-transparent border-blue-400 text-blue-500")}
+    <div className="mt-3 flex flex-wrap gap-2">
+      {botones.map((b) => <BotonEnlace key={b.etiqueta} {...b} />)}
     </div>
   );
 }
