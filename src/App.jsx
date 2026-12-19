@@ -605,9 +605,11 @@ function PropertyView({ property }) {
           </div>
           <p className="text-sm text-slate-500"><Highlight text={property.zone} />{property.owner && property.owner !== "—" ? <> · Dueño: <Highlight text={property.owner} /></> : ""}</p>
         </div>
-        <div className="w-full lg:w-72 shrink-0">
-          <MiniMapa key={property.id} propertyId={property.id} />
-        </div>
+        {!property.requisitosCheckIn && (
+          <div className="w-full lg:w-72 shrink-0">
+            <MiniMapa key={property.id} propertyId={property.id} />
+          </div>
+        )}
       </div>
 
       {property.note && (
@@ -617,24 +619,31 @@ function PropertyView({ property }) {
       )}
 
       {property.requisitosCheckIn && (
-        <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4">
-          <p className="text-xs font-bold text-amber-500 uppercase tracking-wide mb-1.5 flex items-center gap-1.5">
-            ⚠️ Requisitos para el Check-In
-          </p>
-          <p className="text-sm font-semibold text-white"><Highlight text={property.requisitosCheckIn.resumen} /></p>
-          {property.requisitosCheckIn.detalle && (
-            <p className="text-sm text-white/90 mt-1"><Highlight text={property.requisitosCheckIn.detalle} /></p>
-          )}
-          {property.requisitosCheckIn.link && (
-            <a
-              href={property.requisitosCheckIn.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block mt-2 text-sm font-semibold text-white underline"
-            >
-              {property.requisitosCheckIn.linkLabel || "Abrir enlace"} →
-            </a>
-          )}
+        <div className="flex flex-col lg:flex-row lg:items-stretch gap-3 lg:gap-5">
+          <div className="min-w-0 flex-1">
+            <div className="h-full rounded-2xl border-2 border-amber-300 bg-amber-50 p-4">
+              <p className="text-xs font-bold text-amber-500 uppercase tracking-wide mb-1.5 flex items-center gap-1.5">
+                ⚠️ Requisitos para el Check-In
+              </p>
+              <p className="text-sm font-semibold text-white"><Highlight text={property.requisitosCheckIn.resumen} /></p>
+              {property.requisitosCheckIn.detalle && (
+                <p className="text-sm text-white/90 mt-1"><Highlight text={property.requisitosCheckIn.detalle} /></p>
+              )}
+              {property.requisitosCheckIn.link && (
+                <a
+                  href={property.requisitosCheckIn.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-2 text-sm font-semibold text-white underline"
+                >
+                  {property.requisitosCheckIn.linkLabel || "Abrir enlace"} →
+                </a>
+              )}
+            </div>
+          </div>
+          <div className="w-full lg:w-80 shrink-0">
+            <MiniMapa key={property.id} propertyId={property.id} />
+          </div>
         </div>
       )}
 
@@ -659,7 +668,7 @@ function PropertyView({ property }) {
       {property.units && property.units.length > 0 && (
         <div className="space-y-2 min-w-0">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Unidades</p>
-          <div className="grid gap-3 lg:grid-cols-2 min-w-0">
+          <div className={`grid gap-3 min-w-0 ${property.units.length > 1 ? "lg:grid-cols-2" : ""}`}>
             {property.units.map((u) => <UnitCard key={u.id} unit={u} />)}
           </div>
         </div>

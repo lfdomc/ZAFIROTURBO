@@ -179,8 +179,8 @@ export function MiniMapa({ propertyId }) {
   }
   const [lng, lat] = feature.geometry.coordinates;
   return (
-    <div className="space-y-1">
-      <div ref={divRef} className="w-full rounded-xl border border-slate-200 overflow-hidden h-40 lg:h-44" />
+    <div className="flex flex-col gap-1 h-full">
+      <div ref={divRef} className="w-full flex-1 rounded-xl border border-slate-200 overflow-hidden min-h-40" />
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
         target="_blank"
