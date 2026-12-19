@@ -7,7 +7,7 @@
    cada componente.
    ============================================================================ */
 
-body { background: #0b1220; }
+body { background: #4f5662; }
 
 .bg-white { background-color: #131c2e !important; }
 .bg-slate-50 { background-color: #0b1220 !important; }
@@ -39,6 +39,19 @@ body { background: #0b1220; }
 .bg-amber-50, .bg-yellow-50 { background-color: #2a2311 !important; }
 .text-amber-700, .text-amber-800, .text-amber-900, .text-yellow-700, .text-yellow-800 { color: #ffffff !important; }
 
+/* Fondo de la página: gris medio. Las tarjetas (.bg-white) siguen oscuras,
+   así que el texto que va DIRECTO sobre el gris se aclara para mantener
+   contraste, y el que va dentro de una tarjeta conserva su tono. */
+.sofia-fondo { background-color: #4f5662 !important; }
+.sofia-fondo .text-slate-600 { color: #e3e8f2 !important; }
+.sofia-fondo .text-slate-500, .sofia-fondo .text-slate-400 { color: #d0d8e8 !important; }
+.sofia-fondo .bg-white .text-slate-600, .sofia-fondo .bg-slate-100 .text-slate-600 { color: #b7c2d6 !important; }
+.sofia-fondo .bg-white .text-slate-500, .sofia-fondo .bg-white .text-slate-400,
+.sofia-fondo .bg-slate-100 .text-slate-500, .sofia-fondo .bg-slate-100 .text-slate-400 { color: #8291ab !important; }
+
+/* Mapas (Leaflet): que sus capas no pasen por encima del encabezado fijo */
+.leaflet-container { z-index: 0; }
+
 input, textarea, select {
   background-color: #1a2438 !important;
   color: #e5eaf3 !important;
@@ -47,7 +60,7 @@ input, textarea, select {
 input::placeholder, textarea::placeholder { color: #5b6b8a !important; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #0b1220; }
+::-webkit-scrollbar-track { background: #4f5662; }
 ::-webkit-scrollbar-thumb { background: #253150; border-radius: 6px; }
 
 /* (Se quitó la animación "aparecer al entrar en pantalla" — dejaba

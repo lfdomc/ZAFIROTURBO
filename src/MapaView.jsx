@@ -8,7 +8,7 @@ import DATA from "./propiedades.json";
 // Mapa de propiedades. Las coordenadas viven en src/propiedades.geojson
 // (FeatureCollection de Points, orden GeoJSON: [lng, lat]).
 // verificado:false = coordenada tomada del enlace "cómo llegar" (aproximada).
-export default function MapaView({ onOpenProperty }) {
+export default function MapaView({ onOpenProperty, compacto = false }) {
   const divRef = useRef(null);
   const mapRef = useRef(null);
 
@@ -54,6 +54,14 @@ export default function MapaView({ onOpenProperty }) {
       a.rel = "noopener noreferrer";
       a.textContent = "Abrir en Google Maps";
       cont.append(t, z, a);
+      if (onOpenProperty) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "Abrir propiedad →";
+        b.style.cssText = "display:block;margin-top:6px;font-weight:600;color:#c2431f;cursor:pointer;background:none;border:0;padding:0";
+        b.addEventListener("click", () => onOpenProperty(p.property_id));
+        cont.append(b);
+      }
       marker.bindPopup(cont);
     });
     if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
@@ -63,13 +71,45 @@ export default function MapaView({ onOpenProperty }) {
       map.remove();
       mapRef.current = null;
     };
-  }, [features]);
+  }, [features, onOpenProperty]);
 
   function irA(f) {
     const map = mapRef.current;
     if (!map) return;
     const [lng, lat] = f.geometry.coordinates;
     map.setView([lat, lng], 15);
+  }
+
+  const mapa = (
+    <div
+      ref={divRef}
+      className="w-full rounded-xl border border-slate-200 overflow-hidden"
+      style={{ height: compacto ? "clamp(280px, 46vh, 460px)" : "60vh", minHeight: 280 }}
+    />
+  );
+
+  const avisoSinCoords = sinCoordenadas.length > 0 && (
+    <p className="text-xs text-slate-500">
+      Sin coordenadas todavía: {sinCoordenadas.map((p) => p.nombre || p.name || p.id).join(", ")}.
+    </p>
+  );
+
+  if (compacto) {
+    return (
+      <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <p className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <MapPin size={16} /> Mapa de propiedades
+          </p>
+          <p className="text-xs text-slate-500 flex items-center gap-3">
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#1e3a8a] border border-white" /> aproximada</span>
+            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#16a34a] border border-white" /> verificada</span>
+          </p>
+        </div>
+        {mapa}
+        {avisoSinCoords}
+      </div>
+    );
   }
 
   return (
@@ -82,7 +122,7 @@ export default function MapaView({ onOpenProperty }) {
           Azul = ubicación aproximada (del enlace de cómo llegar). Verde = verificada.
         </p>
       </div>
-      <div ref={divRef} className="w-full rounded-xl border border-slate-200 overflow-hidden" style={{ height: "60vh", minHeight: 320 }} />
+      {mapa}
       <div className="grid gap-2 sm:grid-cols-2">
         {features.map((f) => (
           <div key={f.properties.property_id} className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2">
@@ -96,11 +136,59 @@ export default function MapaView({ onOpenProperty }) {
           </div>
         ))}
       </div>
-      {sinCoordenadas.length > 0 && (
-        <p className="text-xs text-slate-500">
-          Sin coordenadas todavía: {sinCoordenadas.map((p) => p.nombre || p.name || p.id).join(", ")}.
-        </p>
-      )}
+      {avisoSinCoords}
+    </div>
+  );
+}
+
+// Mapa pequeño de UNA propiedad (se muestra al costado del encabezado de cada propiedad).
+export function MiniMapa({ propertyId }) {
+  const divRef = useRef(null);
+  const feature = useMemo(
+    () => (GEO.features || []).find((f) => f.geometry && f.geometry.type === "Point" && f.properties.property_id === propertyId),
+    [propertyId]
+  );
+
+  useEffect(() => {
+    if (!divRef.current || !feature) return;
+    const [lng, lat] = feature.geometry.coordinates;
+    const map = L.map(divRef.current, {
+      zoomControl: true,
+      scrollWheelZoom: false,
+      dragging: !L.Browser.mobile,
+      touchZoom: true,
+      attributionControl: false,
+    }).setView([lat, lng], 14);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+    L.circleMarker([lat, lng], {
+      radius: 10,
+      color: "#ffffff",
+      weight: 2,
+      fillColor: feature.properties.verificado ? "#16a34a" : "#1e3a8a",
+      fillOpacity: 0.95,
+    }).addTo(map);
+    return () => map.remove();
+  }, [feature]);
+
+  if (!feature) {
+    return (
+      <div className="rounded-xl border border-dashed border-slate-300 px-3 py-6 text-center text-xs text-slate-500">
+        Sin coordenadas todavía
+      </div>
+    );
+  }
+  const [lng, lat] = feature.geometry.coordinates;
+  return (
+    <div className="space-y-1">
+      <div ref={divRef} className="w-full rounded-xl border border-slate-200 overflow-hidden h-40 lg:h-44" />
+      <a
+        href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block text-center text-xs font-semibold text-blue-700"
+      >
+        {feature.properties.verificado ? "Abrir en Google Maps" : "Abrir en Google Maps · ubicación aproximada"}
+      </a>
     </div>
   );
 }

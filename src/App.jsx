@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useContext, createContext } from "
 import { createPortal } from "react-dom";
 import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
 import DATA from "./propiedades.json";
-import MapaView from "./MapaView.jsx";
+import MapaView, { MiniMapa } from "./MapaView.jsx";
 import logoSofia from "./assets/logo-sofia.png";
 
 // Blindaje: normaliza DATA una sola vez acá, para que todos los usos de
@@ -592,17 +592,22 @@ function PropertyView({ property }) {
   const gm = GROUP_META[property.group];
   return (
     <div className="space-y-4">
-      <div>
-        <div className="flex items-center gap-2 flex-wrap">
-          <h2 className="text-xl font-bold text-slate-900"><Highlight text={property.name} /></h2>
-          {gm && (
-            <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full ${gm.badgeBg} ${gm.badgeText}`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${gm.dot}`} />
-              {gm.label}
-            </span>
-          )}
+      <div className="flex flex-col lg:flex-row lg:items-start gap-3 lg:gap-5">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className="text-xl font-bold text-slate-900"><Highlight text={property.name} /></h2>
+            {gm && (
+              <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full ${gm.badgeBg} ${gm.badgeText}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${gm.dot}`} />
+                {gm.label}
+              </span>
+            )}
+          </div>
+          <p className="text-sm text-slate-500"><Highlight text={property.zone} />{property.owner && property.owner !== "—" ? <> · Dueño: <Highlight text={property.owner} /></> : ""}</p>
         </div>
-        <p className="text-sm text-slate-500"><Highlight text={property.zone} />{property.owner && property.owner !== "—" ? <> · Dueño: <Highlight text={property.owner} /></> : ""}</p>
+        <div className="w-full lg:w-72 shrink-0">
+          <MiniMapa key={property.id} propertyId={property.id} />
+        </div>
       </div>
 
       {property.note && (
@@ -1221,6 +1226,8 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
         <h2 className="text-xl font-bold text-slate-900">Inicio</h2>
         <p className="text-sm text-slate-500">Información general y acceso rápido a cada propiedad</p>
       </div>
+
+      <MapaView compacto onOpenProperty={onOpenProperty} />
 
       <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
@@ -3616,7 +3623,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full bg-slate-50 pb-10">
+    <div className="sofia-fondo min-h-screen w-full max-w-full bg-slate-50 pb-10">
       <TelegramFloat />
       {/* Header */}
       <div className="sticky top-0 z-20 bg-white border-b border-slate-200 shadow-sm">
