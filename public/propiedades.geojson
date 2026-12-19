@@ -153,6 +153,57 @@
         "fuente": "link de Google Maps que pasó Luis (19-dic-2026)",
         "verificado": true
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.1161048,
+          9.9428069
+        ]
+      },
+      "properties": {
+        "property_id": "qbo",
+        "name": "Qbo Skyhomes",
+        "zone": "San José · Rohrmoser",
+        "fuente": "enlace de Google Maps del equipo (pin del lugar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.0658188,
+          9.9328266
+        ]
+      },
+      "properties": {
+        "property_id": "urban-escalante",
+        "name": "Urban Escalante",
+        "zone": "San José · Barrio Escalante",
+        "fuente": "enlace de Google Maps del equipo (pin del lugar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.6366656,
+          9.7123565
+        ]
+      },
+      "properties": {
+        "property_id": "villa-verde",
+        "name": "Villa Verde - Oasis",
+        "zone": "Herradura · Quebrada Ganado",
+        "fuente": "enlace de Google Maps del equipo (pin del lugar)",
+        "verificado": false
+      }
     }
   ]
 }
