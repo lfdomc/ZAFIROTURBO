@@ -396,6 +396,17 @@
       "whatsapp": "NO",
       "app": "NO",
       "propertyId": "villa-verde"
+    },
+    {
+      "property": "Casa Mar a Mar Caletas",
+      "unit": "Mar a Mar 703B (703B)",
+      "pax": "6",
+      "parqueo": "Gratis en las instalaciones",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "mar-a-mar-caletas"
     }
   ],
   "properties": [
@@ -3326,6 +3337,125 @@
       "requisitosCheckIn": {
         "detalle": "Confirmar también el ingreso en la app ADITUM para que la caseta lo tenga habilitado.",
         "resumen": "Enviar los datos del huésped por WhatsApp a la caseta de seguridad, y crear el ingreso en la app ADITUM."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "mar-a-mar-caletas",
+      "name": "Casa Mar a Mar Caletas",
+      "zone": "Jacó · Tárcoles (Mar a Mar Caletas)",
+      "group": "jaco",
+      "owner": "—",
+      "rules": [],
+      "units": [
+        {
+          "id": "mar-a-mar-703b",
+          "num": "703B",
+          "pax": "6",
+          "name": "Mar a Mar 703B",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, 3 camas, 2 baños"
+            ],
+            [
+              "WiFi",
+              "703-B-5G / Puravida703"
+            ],
+            [
+              "KeyPad",
+              "18722540"
+            ],
+            [
+              "Nombre Airbnb",
+              "Vista al mar en Mar a Mar Caletas · 2 hab. para 6"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "2 habitaciones",
+            "3 camas",
+            "2 baños"
+          ],
+          "correo": "NO",
+          "parqueo": "Gratis en las instalaciones",
+          "whatsapp": "NO",
+          "app": "NO",
+          "checkin": [
+            {
+              "id": "mar-a-mar-ingreso",
+              "title": "Check In Casa Mar a Mar Caletas – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Casa Mar a Mar Caletas (703B), Tárcoles.\n\n📍 Dirección: https://maps.app.goo.gl/7NfmUNbZyKs8S9aN7\n\n🚪 Código del keypad: 18722540\n\n📶 Wi-Fi: 703-B-5G / Contraseña: Puravida703\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "",
+            "beds": 3,
+            "title": "Vista al mar en Mar a Mar Caletas · 2 hab. para 6",
+            "guests": 6,
+            "images": [
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/a0d72866-5562-4c18-a7d1-b557d6db29b9.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/930557f1-8ac2-4211-8101-949537dd0d50.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/0897ea2e-bad4-4dbb-8230-fe02eba62e1a.jpeg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.co.cr/rooms/1835731293629947402",
+            "bathrooms": 2,
+            "airbnbTitle": "Vista al mar en Mar a Mar Caletas · 2 hab. para 6",
+            "description": "Despertá con el Pacífico al fondo, detrás de un tramo de verde. Dos habitaciones, dos baños y 120 m² para hasta 6 personas, con aire acondicionado, cocina equipada, lavadora y secadora, wifi y un escritorio para los días de trabajo. El condominio Mar a Mar Caletas suma piscina tipo resort, jacuzzis, gimnasio y rancho de hamacas. Una base tranquila para una familia o un grupo de amigos. Llegada autónoma con cerradura inteligente, parqueo gratis y Zafiro pendiente de vos durante toda tu estadía."
+          },
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/7NfmUNbZyKs8S9aN7",
+            "waze": "https://waze.com/ul?ll=9.6886086,-84.6476613&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-jaco"
+          }
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Puertas",
+          "Cerradura con teclado (llegada autónoma)"
+        ],
+        [
+          "Parqueos",
+          "Gratis en las instalaciones"
+        ],
+        [
+          "Condominio",
+          "Mar a Mar Caletas, condominio cerrado: piscina tipo resort, jacuzzis, gimnasio y rancho de hamacas"
+        ],
+        [
+          "Zona",
+          "Tárcoles, costa del Pacífico central. Jacó y Herradura (restaurantes, supermercados y tiendas) a pocos minutos en carro; Parque Nacional Carara cerca."
+        ]
+      ],
+      "publicInfo": {
+        "rules": [],
+        "nearby": [],
+        "amenities": [
+          "Cocina equipada",
+          "WiFi",
+          "Aire acondicionado",
+          "Piscina tipo resort (condominio)",
+          "Jacuzzis (condominio)",
+          "Gimnasio (condominio)",
+          "Parqueo gratis en las instalaciones",
+          "Televisión",
+          "Lavadora y secadora",
+          "Cargador para vehículos eléctricos",
+          "Escritorio de trabajo",
+          "Cámaras de seguridad en el exterior",
+          "Llegada autónoma con cerradura con teclado"
+        ]
       },
       "camposPersonalizados": {}
     }

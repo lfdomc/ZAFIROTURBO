@@ -204,6 +204,23 @@
         "fuente": "enlace de Google Maps del equipo (pin del lugar)",
         "verificado": false
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.6476613,
+          9.6886086
+        ]
+      },
+      "properties": {
+        "property_id": "mar-a-mar-caletas",
+        "name": "Casa Mar a Mar Caletas",
+        "zone": "Jacó · Tárcoles",
+        "fuente": "enlace de Google Maps del equipo (pin del condominio Mar a Mar Caletas)",
+        "verificado": false
+      }
     }
   ]
 }
