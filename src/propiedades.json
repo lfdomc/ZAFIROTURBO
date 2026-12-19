@@ -411,7 +411,12 @@
             "nota": "Guía digital de esta unidad. La dirección en la guía dice \"Playa Hermosa\" aunque la propiedad es en Herradura — posible error de la plantilla, no de la ubicación real.",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.6645545,-84.6353114"
           },
-          "destacadosMarketing": "Villa Palma Real & Beach Resort es una exclusiva comunidad vacacional y residencial ubicada en Playa Jacó, a solo 5 minutos caminando del mar y del centro comercial. El concepto combina la privacidad y amplitud de residencias completamente equipadas con el estilo de vida de un resort de playa: piscinas tropicales, gimnasio con aire acondicionado, áreas de BBQ, parque infantil y seguridad privada 24/7.\n\nEs una propiedad versátil diseñada tanto para familias y grupos que buscan descanso sin complicaciones, como para profesionales en teletrabajo que requieren conectividad de fibra óptica de alta velocidad (200 Mbps) en un ambiente seguro, tranquilo y pet-friendly.\n\nUbicación Estratégica: Cerca de la acción de Jacó (restaurantes, supermercados como Automercado, tours de surf y aventura), pero ubicada en un entorno residencial pacífico con estricto horario de silencio nocturno.\n\nConfort y Equipamiento Completo: Llegada autónoma con cerradura digital, aire acondicionado garantizado en toda la propiedad, agua caliente solar y cocina de primer nivel."
+          "destacadosMarketing": "Villa Palma Real & Beach Resort es una exclusiva comunidad vacacional y residencial ubicada en Playa Jacó, a solo 5 minutos caminando del mar y del centro comercial. El concepto combina la privacidad y amplitud de residencias completamente equipadas con el estilo de vida de un resort de playa: piscinas tropicales, gimnasio con aire acondicionado, áreas de BBQ, parque infantil y seguridad privada 24/7.\n\nEs una propiedad versátil diseñada tanto para familias y grupos que buscan descanso sin complicaciones, como para profesionales en teletrabajo que requieren conectividad de fibra óptica de alta velocidad (200 Mbps) en un ambiente seguro, tranquilo y pet-friendly.\n\nUbicación Estratégica: Cerca de la acción de Jacó (restaurantes, supermercados como Automercado, tours de surf y aventura), pero ubicada en un entorno residencial pacífico con estricto horario de silencio nocturno.\n\nConfort y Equipamiento Completo: Llegada autónoma con cerradura digital, aire acondicionado garantizado en toda la propiedad, agua caliente solar y cocina de primer nivel.",
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=9.6645545,-84.6353114",
+            "waze": "https://waze.com/ul?ll=9.6645545,-84.6353114&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -626,7 +631,12 @@
               "title": "Check In Barca 5 – Datos de ingreso (Español)",
               "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Casa Mística (Barca 5), Playa Hermosa.\n\n📍 Dirección: https://maps.google.com/maps?daddr=9.5627822318555,-84.576035575269\n\n🛂 Al llegar, preséntate en la caseta de seguridad e indica que vas a la casa Barca 5.\n\n🚪 Código del keypad: 74742\n🅿️ Parqueo: espacio #5 (asignado a la casa)\n\n📶 Wi-Fi: TicoPassCasa5ONU / Contraseña: Jose2024$\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
-          ]
+          ],
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=9.5627822318555,-84.576035575269",
+            "waze": "https://waze.com/ul?ll=9.5627822318555,-84.576035575269&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -820,7 +830,12 @@
               "title": "Check In Casa Providencia – Datos de ingreso (Español)",
               "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Hacienda Pinilla, casa 97.\n\n📍 Dirección: https://maps.app.goo.gl/RsatJocHoAS4vyho6\n\n🚪 Código de puerta: 0097\n\n📶 Wi-Fi: Reserva97 / Contraseña: Reserva97$\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
-          ]
+          ],
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/RsatJocHoAS4vyho6",
+            "waze": "https://waze.com/ul?ll=10.250222,-85.839389&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -1012,7 +1027,12 @@
               "title": "Check In Palma Real – Datos de ingreso (Español)",
               "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Lagos de Palma Real, casa 241 (Hacienda Pinilla).\n\n📍 Dirección: https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922\n\n🔑 Código de la caja de llaves: #4102\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi: LPR 241 (4102) / Contraseña: PinillaLagos241\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
-          ]
+          ],
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922",
+            "waze": "https://waze.com/ul?ll=10.252623753755,-85.850157275922&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -1158,6 +1178,11 @@
             "bedrooms": 2,
             "bathrooms": 1,
             "description": "Finca familiar en las montañas cerca de Santa Ana, con huerta, árboles frutales, cabras, un burrito y gallinas. Arquitectura moderna con fachada oscura, terrazas panorámicas, horno de pizza y senderos privados. Ideal para desconectar en familia con vistas espectaculares."
+          },
+          "enlaces": {
+            "googleMaps": "",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
           }
         }
       ],
@@ -1282,7 +1307,12 @@
             "nota": "Guía digital confirmada como link fijo de esta propiedad (Zafiro confirmó que Místico usa el mismo patrón). Check-out confirmado: 11:00 AM.",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.5620728020015,-84.582859615869"
           },
-          "destacadosMarketing": "Hermosa Palms Casa 23A  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó."
+          "destacadosMarketing": "Hermosa Palms Casa 23A  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó.",
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=9.5620728020015,-84.582859615869",
+            "waze": "https://waze.com/ul?ll=9.5620728020015,-84.582859615869&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "u23b",
@@ -1343,7 +1373,12 @@
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/864a35b9-67f5-4740-bdcf-8a2f62605aa6"
           },
-          "destacadosMarketing": "Hermosa Palms Casa 23B  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó."
+          "destacadosMarketing": "Hermosa Palms Casa 23B  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó.",
+          "enlaces": {
+            "googleMaps": "",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -1585,7 +1620,12 @@
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/404be756-9ca0-4ae5-9cbb-b8113449cf18"
           },
-          "destacadosMarketing": "Casa Malinches 26A es una sofisticada villa de retiro vacacional para hasta 8 personas, ubicada en el codiciado sector de Los Malinches dentro de Hacienda Pinilla. La propiedad ofrece 4 amplias habitaciones, cada una con su propio baño privado, y una terraza cubierta diseñada para disfrutar del estilo de vida indoor-outdoor rodeado de vegetación tropical. Su ubicación privilegiada otorga un ambiente de máxima seguridad y serenidad, con opción de acceso al famoso Beach Club de Pinilla (con piscina infinita frente al mar y restaurante), campo de golf, canchas de tenis y cercanía rápida a las famosas playas de surf de Avellanas y Tamarindo."
+          "destacadosMarketing": "Casa Malinches 26A es una sofisticada villa de retiro vacacional para hasta 8 personas, ubicada en el codiciado sector de Los Malinches dentro de Hacienda Pinilla. La propiedad ofrece 4 amplias habitaciones, cada una con su propio baño privado, y una terraza cubierta diseñada para disfrutar del estilo de vida indoor-outdoor rodeado de vegetación tropical. Su ubicación privilegiada otorga un ambiente de máxima seguridad y serenidad, con opción de acceso al famoso Beach Club de Pinilla (con piscina infinita frente al mar y restaurante), campo de golf, canchas de tenis y cercanía rápida a las famosas playas de surf de Avellanas y Tamarindo.",
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=10.258694448142,-85.833212037249",
+            "waze": "https://waze.com/ul?ll=10.258694448142,-85.833212037249&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -1734,7 +1774,12 @@
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/eabead01-7b52-4143-9540-6621ac3f6db7"
           },
-          "destacadosMarketing": "Lévita Nosara es un santuario arquitectónico de concepto vanguardista situado en la cima de la montaña dentro del desarrollo privado Nosara Estates. Diseñada para hasta 6 personas, la villa destaca por sus imponentes paredes de vidrio que se abren hacia la selva tropical, ofreciendo vistas panorámicas despejadas hacia el Océano Pacífico, piscina privada y 4 dormitorios con panorámicas propias. Su ubicación estratégica en las alturas brinda una privacidad total en un entorno rodeado de naturaleza, situándose a solo 15-20 minutos en auto (se requiere vehículo 4x4) de las icónicas Playas Guiones y Garza, reconocidas mundialmente por sus escuelas de surf, centros de yoga y gastronomía sostenible."
+          "destacadosMarketing": "Lévita Nosara es un santuario arquitectónico de concepto vanguardista situado en la cima de la montaña dentro del desarrollo privado Nosara Estates. Diseñada para hasta 6 personas, la villa destaca por sus imponentes paredes de vidrio que se abren hacia la selva tropical, ofreciendo vistas panorámicas despejadas hacia el Océano Pacífico, piscina privada y 4 dormitorios con panorámicas propias. Su ubicación estratégica en las alturas brinda una privacidad total en un entorno rodeado de naturaleza, situándose a solo 15-20 minutos en auto (se requiere vehículo 4x4) de las icónicas Playas Guiones y Garza, reconocidas mundialmente por sus escuelas de surf, centros de yoga y gastronomía sostenible.",
+          "enlaces": {
+            "googleMaps": "https://www.google.com/maps/dir/?api=1&destination=9.949683%2C-85.624069",
+            "waze": "https://waze.com/ul?ll=9.949683,-85.624069&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -1863,7 +1908,12 @@
               "title": "Check In Ocean Nest – Datos de ingreso (Español)",
               "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Condominio Live Jaco, apartamento 1801.\n\n📍 Dirección: https://www.google.com/maps/dir/?api=1&destination=9.622088%2C-84.636516\n\n🚪 Código de la caja: # 1944\n\n📶 Wi-Fi: Ocean Nest / Clave: Nest1801\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
-          ]
+          ],
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/jaaJ3CxrkmtBVxKcA",
+            "waze": "https://waze.com/ul/hd1eydp96g",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -1984,7 +2034,12 @@
             "nota": "Guía digital de esta unidad (probablemente link fijo por propiedad, igual que Casa Mística). Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida.",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391"
           },
-          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó",
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391",
+            "waze": "https://waze.com/ul?ll=9.6045936308635,-84.620826888391&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "praia40",
@@ -2045,7 +2100,12 @@
             "nota": "Guía digital de esta unidad. Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida (mismo patrón que Praia 43).",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836"
           },
-          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó",
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836",
+            "waze": "https://waze.com/ul?ll=9.6079416891972,-84.615829569836&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "praia38",
@@ -2106,7 +2166,12 @@
             "nota": "Guía digital de esta unidad (mismo patrón que Praia 40/43: A/C automático, cerrar sesión de streaming, personal de mantenimiento uniformado, checklist de basura/salida).",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.606667,-84.6166641"
           },
-          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó",
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=9.606667,-84.6166641",
+            "waze": "https://waze.com/ul?ll=9.606667,-84.6166641&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "praia37",
@@ -2166,7 +2231,12 @@
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/5f0e5b7b-7e50-4533-ac72-4738cd7fb336"
           },
-          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "praia42",
@@ -2224,7 +2294,12 @@
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/b97cd724-3f79-4658-b555-28c74f00629f"
           },
-          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "praia41",
@@ -2284,7 +2359,12 @@
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/e0ee8181-fe9e-4450-bd38-b367ab9438a7"
           },
-          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],
@@ -2507,6 +2587,11 @@
           },
           "listing": {
             "airbnbUrl": "https://www.airbnb.co.cr/rooms/1208016271787282268"
+          },
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/keX7Qm7vVfgr4MGp7",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
           }
         }
       ],
@@ -2623,7 +2708,12 @@
           "guiaDigital": {
             "comoLlegar": "https://maps.app.goo.gl/oJersTwJwXquxQ239"
           },
-          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central."
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/oJersTwJwXquxQ239",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "u1208b",
@@ -2668,6 +2758,11 @@
             "vacio_71257a78": "el aire acondicionado queda en la sala y en la cocina, en los cuartos solo hay abanico",
             "vacio_f4c648a0": "Si cabe un Pickup de tamaño normal.",
             "vacio_f8898f5a": "el costo de parque extra en Urban de 20$ por dia. y se paga al simpe 88314833"
+          },
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/ZpcAuXnENDiSNQee6",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
           }
         },
         {
@@ -2711,6 +2806,11 @@
           "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
           "camposPersonalizados": {
             "vacio_67636496": "El apartamento tiene tres habitaciones, dos baños, una cocina bien equipada"
+          },
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/ZpcAuXnENDiSNQee6",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
           }
         }
       ],
@@ -2832,7 +2932,12 @@
             "url": "https://guia.zafiropm.com/g/59368ad5-20a5-4062-b17f-084db5a056de",
             "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
           },
-          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó.",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "oasis2",
@@ -2885,7 +2990,12 @@
             "nota": "Guía digital de esta unidad.",
             "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
           },
-          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó.",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "oasis3",
@@ -2938,7 +3048,12 @@
             "url": "https://guia.zafiropm.com/g/42df290c-1801-4209-ac2a-c65413fc8966",
             "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
           },
-          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó.",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         },
         {
           "id": "oasis4",
@@ -2995,7 +3110,12 @@
             "url": "https://guia.zafiropm.com/g/d14552fe-9160-4087-960f-124e0b483423",
             "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
           },
-          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó.",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
+            "waze": "",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [],

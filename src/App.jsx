@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useContext, createContext } from "react";
 import { createPortal } from "react-dom";
-import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
 import DATA from "./propiedades.json";
 import MapaView from "./MapaView.jsx";
 import logoSofia from "./assets/logo-sofia.png";
@@ -464,21 +464,22 @@ function GuiaDigitalCard({ guia }) {
   );
 }
 
-// Enlaces de la unidad como botones. Cada botón es {etiqueta, url, icono, estilo}.
+// Enlaces de la unidad como botones. Cada botón es {etiqueta, url, Icono, gradiente}.
 // Si no hay url se muestra una pastilla roja punteada "Falta" (nunca se oculta),
-// para que se vea de un vistazo qué dato falta cargar. Para sumar otro enlace
-// (Google Maps, Waze, Localbird…) basta con agregarlo a la lista `botones`.
+// para que se vea de un vistazo qué dato falta cargar.
+// Celular: cuadrícula de 2 columnas, botones a todo el ancho de su celda.
+// Pantallas grandes (sm+): pastillas en una sola fila que se ajusta al ancho.
 function BotonEnlace({ etiqueta, url, Icono, gradiente }) {
   if (!url) {
     return (
       <div
         role="status"
         aria-label={`Falta el link: ${etiqueta}`}
-        className="inline-flex items-center gap-2 min-h-10 px-3.5 rounded-full border border-dashed border-red-400 bg-red-500/10 text-red-500 text-sm font-semibold"
+        className="flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-3.5 rounded-xl sm:rounded-full border border-dashed border-red-400 bg-red-500/10 text-red-500 text-[13px] sm:text-sm font-semibold"
       >
-        <TriangleAlert size={15} />
-        <span>{etiqueta}</span>
-        <span className="text-[11px] font-bold uppercase tracking-wide bg-red-500 text-white rounded-full px-2 py-0.5">Falta</span>
+        <TriangleAlert size={15} className="shrink-0" />
+        <span className="truncate">{etiqueta}</span>
+        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide bg-red-500 text-white rounded-full px-1.5 sm:px-2 py-0.5 shrink-0">Falta</span>
       </div>
     );
   }
@@ -487,25 +488,29 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente }) {
       href={url}
       target="_blank"
       rel="noreferrer"
-      className={`group inline-flex items-center gap-2 min-h-10 px-4 rounded-full text-white text-sm font-semibold shadow-md shadow-black/20 transition duration-150 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
+      className={`group flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-4 rounded-xl sm:rounded-full text-white text-[13px] sm:text-sm font-semibold shadow-md shadow-black/20 transition duration-150 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
     >
       <Icono size={16} className="shrink-0" />
-      <span>{etiqueta}</span>
-      <ExternalLink size={14} className="shrink-0 opacity-70 transition-opacity group-hover:opacity-100" />
+      <span className="truncate">{etiqueta}</span>
+      <ExternalLink size={14} className="hidden sm:block shrink-0 opacity-70 transition-opacity group-hover:opacity-100" />
     </a>
   );
 }
 
-function EnlacesAnuncio({ listing }) {
+function EnlacesAnuncio({ listing, enlaces }) {
   const airbnb = (listing && listing.airbnbUrl) || "";
   const urlGeneral = (listing && listing.url) || "";
   const zafiro = urlGeneral && !/airbnb\./i.test(urlGeneral) ? urlGeneral : "";
+  const e = enlaces || {};
   const botones = [
     { etiqueta: "Airbnb", url: airbnb, Icono: Home, gradiente: "bg-gradient-to-r from-[#ff5a5f] to-[#d9264f]" },
     { etiqueta: "Zafiro PM", url: zafiro, Icono: Sparkles, gradiente: "bg-gradient-to-r from-[#2f6fed] to-[#1e3a8a]" },
+    { etiqueta: "Google Maps", url: e.googleMaps || "", Icono: MapPin, gradiente: "bg-gradient-to-r from-[#34a853] to-[#1a73e8]" },
+    { etiqueta: "Waze", url: e.waze || "", Icono: Navigation, gradiente: "bg-gradient-to-r from-[#33ccff] to-[#0b8fd1]" },
+    { etiqueta: "Localbird", url: e.localbird || "", Icono: Compass, gradiente: "bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]" },
   ];
   return (
-    <div className="mt-3 flex flex-wrap gap-2">
+    <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
       {botones.map((b) => <BotonEnlace key={b.etiqueta} {...b} />)}
     </div>
   );
@@ -530,7 +535,7 @@ function UnitCard({ unit }) {
         )}
       </div>
 
-      <EnlacesAnuncio listing={unit.listing} />
+      <EnlacesAnuncio listing={unit.listing} enlaces={unit.enlaces} />
 
       {unit.note && (
         <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
@@ -1587,6 +1592,7 @@ function MessageListEditor({ items, onChange }) {
 function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
   const set = (campo, v) => onChange({ ...unidad, [campo]: v });
   const setListing = (campo, v) => onChange({ ...unidad, listing: { ...(unidad.listing || {}), [campo]: v } });
+  const setEnlace = (campo, v) => onChange({ ...unidad, enlaces: { ...(unidad.enlaces || {}), [campo]: v } });
   const setGuia = (campo, v) => onChange({ ...unidad, guiaDigital: { ...(unidad.guiaDigital || {}), [campo]: v } });
   const setCampoPersonalizado = (id, v) =>
     onChange({ ...unidad, camposPersonalizados: { ...(unidad.camposPersonalizados || {}), [id]: v } });
@@ -1661,6 +1667,25 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
         </div>
       )}
 
+      <details open className="pt-2 border-t border-slate-100">
+        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Enlaces de la unidad (botones)</summary>
+        <div className="mt-2 grid gap-2">
+          {[
+            ["Link de Airbnb", unidad.listing?.airbnbUrl, (v) => setListing("airbnbUrl", v)],
+            ["Link de Zafiro PM", unidad.listing?.url, (v) => setListing("url", v)],
+            ["Link de Google Maps", unidad.enlaces?.googleMaps, (v) => setEnlace("googleMaps", v)],
+            ["Link de Waze", unidad.enlaces?.waze, (v) => setEnlace("waze", v)],
+            ["Link de Localbird", unidad.enlaces?.localbird, (v) => setEnlace("localbird", v)],
+          ].map(([etiqueta, valor, guardar]) => (
+            <label key={etiqueta} className="block text-xs text-slate-500">
+              {etiqueta}
+              <input value={valor || ""} onChange={(e) => guardar(e.target.value)} placeholder="https://..."
+                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+            </label>
+          ))}
+        </div>
+      </details>
+
       <details className="pt-2 border-t border-slate-100">
         <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">WiFi y otros datos</summary>
         <div className="mt-2"><PairListEditor pares={unidad.extra || []} onChange={(v) => set("extra", v)} placeholderA="ej. WiFi" placeholderB="ej. red / contraseña" /></div>
@@ -1680,10 +1705,6 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
         <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Ficha pública (listing)</summary>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           <input value={unidad.listing?.title || ""} onChange={(e) => setListing("title", e.target.value)} placeholder="Título del listing"
-            className="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <input value={unidad.listing?.url || ""} onChange={(e) => setListing("url", e.target.value)} placeholder="URL del listing"
-            className="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <input value={unidad.listing?.airbnbUrl || ""} onChange={(e) => setListing("airbnbUrl", e.target.value)} placeholder="URL de Airbnb"
             className="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
           <input value={unidad.listing?.guests ?? ""} onChange={(e) => setListing("guests", e.target.value)} placeholder="Huéspedes"
             className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
