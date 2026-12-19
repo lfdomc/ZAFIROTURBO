@@ -481,8 +481,8 @@ function EnlacesAnuncio({ listing }) {
     );
   return (
     <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
-      {fila("Anuncio en Airbnb", airbnb, "bg-rose-50 border-rose-200 text-rose-700")}
-      {fila("Ficha en Zafiro PM", zafiro, "bg-blue-50 border-blue-200 text-blue-900")}
+      {fila("Anuncio en Airbnb", airbnb, "bg-transparent border-rose-400 text-rose-500")}
+      {fila("Ficha en Zafiro PM", zafiro, "bg-transparent border-blue-400 text-blue-500")}
     </div>
   );
 }
@@ -505,6 +505,8 @@ function UnitCard({ unit }) {
           </button>
         )}
       </div>
+
+      <EnlacesAnuncio listing={unit.listing} />
 
       {unit.note && (
         <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
@@ -573,18 +575,6 @@ function PropertyView({ property }) {
         </div>
         <p className="text-sm text-slate-500"><Highlight text={property.zone} />{property.owner && property.owner !== "—" ? <> · Dueño: <Highlight text={property.owner} /></> : ""}</p>
       </div>
-
-      {property.units && property.units.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-3 space-y-2">
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Enlaces de los anuncios</p>
-          {property.units.map((u) => (
-            <div key={u.id}>
-              {property.units.length > 1 && <p className="text-xs font-semibold text-slate-600 mt-1">{u.name}</p>}
-              <EnlacesAnuncio listing={u.listing} />
-            </div>
-          ))}
-        </div>
-      )}
 
       {property.note && (
         <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
