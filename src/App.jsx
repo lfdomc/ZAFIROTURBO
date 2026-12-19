@@ -469,7 +469,24 @@ function GuiaDigitalCard({ guia }) {
 // para que se vea de un vistazo qué dato falta cargar.
 // Celular: cuadrícula de 2 columnas, botones a todo el ancho de su celda.
 // Pantallas grandes (sm+): pastillas en una sola fila que se ajusta al ancho.
-function BotonEnlace({ etiqueta, url, Icono, gradiente }) {
+// Copia texto al portapapeles (con respaldo para navegadores sin la API moderna).
+async function copiarTexto(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+}
+
+// copiar=true: el botón COPIA el link (para pegarlo en un mensaje al huésped) y un ícono pequeño lo abre.
+// copiar=false: el botón abre el link en otra pestaña.
+function BotonEnlace({ etiqueta, url, Icono, gradiente, copiar = false }) {
+  const [copiado, setCopiado] = useState(false);
   if (!url) {
     return (
       <div
@@ -480,6 +497,37 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente }) {
         <TriangleAlert size={15} className="shrink-0" />
         <span className="leading-tight text-center sm:text-left">{etiqueta}</span>
         <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide bg-red-500 text-white rounded-full px-1.5 sm:px-2 py-0.5 shrink-0">Falta</span>
+      </div>
+    );
+  }
+  if (copiar) {
+    const onCopiar = async () => {
+      await copiarTexto(url);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 1600);
+    };
+    return (
+      <div className={`flex w-full sm:w-auto items-stretch min-h-11 sm:min-h-10 rounded-xl sm:rounded-full overflow-hidden text-white text-[13px] sm:text-sm font-semibold shadow-md shadow-black/20 ${copiado ? "bg-emerald-600" : gradiente}`}>
+        <button
+          type="button"
+          onClick={onCopiar}
+          aria-label={`Copiar link de ${etiqueta}`}
+          className="flex flex-1 items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:pl-4 sm:pr-3 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        >
+          {copiado ? <Check size={16} className="shrink-0" /> : <Icono size={16} className="shrink-0" />}
+          <span className="leading-tight text-center sm:text-left">{copiado ? "¡Copiado!" : etiqueta}</span>
+          {!copiado && <Copy size={14} className="hidden sm:block shrink-0 opacity-70" />}
+        </button>
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Abrir ${etiqueta}`}
+          title="Abrir"
+          className="flex items-center justify-center px-2.5 border-l border-white/25 hover:bg-white/15 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        >
+          <ExternalLink size={14} />
+        </a>
       </div>
     );
   }
@@ -505,9 +553,9 @@ function EnlacesAnuncio({ listing, enlaces }) {
   const botones = [
     { etiqueta: "Airbnb", url: airbnb, Icono: Home, gradiente: "bg-gradient-to-r from-[#ff5a5f] to-[#d9264f]" },
     { etiqueta: "Zafiro PM", url: zafiro, Icono: Sparkles, gradiente: "bg-gradient-to-r from-[#2f6fed] to-[#1e3a8a]" },
-    { etiqueta: "Google Maps", url: e.googleMaps || "", Icono: MapPin, gradiente: "bg-gradient-to-r from-[#34a853] to-[#1a73e8]" },
-    { etiqueta: "Waze", url: e.waze || "", Icono: Navigation, gradiente: "bg-gradient-to-r from-[#33ccff] to-[#0b8fd1]" },
-    { etiqueta: "Localbird", url: e.localbird || "", Icono: Compass, gradiente: "bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]" },
+    { etiqueta: "Google Maps", url: e.googleMaps || "", Icono: MapPin, gradiente: "bg-gradient-to-r from-[#34a853] to-[#1a73e8]", copiar: true },
+    { etiqueta: "Waze", url: e.waze || "", Icono: Navigation, gradiente: "bg-gradient-to-r from-[#33ccff] to-[#0b8fd1]", copiar: true },
+    { etiqueta: "Localbird", url: e.localbird || "", Icono: Compass, gradiente: "bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]", copiar: true },
   ];
   return (
     <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
@@ -1337,10 +1385,10 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
       {Array.isArray(general.localbirdGuias) && general.localbirdGuias.length > 0 && (
         <div className="rounded-2xl border border-slate-200 bg-white p-4">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Guías de Localbird por zona</p>
-          <p className="text-xs text-slate-400 mt-0.5">Recomendaciones locales para compartir con el huésped.</p>
+          <p className="text-xs text-slate-400 mt-0.5">Toca el nombre para copiar el link y pegarlo en el mensaje al huésped.</p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {general.localbirdGuias.map((g) => (
-              <BotonEnlace key={g.id || g.url} etiqueta={g.nombre} url={g.url} Icono={Compass} gradiente="bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]" />
+              <BotonEnlace key={g.id || g.url} etiqueta={g.nombre} url={g.url} Icono={Compass} gradiente="bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]" copiar />
             ))}
           </div>
         </div>
