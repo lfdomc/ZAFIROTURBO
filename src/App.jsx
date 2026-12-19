@@ -478,7 +478,7 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente }) {
         className="flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-3.5 rounded-xl sm:rounded-full border border-dashed border-red-400 bg-red-500/10 text-red-500 text-[13px] sm:text-sm font-semibold"
       >
         <TriangleAlert size={15} className="shrink-0" />
-        <span className="truncate">{etiqueta}</span>
+        <span className="leading-tight text-center sm:text-left">{etiqueta}</span>
         <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide bg-red-500 text-white rounded-full px-1.5 sm:px-2 py-0.5 shrink-0">Falta</span>
       </div>
     );
@@ -491,7 +491,7 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente }) {
       className={`group flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-4 rounded-xl sm:rounded-full text-white text-[13px] sm:text-sm font-semibold shadow-md shadow-black/20 transition duration-150 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
     >
       <Icono size={16} className="shrink-0" />
-      <span className="truncate">{etiqueta}</span>
+      <span className="leading-tight text-center sm:text-left">{etiqueta}</span>
       <ExternalLink size={14} className="hidden sm:block shrink-0 opacity-70 transition-opacity group-hover:opacity-100" />
     </a>
   );
@@ -1317,6 +1317,18 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
           );
         })}
       </div>
+
+      {Array.isArray(general.localbirdGuias) && general.localbirdGuias.length > 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Guías de Localbird por zona</p>
+          <p className="text-xs text-slate-400 mt-0.5">Recomendaciones locales para compartir con el huésped.</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            {general.localbirdGuias.map((g) => (
+              <BotonEnlace key={g.id || g.url} etiqueta={g.nombre} url={g.url} Icono={Compass} gradiente="bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]" />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

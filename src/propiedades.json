@@ -83,6 +83,53 @@
         "body": "¡Hola! 😊 Estamos muy contentos y ansiosos de recibirlos en la casa.\n\nPara poder gestionar la autorización de ingreso, ¿serían tan amables de compartirnos los nombres completos y números de cédula de todos los huéspedes? Además, si vienen en vehículo, agradeceríamos que nos indiquen el número de placa.\n\nMuchas gracias por la información. Será un gusto recibirlos y esperamos que disfruten muchísimo su estadía. ¡Estamos para servirles en todo lo que necesiten!",
         "title": "Solicitud de datos para autorizar ingreso"
       }
+    ],
+    "localbirdGuias": [
+      {
+        "id": "general",
+        "nombre": "General",
+        "url": "https://p.localbird.io/zafiro-costa-rica"
+      },
+      {
+        "id": "jaco",
+        "nombre": "Jacó",
+        "url": "https://p.localbird.io/zafiro-jaco"
+      },
+      {
+        "id": "la-fortuna",
+        "nombre": "La Fortuna",
+        "url": "https://p.localbird.io/zafiro-la-fortuna"
+      },
+      {
+        "id": "manuel-antonio",
+        "nombre": "Manuel Antonio",
+        "url": "https://p.localbird.io/zafiro-manuel-antonio"
+      },
+      {
+        "id": "flamingo",
+        "nombre": "Flamingo",
+        "url": "https://p.localbird.io/zafiro-playa-flamingo"
+      },
+      {
+        "id": "playa-grande",
+        "nombre": "Playa Grande",
+        "url": "https://p.localbird.io/zafiro-playa-grande"
+      },
+      {
+        "id": "playas-del-coco",
+        "nombre": "Playas del Coco",
+        "url": "https://p.localbird.io/zafiro-playas-del-coco"
+      },
+      {
+        "id": "tamarindo",
+        "nombre": "Tamarindo",
+        "url": "https://p.localbird.io/zafiro-tamarindo"
+      },
+      {
+        "id": "nosara-guiones",
+        "nombre": "Nosara · Guiones",
+        "url": "https://p.localbird.io/zafiro-nosara-guiones"
+      }
     ]
   },
   "masterTable": [
@@ -415,7 +462,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=9.6645545,-84.6353114",
             "waze": "https://waze.com/ul?ll=9.6645545,-84.6353114&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         }
       ],
@@ -635,7 +682,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=9.5627822318555,-84.576035575269",
             "waze": "https://waze.com/ul?ll=9.5627822318555,-84.576035575269&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         }
       ],
@@ -834,7 +881,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/RsatJocHoAS4vyho6",
             "waze": "https://waze.com/ul?ll=10.250222,-85.839389&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-tamarindo"
           }
         }
       ],
@@ -1031,7 +1078,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922",
             "waze": "https://waze.com/ul?ll=10.252623753755,-85.850157275922&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-tamarindo"
           }
         }
       ],
@@ -1311,7 +1358,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=9.5620728020015,-84.582859615869",
             "waze": "https://waze.com/ul?ll=9.5620728020015,-84.582859615869&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -1377,7 +1424,7 @@
           "enlaces": {
             "googleMaps": "",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         }
       ],
@@ -1624,7 +1671,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=10.258694448142,-85.833212037249",
             "waze": "https://waze.com/ul?ll=10.258694448142,-85.833212037249&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-tamarindo"
           }
         }
       ],
@@ -1778,7 +1825,7 @@
           "enlaces": {
             "googleMaps": "https://www.google.com/maps/dir/?api=1&destination=9.949683%2C-85.624069",
             "waze": "https://waze.com/ul?ll=9.949683,-85.624069&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-nosara-guiones"
           }
         }
       ],
@@ -1912,7 +1959,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/jaaJ3CxrkmtBVxKcA",
             "waze": "https://waze.com/ul/hd1eydp96g",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         }
       ],
@@ -2038,7 +2085,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391",
             "waze": "https://waze.com/ul?ll=9.6045936308635,-84.620826888391&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -2104,7 +2151,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836",
             "waze": "https://waze.com/ul?ll=9.6079416891972,-84.615829569836&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -2170,7 +2217,7 @@
           "enlaces": {
             "googleMaps": "https://maps.google.com/maps?daddr=9.606667,-84.6166641",
             "waze": "https://waze.com/ul?ll=9.606667,-84.6166641&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -2235,7 +2282,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -2298,7 +2345,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -2363,7 +2410,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         }
       ],
@@ -2936,7 +2983,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -2994,7 +3041,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -3052,7 +3099,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
         {
@@ -3114,7 +3161,7 @@
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8",
             "waze": "",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+            "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         }
       ],
