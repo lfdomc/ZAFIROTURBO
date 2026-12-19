@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useEffect, useContext, createContext } from "react";
 import { createPortal } from "react-dom";
-import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, CalendarDays, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
 import DATA from "./propiedades.json";
+import MapaView from "./MapaView.jsx";
 import logoSofia from "./assets/logo-sofia.png";
 
 // Blindaje: normaliza DATA una sola vez acá, para que todos los usos de
@@ -463,6 +464,29 @@ function GuiaDigitalCard({ guia }) {
   );
 }
 
+// Enlaces del anuncio: Airbnb y ficha Zafiro. Si falta alguno, se marca en rojo.
+function EnlacesAnuncio({ listing }) {
+  const airbnb = (listing && listing.airbnbUrl) || "";
+  const urlGeneral = (listing && listing.url) || "";
+  const zafiro = urlGeneral && !/airbnb\./i.test(urlGeneral) ? urlGeneral : "";
+  const fila = (etiqueta, url, color) =>
+    url ? (
+      <a href={url} target="_blank" rel="noreferrer" className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm font-semibold break-all ${color}`}>
+        <span>{etiqueta}</span><span>↗</span>
+      </a>
+    ) : (
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm font-bold text-red-700">
+        <span>{etiqueta}</span><span>⚠ FALTA</span>
+      </div>
+    );
+  return (
+    <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+      {fila("Anuncio en Airbnb", airbnb, "bg-rose-50 border-rose-200 text-rose-700")}
+      {fila("Ficha en Zafiro PM", zafiro, "bg-blue-50 border-blue-200 text-blue-900")}
+    </div>
+  );
+}
+
 function UnitCard({ unit }) {
   const [open, setOpen] = useState(true);
   const hasDetail = (unit.rooms && unit.rooms.length) || (unit.extra && unit.extra.length) || unit.checkin || unit.listing || unit.guiaDigital;
@@ -549,6 +573,18 @@ function PropertyView({ property }) {
         </div>
         <p className="text-sm text-slate-500"><Highlight text={property.zone} />{property.owner && property.owner !== "—" ? <> · Dueño: <Highlight text={property.owner} /></> : ""}</p>
       </div>
+
+      {property.units && property.units.length > 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 space-y-2">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Enlaces de los anuncios</p>
+          {property.units.map((u) => (
+            <div key={u.id}>
+              {property.units.length > 1 && <p className="text-xs font-semibold text-slate-600 mt-1">{u.name}</p>}
+              <EnlacesAnuncio listing={u.listing} />
+            </div>
+          ))}
+        </div>
+      )}
 
       {property.note && (
         <div className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
@@ -3208,124 +3244,6 @@ function FaqsPanel({ adminKey }) {
   );
 }
 
-// Preguntas que Sofía no pudo responder pero sí identificó de qué
-// propiedad se trataba — se responden una vez acá y quedan agregadas
-// como dato de esa propiedad/unidad (misma mecánica de "campos
-// personalizados" que ya usan los chats de Telegram).
-function VaciosInfoPanel({ adminKey }) {
-  const [vacios, setVacios] = useState(null);
-  const [respuestas, setRespuestas] = useState({});
-  const [guardandoId, setGuardandoId] = useState(null);
-  const [error, setError] = useState("");
-  const [aviso, setAviso] = useState("");
-
-  const cargar = () => {
-    setError("");
-    adminFetch("/admin/vacios-informacion", adminKey)
-      .then(setVacios)
-      .catch((e) => setError(e.message));
-  };
-
-  useEffect(cargar, [adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const responder = async (id) => {
-    const respuesta = (respuestas[id] || "").trim();
-    if (!respuesta) return;
-    setGuardandoId(id);
-    setError("");
-    setAviso("");
-    try {
-      await adminFetch(`/admin/vacios-informacion/${id}/responder`, adminKey, {
-        method: "POST", body: JSON.stringify({ respuesta }),
-      });
-      setVacios((lista) => lista.filter((v) => v.id !== id));
-      setAviso("Guardado — Sofía ya tiene el dato disponible (la búsqueda se actualiza en un par de minutos).");
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setGuardandoId(null);
-    }
-  };
-
-  const descartar = async (id) => {
-    if (!confirm("¿Descartar esta pregunta sin responderla? No se agrega ningún dato a la base de conocimiento.")) return;
-    setGuardandoId(id);
-    setError("");
-    setAviso("");
-    try {
-      await adminFetch(`/admin/vacios-informacion/${id}`, adminKey, { method: "DELETE" });
-      setVacios((lista) => lista.filter((v) => v.id !== id));
-      setAviso("Descartado.");
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setGuardandoId(null);
-    }
-  };
-
-  if (!vacios) {
-    return error ? <p className="text-sm text-red-600">{error}</p> : null;
-  }
-
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-      <p className="text-sm font-semibold text-slate-800 mb-1">Vacíos de información</p>
-      <p className="text-xs text-slate-400 mb-3">
-        Preguntas que Sofía no pudo responder con los datos actuales, pero sí identificó de cuál propiedad
-        se trataba. Al guardar una respuesta, se agrega como dato de esa propiedad/unidad.
-      </p>
-
-      {vacios.length === 0 ? (
-        <p className="text-xs text-emerald-700">🎉 No hay vacíos pendientes de responder.</p>
-      ) : (
-        <div className="space-y-3">
-          {vacios.map((v) => (
-            <div key={v.id} className="rounded-xl border border-slate-200 p-3 space-y-2">
-              <div className="flex items-start justify-between gap-2 flex-wrap">
-                <div>
-                  <p className="text-sm font-medium text-slate-800">
-                    {v.nombre_propiedad}{v.etiqueta_unidad ? ` — ${v.etiqueta_unidad}` : ""}
-                  </p>
-                  <p className="text-xs text-slate-500 mt-0.5">"{v.pregunta}"</p>
-                </div>
-                <span className="shrink-0 text-[11px] rounded-full bg-slate-100 text-slate-600 px-2 py-0.5">
-                  {v.veces_detectado}× · desde {new Date(v.primera_vez).toLocaleDateString("es-CR")}
-                </span>
-              </div>
-              <textarea
-                value={respuestas[v.id] || ""}
-                onChange={(e) => setRespuestas((r) => ({ ...r, [v.id]: e.target.value }))}
-                placeholder="Respuesta a agregar a la base de conocimiento…"
-                rows={2}
-                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
-              />
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => responder(v.id)}
-                  disabled={guardandoId === v.id || !(respuestas[v.id] || "").trim()}
-                  className="text-sm rounded-lg bg-blue-900 text-white px-3 py-1.5 disabled:opacity-40"
-                >
-                  {guardandoId === v.id ? "Guardando…" : "Guardar y agregar"}
-                </button>
-                <button
-                  onClick={() => descartar(v.id)}
-                  disabled={guardandoId === v.id}
-                  className="text-sm rounded-lg border border-red-300 text-red-700 px-3 py-1.5 disabled:opacity-40"
-                >
-                  {guardandoId === v.id ? "…" : "Descartar"}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {aviso && <p className="text-xs text-emerald-700 mt-3">{aviso}</p>}
-      {error && <p className="text-xs text-red-600 mt-3">{error}</p>}
-    </div>
-  );
-}
-
 function AdminView() {
   const [adminKey, setAdminKey] = useAdminKey();
   const [vista, setVista] = useState("lista"); // 'lista' | 'nueva' | id de propiedad
@@ -3424,7 +3342,6 @@ function AdminView() {
           <>
             <ConfiguracionGeneralPanel adminKey={adminKey} />
             <FaqsPanel adminKey={adminKey} />
-            <VaciosInfoPanel adminKey={adminKey} />
             <InformeMensualPanel adminKey={adminKey} />
             <ImportarJsonPanel adminKey={adminKey} />
             <CamposPersonalizadosPanel campos={camposPersonalizados} adminKey={adminKey} onCambio={cargarListas} />
@@ -3758,14 +3675,14 @@ export default function App() {
                   Inicio
                 </button>
                 <button
-                  onClick={() => goToProperty("calendario")}
+                  onClick={() => goToProperty("mapa")}
                   style={{ animationDelay: "30ms" }}
                   className={`sofia-menu-item text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
-                    selected === "calendario" ? "bg-blue-900 text-white" : "text-slate-600 active:bg-slate-100"
+                    selected === "mapa" ? "bg-blue-900 text-white" : "text-slate-600 active:bg-slate-100"
                   }`}
                 >
-                  <CalendarDays size={14} />
-                  Calendario
+                  <MapPin size={14} />
+                  Mapa
                 </button>
                 <button
                   onClick={() => goToProperty("dashboard")}
@@ -3856,8 +3773,8 @@ export default function App() {
               masterTable={DATA.masterTable}
               onOpenProperty={goToProperty}
             />
-          ) : selected === "calendario" ? (
-            <CalendarioView />
+          ) : selected === "mapa" ? (
+            <MapaView onOpenProperty={goToProperty} />
           ) : selected === "dashboard" ? (
             <DashboardView />
           ) : selected === "admin" ? (

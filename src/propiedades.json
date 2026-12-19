@@ -16,7 +16,7 @@
         "q": "Reporte de algún daño en el apartamento"
       },
       {
-        "a": "En la pestaña NEIGHBORHOOD están las recomendaciones de restaurantes de la zona. Solo enviar o modificar de ser necesario.",
+        "a": "Puedes buscar recomendaciones en nuestra guía de localbird  https://p.localbird.io/zafiro-costa-rica",
         "q": "Recomendaciones de actividades o restaurantes"
       },
       {
@@ -24,12 +24,12 @@
         "q": "Visitas"
       },
       {
-        "q": "¿Dónde hay escoba y pala/recogedor?",
-        "a": "Generalmente están en el cuarto de lavado, cerca de la lavadora."
+        "a": "Generalmente están en el cuarto de lavado, cerca de la lavadora.",
+        "q": "¿Dónde hay escoba y pala/recogedor?"
       },
       {
-        "q": "¿Por qué amaneció el basurero volcado o la basura regada por el suelo?",
-        "a": "En zonas como Jacó es común que fauna local (mapaches, gatos, etc.) revuelva los basureros durante la noche — no necesariamente es un problema de la propiedad. De todas formas, avisale al equipo para coordinar la limpieza del área."
+        "a": "En zonas como Jacó es común que fauna local (mapaches, gatos, etc.) revuelva los basureros durante la noche — no necesariamente es un problema de la propiedad. De todas formas, avisale al equipo para coordinar la limpieza del área.",
+        "q": "¿Por qué amaneció el basurero volcado o la basura regada por el suelo?"
       }
     ],
     "contactos": [
@@ -109,8 +109,8 @@
       "propertyId": "casa-mistica"
     },
     {
-      "property": "Casa Providencia",
-      "unit": "Casa Providencia ()",
+      "property": "Casa Providencia 97",
+      "unit": "Casa Providencia (97)",
       "pax": "22",
       "parqueo": "",
       "forms": "NO",
@@ -193,7 +193,7 @@
       "forms": "NO",
       "correo": "NO",
       "whatsapp": "NO",
-      "app": "NO",
+      "app": "HAC",
       "propertyId": "ocean-nest-live-jaco"
     },
     {
@@ -308,7 +308,7 @@
     },
     {
       "property": "Villa Verde - Oasis",
-      "unit": "Oasis 1 (1)",
+      "unit": "Oasis  Casa #1 (1)",
       "pax": "5",
       "parqueo": "",
       "forms": "NO",
@@ -319,7 +319,7 @@
     },
     {
       "property": "Villa Verde - Oasis",
-      "unit": "Oasis 2 (2)",
+      "unit": "Oasis Casa #2 (2)",
       "pax": "5",
       "parqueo": "",
       "forms": "NO",
@@ -330,7 +330,7 @@
     },
     {
       "property": "Villa Verde - Oasis",
-      "unit": "Oasis 3 (3)",
+      "unit": "Oasis Casa #3 (3)",
       "pax": "5",
       "parqueo": "",
       "forms": "NO",
@@ -341,7 +341,7 @@
     },
     {
       "property": "Villa Verde - Oasis",
-      "unit": "Oasis 4 (4)",
+      "unit": "Oasis Casa #4 (4)",
       "pax": "5",
       "parqueo": "",
       "forms": "NO",
@@ -355,7 +355,6 @@
     {
       "id": "arenas",
       "name": "Arenas - Casa Celeste",
-      "note": "Distribución y fotos agregadas desde la ficha pública de Zafiro PM (Condominio Arenas).",
       "zone": "Herradura",
       "group": "jaco",
       "owner": "—",
@@ -370,23 +369,22 @@
             [
               "WiFi",
               "Maki playa / Perrofoca2024"
+            ],
+            [
+              "Camas",
+              "Dos camas y un sofa"
             ]
           ],
           "rooms": [
             "Habitación 1: Cama queen",
             "Habitación 2: Cama matrimonial",
-            "Sala: Sofá cama + sofá"
+            "Sala: Sofá cama "
           ],
           "checkin": [
             {
-              "id": "arenas-checkin",
-              "body": "¡Hola! 😊\n\nTu llegada está a punto de llegar y queremos asegurarnos de que todo salga lo mejor posible.\n\nAl llegar al Condominio Arenas, por favor detente en la caseta de seguridad y da tu nombre — te van a guiar hasta la casa 158.\n\nAcceso a la casa:\nLa puerta principal tiene cerradura inteligente (smart lock). Para abrirla:\n1. Tocá suavemente el teclado con la palma de la mano para activar la pantalla.\n2. Ingresá el código: 42865\n3. Presioná el botón ✓ para confirmar.\n4. Si el código es correcto, la puerta se destraba automáticamente.\n\nCaja de seguridad de llaves: código 2539.\n\nWiFi:\nRed: Maki playa\nContraseña: Perrofoca2024\n\nCualquier duda antes o durante tu estadía, no dudes en escribirnos. ¡Que disfrutes tu tiempo en Arenas!",
-              "title": "Check In Casa Celeste (Arenas) (Español)"
-            },
-            {
-              "id": "arenas-checkin-en",
-              "body": "Hi there! 😊\n\nYour arrival is right around the corner and we want to make sure everything goes as smoothly as possible.\n\nWhen you get to Condominio Arenas, please stop at the security gate and give your name — they'll guide you to house 158.\n\nHouse access:\nThe front door has a smart lock. To open it:\n1. Gently tap the keypad with your palm to wake up the screen.\n2. Enter the code: 42865\n3. Press the ✓ button to confirm.\n4. If the code is correct, the door will unlock automatically.\n\nKey security box: code 2539.\n\nWiFi:\nNetwork: Maki playa\nPassword: Perrofoca2024\n\nIf you have any questions before or during your stay, feel free to reach out. Enjoy your time at Arenas!",
-              "title": "Check In Casa Celeste (Arenas)"
+              "id": "arenas-celeste-ingreso",
+              "title": "Check In Casa Celeste – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Condominio Arenas, casa 158 (Casa Celeste).\n\n📍 Dirección: https://maps.google.com/maps?daddr=9.6645545,-84.6353114\n\n🛂 Al llegar al condominio, detente en la caseta de seguridad y da tu nombre; te guiarán hasta la casa.\n\n🚪 Código de puerta: 42865 (toca suavemente el teclado para activar la pantalla, ingresa el código y presiona ✓)\n🔑 Caja de llaves: 2539\n\n📶 Wi-Fi: Maki playa / Contraseña: Perrofoca2024\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -412,21 +410,11 @@
             "url": "https://auditoria.zafiropm.com/g/d945f352-85b0-4c42-ad30-9d274bdd714b",
             "nota": "Guía digital de esta unidad. La dirección en la guía dice \"Playa Hermosa\" aunque la propiedad es en Herradura — posible error de la plantilla, no de la ubicación real.",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.6645545,-84.6353114"
-          }
+          },
+          "destacadosMarketing": "Villa Palma Real & Beach Resort es una exclusiva comunidad vacacional y residencial ubicada en Playa Jacó, a solo 5 minutos caminando del mar y del centro comercial. El concepto combina la privacidad y amplitud de residencias completamente equipadas con el estilo de vida de un resort de playa: piscinas tropicales, gimnasio con aire acondicionado, áreas de BBQ, parque infantil y seguridad privada 24/7.\n\nEs una propiedad versátil diseñada tanto para familias y grupos que buscan descanso sin complicaciones, como para profesionales en teletrabajo que requieren conectividad de fibra óptica de alta velocidad (200 Mbps) en un ambiente seguro, tranquilo y pet-friendly.\n\nUbicación Estratégica: Cerca de la acción de Jacó (restaurantes, supermercados como Automercado, tours de surf y aventura), pero ubicada en un entorno residencial pacífico con estricto horario de silencio nocturno.\n\nConfort y Equipamiento Completo: Llegada autónoma con cerradura digital, aire acondicionado garantizado en toda la propiedad, agua caliente solar y cocina de primer nivel."
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso en la caseta de seguridad, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (si vienen en carro)\n\nCon esta información podemos coordinar tu autorización de entrada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte y darte la bienvenida.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you! We'll be glad to coordinate everything for your arrival.\n\nTo manage your entry authorization at the security gate, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (if arriving by car)\n\nWith this information we can coordinate your entry authorization ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Casa",
@@ -630,21 +618,18 @@
           "whatsapp": "SI",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/a52dbe38-b076-45d0-b128-615ea8cddb10"
-          }
+          },
+          "destacadosMarketing": "\nCasa Mística (Barca 5) es una elegante villa vacacional de 3 habitaciones ubicada dentro del exclusivo residencial Místico en Playa Hermosa. Diseñada para albergar hasta 8 personas, su mayor atractivo es su ubicación privilegiada frente al lago, ofreciendo una experiencia de privacidad absoluta y contacto con la naturaleza, complementada por su propia piscina privada con vistas directas al agua. Se encuentra en la zona más prestigiosa para el surf y el avistamiento de atardeceres del Pacífico Central, ofreciendo un refugio pacífico alejado del ruido urbano pero con la ventaja estratégica de estar a tan solo 10 minutos en auto de la oferta gastronómica y comercial de Jacó.",
+          "checkin": [
+            {
+              "id": "barca5-ingreso",
+              "title": "Check In Barca 5 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Casa Mística (Barca 5), Playa Hermosa.\n\n📍 Dirección: https://maps.google.com/maps?daddr=9.5627822318555,-84.576035575269\n\n🛂 Al llegar, preséntate en la caseta de seguridad e indica que vas a la casa Barca 5.\n\n🚪 Código del keypad: 74742\n🅿️ Parqueo: espacio #5 (asignado a la casa)\n\n📶 Wi-Fi: TicoPassCasa5ONU / Contraseña: Jose2024$\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso en la caseta de seguridad, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (si vienen en carro)\n\nCon esta información podemos coordinar tu autorización de entrada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte y darte la bienvenida.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you! We'll be glad to coordinate everything for your arrival.\n\nTo manage your entry authorization at the security gate, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (if arriving by car)\n\nWith this information we can coordinate your entry authorization ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Check in",
@@ -777,8 +762,8 @@
     },
     {
       "id": "casa-providencia",
-      "name": "Casa Providencia",
-      "note": "Propiedad nueva del portal de Zafiro PM (villa construida en 2026). Códigos de acceso y wifi específicos aún no documentados — usa el mismo procedimiento de check-in que Del Roble y Malinches (misma comunidad, Hacienda Pinilla).",
+      "name": "Casa Providencia 97",
+      "note": "Usa el mismo procedimiento de check-in que Del Roble y Malinches (misma comunidad, Hacienda Pinilla).",
       "zone": "Guanacaste · Hacienda Pinilla (Pinilla)",
       "group": "guanacaste",
       "owner": "Michelle / Bruno, Varo & Michi, Adriana (coanfitriones)",
@@ -786,7 +771,7 @@
       "units": [
         {
           "id": "providencia-main",
-          "num": "",
+          "num": "97",
           "pax": "22",
           "name": "Casa Providencia",
           "extra": [
@@ -824,7 +809,18 @@
           },
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/f8c4298f-857c-4c28-b333-fe5e9fdcecad"
-          }
+          },
+          "destacadosMarketing": "Casa Providencia 97 es una majestuosa villa de lujo de 940 m² recién construida (2026), ubicada en la prestigiosa comunidad privada de Hacienda Pinilla, Guanacaste. Concebida para grupos grandes, retiros corporativos o reuniones familiares de hasta 22 personas, la propiedad ofrece 7 recámaras, 7 baños, piscina privada, terraza con asador y estacionamiento para 6 vehículos. Su ubicación dentro de la reserva de Hacienda Pinilla brinda acceso a más de 3 millas de costa privada, al icónico restaurante Lola's en Playa Avellanas, campo de golf de 18 hoyos, canchas de tenis, senderos de bicicleta y la cercanía (15 minutos) a la activa vida nocturna de Tamarindo.",
+          "camposPersonalizados": {
+            "vacio_d435b070": "Los carros de golf son para 4 y 6 personas. Costo por semana dependiendo de la cantidad de personas y la temporada."
+          },
+          "checkin": [
+            {
+              "id": "providencia-main-ingreso",
+              "title": "Check In Casa Providencia – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Hacienda Pinilla, casa 97.\n\n📍 Dirección: https://maps.app.goo.gl/RsatJocHoAS4vyho6\n\n🚪 Código de puerta: 0097\n\n📶 Wi-Fi: Reserva97 / Contraseña: Reserva97$\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
         }
       ],
       "messages": [],
@@ -852,6 +848,34 @@
         [
           "Ingreso app",
           "SI (HAC)"
+        ],
+        [
+          "Acceso al Bech Club",
+          "$5 por persona"
+        ],
+        [
+          "Código de la puerta",
+          "0097"
+        ],
+        [
+          "Google Maps:",
+          "https://maps.app.goo.gl/RsatJocHoAS4vyho6"
+        ],
+        [
+          "Posibilidad de servicios de limpieza adicional",
+          "Si con un costo adicional de $8 la hora"
+        ],
+        [
+          "Tenemos concierge",
+          "Para que pueda ayudarles a reservar actividades como tours, restaurantes, etc"
+        ],
+        [
+          "Posibilidad de proporcionar un chef",
+          "Con un costo adicional aproximado de $12 la hora"
+        ],
+        [
+          "Carrito de Golf",
+          "6 pasajeros $95 el día y el día y 4 pasajeros $75 el día "
         ]
       ],
       "publicInfo": {
@@ -914,6 +938,7 @@
       "zone": "Guanacaste · Hacienda Pinilla (Lagos de Palma Real)",
       "group": "guanacaste",
       "owner": "Melissa Marie",
+      "rules": [],
       "units": [
         {
           "id": "roble-241",
@@ -976,21 +1001,21 @@
             "url": "https://auditoria.zafiropm.com/g/31bf8720-3645-47bb-ae7e-0ba3ea3bf945",
             "nota": "Guía digital de esta unidad.",
             "comoLlegar": "https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922"
-          }
+          },
+          "destacadosMarketing": "Lagos de Palma Real (Del Roble Refuge - LPR 241) es una distinguida villa de arquitectura hispana ubicada dentro del exclusivo residencial Hacienda Pinilla en Guanacaste. Diseñada para hospedar hasta 10 personas en un ambiente de confort total, cuenta con 3 amplias habitaciones (cada una con su propio baño privado, total 4.5 baños), concepto indoor-outdoor, área de parrilla y un entorno pacífico rodeado de jardines. Su ubicación estratégica permite disfrutar de la privacidad de un entorno residencial cerrado con la ventaja de estar inmerso en más de 4,500 acres de reserva natural con acceso a playas vírgenes, campo de golf profesional, canchas de tenis y opción de acceso al Beach Club frente al mar.",
+          "camposPersonalizados": {
+            "vacio_2667c56d": "No cuenta con Gimnasio"
+          },
+          "checkin": [
+            {
+              "id": "roble-241-ingreso",
+              "title": "Check In Palma Real – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Lagos de Palma Real, casa 241 (Hacienda Pinilla).\n\n📍 Dirección: https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922\n\n🔑 Código de la caja de llaves: #4102\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi: LPR 241 (4102) / Contraseña: PinillaLagos241\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso en la caseta de seguridad, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (si vienen en carro)\n\nCon esta información podemos coordinar tu autorización de entrada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte y darte la bienvenida.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you! We'll be glad to coordinate everything for your arrival.\n\nTo manage your entry authorization at the security gate, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (if arriving by car)\n\nWith this information we can coordinate your entry authorization ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Check in",
@@ -1095,7 +1120,8 @@
       },
       "requisitosCheckIn": {
         "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
-      }
+      },
+      "camposPersonalizados": {}
     },
     {
       "id": "farmstay",
@@ -1115,11 +1141,6 @@
               "id": "farmstay-checkin",
               "body": "¡Hola! 😊\n\nTu día de llegada ya está aquí y queremos asegurarnos de que todo vaya lo mejor posible.\n\nCheck-in: 3:00 PM\nCheck-out: 11:00 AM\n\nEl camino de acceso es seguro pero angosto y empinado; el último tramo no está pavimentado, se recomienda SUV.\n\n⚠️ Nota interna: todavía no tenemos registrado el código de acceso (self check-in) ni los datos de WiFi de esta propiedad en el sistema — completar antes de enviar este mensaje a un huésped real.\n\nReglas de la casa:\n- No se permiten sustancias ilegales en la propiedad.\n- No se permiten huéspedes no registrados.\n- Ruido mínimo entre 10 pm y 8 am.\n- No fumar en ningún área de la propiedad.\n- Mascotas bienvenidas solo si se acordaron previamente.\n\n¡Esperamos tu estancia!",
               "title": "Check In Heavenly Highlands (genérico, Español)"
-            },
-            {
-              "id": "farmstay-checkin-en",
-              "body": "Hi there! 😊\n\nYour arrival day is here and we want to make sure everything goes as smoothly as possible.\n\nCheck-in: 3:00 PM\nCheck-out: 11:00 AM\n\nThe access road is safe but narrow and steep; the last stretch is unpaved, an SUV is recommended.\n\n⚠️ Internal note: we still don't have the access code (self check-in) or WiFi details for this property registered in the system — complete before sending this message to a real guest.\n\nHouse rules:\n- No illegal substances allowed on the property.\n- No unregistered guests allowed.\n- Minimal noise between 10 pm and 8 am.\n- No smoking anywhere on the property.\n- Pets welcome only if agreed upon in advance.\n\nWe look forward to your stay!",
-              "title": "Check In Heavenly Highlands (generic)"
             }
           ],
           "listing": {
@@ -1140,18 +1161,7 @@
           }
         }
       ],
-      "messages": [
-        {
-          "id": "farmstay-welcome-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte en Heavenly Highlands. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar tu ingreso, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (recomendamos SUV por el camino de acceso)\n\nCon esta información podemos coordinar tu llegada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "farmstay-welcome-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you to Heavenly Highlands! We'll be glad to coordinate everything for your arrival.\n\nTo manage your arrival, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (an SUV is recommended for the access road)\n\nWith this information we can coordinate your arrival ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Check in",
@@ -1241,14 +1251,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "23a-checkin",
-              "body": "Hello.\nYour arrival is just around the corner and we want to make sure it goes as smoothly as possible. If you have not yet provided the information requested in the previous message, please do so, as without it, entry will not be possible.\n\nArrival links:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\nArrival and departure instructions:\nPlease provide the vehicle registration number, full names and identification documents of all guests of legal age to enter the main entrance of the condominium.\n\nEntrance to the house:\nAt the main entrance, you will check in with the security staff, identifying yourself and your visitors. Ask the guard to direct you to house #23A. Once there, use the safe box at the main door to access the keys (code: #1991).\n\nGeneral information\n\nFirst-floor Internet:\nUsername: ITALMEX\nPassword: chupichingon\n\nSecond-floor Internet:\nUsername: ITALMEX 2D\nPassword: chupichingonup\n\nPool access:\nThe condo facilities, including the pool, are available for guest use from 9 a.m. to 9 p.m.\n\nMod cons:\nFree use of gas barbecue and access to beach club. Please note that charges may apply for any repairs or losses.\n\nHouse Rules:\n*Access to the Beach Club is included; A replacement card costs $50 if lost.\n* Respect the pool rules to avoid interruptions.\n*Visitors are not allowed due to condominium policies.\n* Avoid drying clothes visible from the pool area.\n*Glass objects are not allowed in the pool area.\n*Moderate noise after 10:00 p.m.\n* Smoking prohibited inside; Fees and penalties apply.\n* Clean and wash kitchen utensils after using them.\n* DO NOT rearrange furniture.\n* Parties or events are not allowed.\n*Pets allowed at our discretion; an additional charge applies.\n*Guests must be identified; The accommodation capacity is 8 people.\n*Visitors or additional people beyond the reservation are not allowed.\n* The consumption of illegal drugs is not allowed.\n*In case of loss of the access card, a replacement fee of $35 will be applied. If the towels or cloths become irreversibly stained, a charge of $40 will also be applied.\n* Lastly, as this is an Airbnb community and a private family home, please respect and keep the property clean before departure.\n\nWe look forward to your stay!\n\nKind regards,\nZafiro Property Managment",
-              "title": "Check In Casa 23A"
-            },
-            {
-              "id": "23a-checkin-es",
-              "body": "Hola.\nTu llegada está a punto de llegar y queremos asegurarnos de que todo salga lo mejor posible. Si aún no has proporcionado la información solicitada en el mensaje anterior, te rogamos que lo hagas, ya que sin ella no será posible el ingreso.\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\nInstrucciones de llegada y salida:\nPor favor proporcioná el número de placa del vehículo, los nombres completos y los documentos de identificación de todos los huéspedes mayores de edad, para poder ingresar por la entrada principal del condominio.\n\nEntrada a la casa:\nEn la entrada principal, vas a registrarte con el personal de seguridad, identificándote a vos y a tus visitantes. Pedile al guarda que te indique cómo llegar a la casa #23A. Una vez ahí, usá la caja de seguridad en la puerta principal para acceder a las llaves (código: #1991).\n\nInformación general\n\nInternet primer piso:\nUsuario: ITALMEX\nContraseña: chupichingon\n\nInternet segundo piso:\nUsuario: ITALMEX 2D\nContraseña: chupichingonup\n\nAcceso a la piscina:\nLas instalaciones del condominio, incluyendo la piscina, están disponibles para uso de los huéspedes de 9 a.m. a 9 p.m.\n\nComodidades:\nUso libre de parrilla a gas y acceso al beach club. Tené en cuenta que pueden aplicar cargos por reparaciones o pérdidas.\n\nReglas de la casa:\n- El acceso al Beach Club está incluido; una tarjeta de reemplazo cuesta $50 si se pierde.\n- Respetá las reglas de la piscina para evitar interrupciones.\n- No se permiten visitas por las políticas del condominio.\n- Evitá colgar ropa visible desde la zona de la piscina.\n- No se permiten objetos de vidrio en la zona de la piscina.\n- Ruido moderado después de las 10:00 p.m.\n- Prohibido fumar dentro; aplican tarifas y penalizaciones.\n- Limpiá y lavá los utensilios de cocina después de usarlos.\n- NO reordenes los muebles.\n- No se permiten fiestas ni eventos.\n- Se admiten mascotas a nuestra discreción; aplica un cargo adicional.\n- Los huéspedes deben estar identificados; la capacidad del alojamiento es de 8 personas.\n- No se permiten visitas ni personas adicionales a la reserva.\n- No está permitido el consumo de drogas ilegales.\n- En caso de pérdida de la tarjeta de acceso, se aplicará una tarifa de reemplazo de $35. Si las toallas o paños se manchan de forma irreversible, también se aplicará un cargo de $40.\n- Por último, como esta es una comunidad de Airbnb y una vivienda familiar privada, por favor respetá y mantené la propiedad limpia antes de la salida.\n\n¡Esperamos tu estadía!\n\nSaludos cordiales,\nZafiro Property Managment",
-              "title": "Check In Casa 23A (Español)"
+              "id": "u23a-ingreso",
+              "title": "Check In Casa 23A – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Hermosa Palms, casa 23A.\n\n📍 Dirección: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\n🛂 En la entrada principal del condominio, regístrate con seguridad e indica que vas a la casa 23A. Si aún no nos enviaste la placa del vehículo y los nombres y documentos de identificación de los huéspedes mayores de edad, envíalos antes de llegar: sin esos datos no podrán ingresar.\n\n🔑 Caja de seguridad en la puerta principal (llaves): #1991\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi primer piso: ITALMEX / Contraseña: chupichingon\n📶 Wi-Fi segundo piso: ITALMEX 2D / Contraseña: chupichingonup\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -1276,7 +1281,8 @@
             "url": "https://auditoria.zafiropm.com/g/afbdc39b-756b-49e7-ad29-9e06d1ac1d9c",
             "nota": "Guía digital confirmada como link fijo de esta propiedad (Zafiro confirmó que Místico usa el mismo patrón). Check-out confirmado: 11:00 AM.",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.5620728020015,-84.582859615869"
-          }
+          },
+          "destacadosMarketing": "Hermosa Palms Casa 23A  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó."
         },
         {
           "id": "u23b",
@@ -1308,14 +1314,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "23b-checkin",
-              "body": "Hello\nYour arrival is just around the corner and we want to make sure it goes as smoothly as possible. If you have not yet provided the information requested in the previous message, please do so, as without it, entry will not be possible.\n\nArrival links:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\nArrival and departure instructions:\nPlease provide the vehicle registration number, full names and identification documents of all guests of legal age to enter the main entrance of the condominium.\n\nEntrance to the house:\nAt the main entrance, guests will check in with security staff, identifying themselves and their visitors. Ask the guard to tell you how to get to house #23B. Once there, use the safe at the front door to access the keys (code: 3287).\n\nGeneral information\n\nInternet:\nUser: CASA 23\nPassword: Casahermosa23\n\nPool access:\nThe condo facilities, including the pool, are available for guest use from 8 am to 10 pm\n\nMod cons:\nFree use of gas barbecue and access to beach club. Please note that charges may apply for any repairs or losses.\n\nHouse Rules:\n*Access to the Beach Club is included; A replacement card costs $50 if lost.\n* Respect the pool rules to avoid interruptions.\n*Visitors are not allowed due to condominium policies.\n* Avoid drying clothes visible from the pool area.\n*Glass objects are not allowed in the pool area.\n*Moderate noise after 10:00 p.m.\n* Smoking prohibited inside; Fees and penalties apply.\n* Clean and wash kitchen utensils after using them.\n* DO NOT rearrange furniture.\n* Parties or events are not allowed.\n*Pets allowed at our discretion; an additional charge applies.\n*Guests must be identified; The accommodation capacity is 6 people.\n*Visitors or additional people beyond the reservation are not allowed.\n* The consumption of illegal drugs is not allowed.\n*In case of loss of the access card, a replacement fee of $35 will be applied. If the towels or cloths become irreversibly stained, a charge of $40 will also be applied.\n* Lastly, as this is an Airbnb community and a private family home, please respect and keep the property clean before departure.\n\nWe look forward to your stay!\n\nKind regards,\nZafiro Property Managment",
-              "title": "Check In Casa 23B"
-            },
-            {
-              "id": "23b-checkin-es",
-              "body": "Hola\nTu llegada está a punto de llegar y queremos asegurarnos de que todo salga lo mejor posible. Si aún no has proporcionado la información solicitada en el mensaje anterior, te rogamos que lo hagas, ya que sin ella no será posible el ingreso.\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\nInstrucciones de llegada y salida:\nPor favor proporcioná el número de placa del vehículo, los nombres completos y los documentos de identificación de todos los huéspedes mayores de edad, para poder ingresar por la entrada principal del condominio.\n\nEntrada a la casa:\nEn la entrada principal, los huéspedes van a registrarse con el personal de seguridad, identificándose ellos y sus visitantes. Pedile al guarda que te indique cómo llegar a la casa #23B. Una vez ahí, usá la caja de seguridad en la puerta principal para acceder a las llaves (código: 3287).\n\nInformación general\n\nInternet:\nUsuario: CASA 23\nContraseña: Casahermosa23\n\nAcceso a la piscina:\nLas instalaciones del condominio, incluyendo la piscina, están disponibles para uso de los huéspedes de 8 a.m. a 10 p.m.\n\nComodidades:\nUso libre de parrilla a gas y acceso al beach club. Tené en cuenta que pueden aplicar cargos por reparaciones o pérdidas.\n\nReglas de la casa:\n- El acceso al Beach Club está incluido; una tarjeta de reemplazo cuesta $50 si se pierde.\n- Respetá las reglas de la piscina para evitar interrupciones.\n- No se permiten visitas por las políticas del condominio.\n- Evitá colgar ropa visible desde la zona de la piscina.\n- No se permiten objetos de vidrio en la zona de la piscina.\n- Ruido moderado después de las 10:00 p.m.\n- Prohibido fumar dentro; aplican tarifas y penalizaciones.\n- Limpiá y lavá los utensilios de cocina después de usarlos.\n- NO reordenes los muebles.\n- No se permiten fiestas ni eventos.\n- Se admiten mascotas a nuestra discreción; aplica un cargo adicional.\n- Los huéspedes deben estar identificados; la capacidad del alojamiento es de 6 personas.\n- No se permiten visitas ni personas adicionales a la reserva.\n- No está permitido el consumo de drogas ilegales.\n- En caso de pérdida de la tarjeta de acceso, se aplicará una tarifa de reemplazo de $35. Si las toallas o paños se manchan de forma irreversible, también se aplicará un cargo de $40.\n- Por último, como esta es una comunidad de Airbnb y una vivienda familiar privada, por favor respetá y mantené la propiedad limpia antes de la salida.\n\n¡Esperamos tu estadía!\n\nSaludos cordiales,\nZafiro Property Managment",
-              "title": "Check In Casa 23B (Español)"
+              "id": "u23b-ingreso",
+              "title": "Check In Hermosa Palms Zafiro 23B – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Hermosa Palms, casa 23B.\n\n📍 Dirección: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\n🛂 En la entrada principal del condominio, regístrate con seguridad e indica que vas a la casa 23B. Si aún no nos enviaste la placa del vehículo y los nombres y documentos de identificación de los huéspedes mayores de edad, envíalos antes de llegar: sin esos datos no podrán ingresar.\n\n🔑 Caja de seguridad en la puerta principal (llaves): 3287\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi: CASA 23 / Contraseña: Casahermosa23\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -1341,21 +1342,11 @@
           "accessCode": "Código de caja: 3287",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/864a35b9-67f5-4740-bdcf-8a2f62605aa6"
-          }
+          },
+          "destacadosMarketing": "Hermosa Palms Casa 23B  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó."
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso en la caseta de seguridad, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (si vienen en carro)\n\nCon esta información podemos coordinar tu autorización de entrada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte y darte la bienvenida.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you! We'll be glad to coordinate everything for your arrival.\n\nTo manage your entry authorization at the security gate, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (if arriving by car)\n\nWith this information we can coordinate your entry authorization ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Check in",
@@ -1528,7 +1519,6 @@
     {
       "id": "malinches",
       "name": "Malinches - Hacienda Pinilla",
-      "note": "Distribución y fotos agregadas desde la ficha pública de Zafiro PM (Casa Malinches 26A).",
       "zone": "Guanacaste · Hacienda Pinilla",
       "group": "guanacaste",
       "owner": "—",
@@ -1554,7 +1544,11 @@
             ],
             [
               "Nombre Airbnb",
-              "Casa Malinches | 4BR Relax Stay | Hacienda Pinilla"
+              ""
+            ],
+            [
+              "Beach club no incluido",
+              "Se cobra $5 el día por entrar al beach club"
             ]
           ],
           "rooms": [
@@ -1565,14 +1559,9 @@
           ],
           "checkin": [
             {
-              "id": "malinches-checkin",
-              "body": "¡Hola! 😊\n\nTu día de llegada ya está aquí y queremos asegurarnos de que todo vaya lo mejor posible. Si aún no has proporcionado la información solicitada en el mensaje anterior, te rogamos que lo hagas, ya que sin ella no será posible la entrada.\n\nUbicación:\nLos Malinches, Hacienda Pinilla, Guanacaste, Costa Rica\n\nEnlace de llegada:\nGoogle Maps: https://maps.google.com/maps?daddr=10.258694448142,-85.833212037249\n\nEntrada a la casa:\nEn la entrada principal, te registrarás con el personal de seguridad, identificándote a ti y a tus visitantes. Pídele al guardia que te dirija a la Casa Malinches 26A.\n\nCódigo del portón principal (Main Gate): 2102#\nCódigo del Keypad de la casa: 1407\n\nInformación general\n\nInternet:\nRed: Mnet26A\nContraseña: SurfMalinches26A\n\nReglas de la casa:\n- No se permiten visitas debido a las políticas del condominio.\n- No se permiten objetos de vidrio en la zona de la piscina.\n- Ruido moderado después de las 10:00 pm.\n- Prohibido fumar en el interior; se aplican tarifas y penalizaciones.\n- Limpia y lava los utensilios de cocina después de usarlos.\n- NO reordenes los muebles.\n- Las fiestas o eventos no están permitidas.\n- Se admiten mascotas a discreción; se aplica un cargo adicional.\n- Los huéspedes deben identificarse antes de la llegada para que se pueda enviar la autorización al servicio de seguridad.\n- No está permitido el consumo de drogas ilegales.\n- Si las toallas o los paños se manchan irreversiblemente, se aplicará un cargo de $40.\n- Por último, como se trata de una comunidad de Airbnb y una vivienda familiar privada, respeta y mantén la propiedad limpia antes de la salida.\n\n¡Esperamos tu estancia!\n\nSaludos cordiales,\nZafiro Property Management",
-              "title": "Check In Casa Malinches 26A (Español)"
-            },
-            {
-              "id": "malinches-checkin-en",
-              "body": "Hi there! 😊\n\nYour arrival day is almost here and we want to make sure everything goes as smoothly as possible. If you haven't yet provided the information requested in the previous message, please do so, as entry won't be possible without it.\n\nLocation:\nLos Malinches, Hacienda Pinilla, Guanacaste, Costa Rica\n\nArrival link:\nGoogle Maps: https://maps.google.com/maps?daddr=10.258694448142,-85.833212037249\n\nEntering the house:\nAt the main entrance, you'll check in with security staff, identifying yourself and your visitors. Ask the guard to direct you to Casa Malinches 26A.\n\nMain Gate code: 2102#\nHouse Keypad code: 1407\n\nGeneral information\n\nInternet:\nNetwork: Mnet26A\nPassword: SurfMalinches26A\n\nHouse Rules:\n- Visitors are not allowed due to condominium policies.\n- Glass objects are not allowed in the pool area.\n- Moderate noise after 10:00 pm.\n- Smoking prohibited inside; fees and penalties apply.\n- Clean and wash kitchen utensils after using them.\n- DO NOT rearrange furniture.\n- Parties or events are not allowed.\n- Pets are allowed at our discretion; an additional charge applies.\n- Guests must be identified before arrival so authorization can be sent to security.\n- The consumption of illegal drugs is not allowed.\n- If towels or linens become irreversibly stained, a $40 charge will also apply.\n- Lastly, as this is an Airbnb community and a private family home, please respect and keep the property clean before departure.\n\nWe look forward to your stay!\n\nKind regards,\nZafiro Property Management",
-              "title": "Check In Casa Malinches 26A"
+              "id": "malinches-26a-ingreso",
+              "title": "Check In Casa Malinches 26A – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Casa Malinches 26A, Hacienda Pinilla.\n\n📍 Dirección: https://maps.google.com/maps?daddr=10.258694448142,-85.833212037249\n\n🛂 En la entrada principal, regístrate con seguridad e indica que vas a la casa Malinches 26A.\n\n🚪 Portón principal (Main Gate): 2102#\n🔑 Keypad de la casa: 1407\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi: Mnet26A / Contraseña: SurfMalinches26A\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -1595,21 +1584,11 @@
           },
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/404be756-9ca0-4ae5-9cbb-b8113449cf18"
-          }
+          },
+          "destacadosMarketing": "Casa Malinches 26A es una sofisticada villa de retiro vacacional para hasta 8 personas, ubicada en el codiciado sector de Los Malinches dentro de Hacienda Pinilla. La propiedad ofrece 4 amplias habitaciones, cada una con su propio baño privado, y una terraza cubierta diseñada para disfrutar del estilo de vida indoor-outdoor rodeado de vegetación tropical. Su ubicación privilegiada otorga un ambiente de máxima seguridad y serenidad, con opción de acceso al famoso Beach Club de Pinilla (con piscina infinita frente al mar y restaurante), campo de golf, canchas de tenis y cercanía rápida a las famosas playas de surf de Avellanas y Tamarindo."
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso en la caseta de seguridad, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (si vienen en carro)\n\nCon esta información podemos coordinar tu autorización de entrada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte y darte la bienvenida.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you! We'll be glad to coordinate everything for your arrival.\n\nTo manage your entry authorization at the security gate, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (if arriving by car)\n\nWith this information we can coordinate your entry authorization ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Casa",
@@ -1634,6 +1613,14 @@
         [
           "Acceso",
           "Desde Aeropuerto Liberia (LIR): ~1h15. Desde San José (SJO): ~4.5-5h. Se recomienda alquilar auto; dentro de Hacienda Pinilla conviene auto, carrito de golf o bicicleta para moverse."
+        ],
+        [
+          "Check In",
+          "3:00 PM"
+        ],
+        [
+          "CHeck Out",
+          "11:00 AM"
         ]
       ],
       "publicInfo": {
@@ -1720,14 +1707,9 @@
           ],
           "checkin": [
             {
-              "id": "levita-checkin",
-              "body": "¡Hola! 😊\n\nTu día de llegada ya está aquí y queremos asegurarnos de que todo vaya lo mejor posible.\n\nCheck-in: 3:00 PM\nCheck-out: 11:00 AM\n\nSe necesita vehículo 4x4 para el último tramo de camino de lastre hacia la propiedad — manejar con cuidado. No hay caseta de seguridad en la entrada, así que pueden entrar manejando directo hasta Casa 67.\n\nPara entrar a la casa principal, usen el código del teclado: 2313. Las llaves de la segunda casa (el Studio) están dentro de la casa principal, las van a encontrar ahí una vez adentro.\n\nWiFi:\nRed: Bazinga / Contraseña: Bazinga202517\nRed de invitados: Bazingaguest / Contraseña: Bazingag202517\n\nReglas de la casa:\n- No fiestas ni eventos — es una comunidad residencial tranquila.\n- No fumar ni vapear en la propiedad.\n- Horario de silencio 10 pm–7 am.\n- No alimentar a los monos; mantener puertas y mosquiteros cerrados.\n\n¡Esperamos su estancia!",
-              "title": "Check In Casa Levita (genérico, Español)"
-            },
-            {
-              "id": "levita-checkin-en",
-              "body": "Hi there! 😊\n\nYour arrival day is here and we want to make sure everything goes as smoothly as possible.\n\nCheck-in: 3:00 PM\nCheck-out: 11:00 AM\n\nA 4x4 vehicle is required for the last stretch of gravel road to the property — please drive carefully. There's no guard gate at the entrance, so you can drive straight in up to Casa 67.\n\nTo enter the main house, use the keypad code: 2313. The keys to the second house (the Studio) are inside the main house — you'll find them once you're in.\n\nWiFi:\nNetwork: Bazinga / Password: Bazinga202517\nGuest network: Bazingaguest / Password: Bazingag202517\n\nHouse rules:\n- No parties or events — it's a quiet residential community.\n- No smoking or vaping on the property.\n- Quiet hours 10 pm–7 am.\n- Please don't feed the monkeys; keep doors and screens closed.\n\nWe look forward to your stay!",
-              "title": "Check In Casa Levita (generic)"
+              "id": "levita-ingreso",
+              "title": "Check In Casa Levita – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Nosara Estates, casa 67.\n\n📍 Dirección: https://goo.gl/maps/KrWh28a7eFoydqJn8\nRecuerda que es ideal un vehículo 4x4 para llegar a la propiedad.\n\n🚪 Código de puerta: 2313\n\n📶 Wi-Fi: Bazinga / Contraseña: Bazinga202517\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -1751,21 +1733,11 @@
           "accessCode": "2313",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/eabead01-7b52-4143-9540-6621ac3f6db7"
-          }
+          },
+          "destacadosMarketing": "Lévita Nosara es un santuario arquitectónico de concepto vanguardista situado en la cima de la montaña dentro del desarrollo privado Nosara Estates. Diseñada para hasta 6 personas, la villa destaca por sus imponentes paredes de vidrio que se abren hacia la selva tropical, ofreciendo vistas panorámicas despejadas hacia el Océano Pacífico, piscina privada y 4 dormitorios con panorámicas propias. Su ubicación estratégica en las alturas brinda una privacidad total en un entorno rodeado de naturaleza, situándose a solo 15-20 minutos en auto (se requiere vehículo 4x4) de las icónicas Playas Guiones y Garza, reconocidas mundialmente por sus escuelas de surf, centros de yoga y gastronomía sostenible."
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte en Casa Lévita + Studio, en Nosara. Antes de tu llegada, por favor completá el formulario de check-in que te enviamos por correo — con eso ya queda todo listo, esta propiedad no tiene caseta de seguridad ni control en la entrada.\n\n¡Será un placer recibirte y esperamos que disfrutes muchísimo tu estadía!",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you to Casa Lévita + Studio in Nosara. Before your arrival, please complete the check-in form we sent you by email — that's all you need, this property has no security gate or entrance check-in.\n\nWe look forward to welcoming you and hope you have a wonderful stay!",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Casa",
@@ -1861,6 +1833,7 @@
       "units": [
         {
           "id": "ocean-nest-1801",
+          "app": "HAC",
           "num": "1801",
           "pax": "4",
           "name": "Ocean Nest",
@@ -1871,14 +1844,26 @@
             ],
             [
               "Caja de llaves",
-              "1801"
+              "1944"
+            ],
+            [
+              "Waze",
+              "https://waze.com/ul/hd1eydp96g"
             ]
           ],
-          "accessCode": "Caja de llaves (puerta del apartamento) 1801",
+          "accessCode": "Caja de llaves (puerta del apartamento) 1944",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/c7c36b35-b349-4c11-8bb7-0029c5b4f1da",
-            "comoLlegar": "https://www.google.com/maps/dir/?api=1&destination=9.622088%2C-84.636516"
-          }
+            "comoLlegar": "https://maps.app.goo.gl/jaaJ3CxrkmtBVxKcA"
+          },
+          "destacadosMarketing": "Ocean Nest (Apartamento 1801) es un moderno condominio urbano de playa ubicado en los pisos más altos de la torre Live Jacó. Diseñado para parejas, pequeñas familias o profesionales en teletrabajo de hasta 4 personas, ofrece vistas panorámicas al mar y a la montaña, estacionamiento privado. Su mayor fortaleza es su ubicación privilegiada sobre la Avenida Pastor Díaz: estás a un corto paseo caminando de la playa, supermercados, restaurantes y vida nocturna, disfrutando dentro de la torre de amenidades estilo resort urbano que incluyen piscinas, gimnasio y área de coworking.",
+          "checkin": [
+            {
+              "id": "ocean-nest-1801-ingreso",
+              "title": "Check In Ocean Nest – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Condominio Live Jaco, apartamento 1801.\n\n📍 Dirección: https://www.google.com/maps/dir/?api=1&destination=9.622088%2C-84.636516\n\n🚪 Código de la caja: # 1944\n\n📶 Wi-Fi: Ocean Nest / Clave: Nest1801\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
         }
       ],
       "messages": [],
@@ -1894,6 +1879,14 @@
         [
           "Parqueo",
           "Espacio 172, incluido en la estadía (1 carro)"
+        ],
+        [
+          "Codigo Acceso",
+          "6813#"
+        ],
+        [
+          "Utiliza la llave física que está dentro del lockbox.",
+          "1801"
         ]
       ],
       "publicInfo": {
@@ -1918,15 +1911,14 @@
         "destacados": []
       },
       "requisitosCheckIn": {
-        "detalle": "El ingreso al condominio y a las áreas comunes es con un código QR generado desde la app del condominio — se le envía al huésped junto con las instrucciones de llegada.",
-        "resumen": "Generar y enviar el código QR de acceso al condominio a través de la app de Live Jaco."
+        "detalle": "El ingreso al condominio y a las áreas comunes es con un código QR generado desde la app HAC — se le envía al huésped junto con las instrucciones de llegada.",
+        "resumen": "Generar y enviar el código QR de acceso al condominio a través de la app HAC."
       },
       "camposPersonalizados": {}
     },
     {
       "id": "praia",
       "name": "Casa Praia",
-      "note": "En las guías de cada propiedad está la información de la clave y del internet.",
       "zone": "Jacó · The Town at Praia",
       "group": "jaco",
       "owner": "Bruno Casalvolone",
@@ -1962,14 +1954,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia43-checkin",
-              "body": "Hello,\n\nWe're so excited to welcome you! Your stay is just around the corner, so here's everything you need for a smooth and easy check-in.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(Only 1 minute from the beach and downtown Jacó)\n\nArrival links:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEarly check-in or late check-out must be requested in advance and are subject to availability, depending on arrivals or departures that day. If not requested or confirmed, please respect these times so our cleaning team can prepare the house properly.\n\nCheck-in & House Access:\nWhen you arrive, please stop by the community security gate and give your name. They'll point you straight to your assigned house.\n\nAccess details for your home:\n- KeyPad Code: 567763\n- Wifi Name: Praia 43\n- Wifi Password: cocodrilo\n\nHow to Unlock the Door:\n1. Touch the keypad to wake it up.\n2. Enter your code: 567763\n3. You'll hear a beep and see a confirmation light, then you can open the door.\n4. If it doesn't open, wait a few seconds and re-enter the code slowly.\nAfter 5 incorrect attempts, the keypad will lock for 1 minute as a safety feature.\n\nHow to Lock the Door:\n- From inside: turn the thumb-turn knob until the bolt extends.\n- From outside: close the door and press the lock icon on the keypad, or simply wait if auto-lock is enabled (it will lock itself after a few seconds).\n\nQuick House Rules:\n- Only registered guests allowed inside.\n- No parties or loud music.\n- No smoking inside the house.\n- Please keep furniture in its place.\n- Respect Maximum occupancy of the listing.\n\nIf you need anything before or during your stay, we're here for you. Enjoy your time at Praia!",
-              "title": "Check In Praia 43"
-            },
-            {
-              "id": "praia43-checkin-es",
-              "body": "¡Hola!\n\n¡Estamos muy emocionados de recibirte! Tu estadía está a la vuelta de la esquina, así que aquí tenés todo lo que necesitás para un check-in fácil y sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(A solo 1 minuto de la playa y del centro de Jacó)\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad, según las llegadas o salidas de ese día. Si no se solicita o confirma, por favor respetá estos horarios para que nuestro equipo de limpieza pueda preparar la casa correctamente.\n\nCheck-in y acceso a la casa:\nAl llegar, por favor pasá por la caseta de seguridad de la comunidad y dá tu nombre. Ellos te van a indicar exactamente cómo llegar a tu casa asignada.\n\nDatos de acceso a tu casa:\n- Código del KeyPad: 567763\n- Nombre de la red WiFi: Praia 43\n- Contraseña del WiFi: cocodrilo\n\nCómo abrir la puerta:\n1. Tocá el teclado para activarlo.\n2. Ingresá tu código: 567763\n3. Vas a escuchar un beep y ver una luz de confirmación, y ahí podés abrir la puerta.\n4. Si no abre, esperá unos segundos y volvé a ingresar el código despacio.\nDespués de 5 intentos incorrectos, el teclado se bloquea por 1 minuto como medida de seguridad.\n\nCómo cerrar la puerta:\n- Desde adentro: girá la perilla hasta que el pasador se extienda.\n- Desde afuera: cerrá la puerta y presioná el ícono de candado en el teclado, o simplemente esperá si el bloqueo automático está activado (se cierra solo después de unos segundos).\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la casa.\n- Por favor mantené los muebles en su lugar.\n- Respetá la capacidad máxima de la propiedad.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte. ¡Disfrutá tu tiempo en Praia!",
-              "title": "Check In Praia 43 (Español)"
+              "id": "praia43-ingreso",
+              "title": "Check In Praia 43 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 43.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 567763 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 43 / Contraseña: cocodrilo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -1996,7 +1983,8 @@
             "url": "https://auditoria.zafiropm.com/g/9fb36a72-02b6-4426-9805-d5f81800f5f4",
             "nota": "Guía digital de esta unidad (probablemente link fijo por propiedad, igual que Casa Mística). Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida.",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391"
-          }
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
         },
         {
           "id": "praia40",
@@ -2027,14 +2015,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia40-checkin",
-              "body": "Hello,\n\nWe're so excited to welcome you! Your stay is just around the corner, so here's everything you need for a smooth and easy check-in.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(Only 1 minute from the beach and downtown Jacó)\n\nArrival links:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEarly check-in or late check-out must be requested in advance and are subject to availability, depending on arrivals or departures that day. If not requested or confirmed, please respect these times so our cleaning team can prepare the house properly.\n\nCheck-in & House Access:\nWhen you arrive, please stop by the community security gate and give your name. They'll point you straight to your assigned house.\n\nAccess details for your home:\n- Touch Pad Code: 225043\n- Wifi Name: Praia 40\n- Wifi Password: monocongo\n\nHow to Unlock the Door:\n1. Touch the pad to wake it up.\n2. Enter your code: 225043\n3. You'll hear a beep and see a confirmation light, then you can open the door.\n4. If it doesn't open, wait a few seconds and re-enter the code slowly.\nAfter 5 incorrect attempts, the pad will lock for 1 minute as a safety feature.\n\nHow to Lock the Door:\n- From inside: turn the thumb-turn knob until the bolt extends.\n- From outside: close the door and press the lock icon on the pad, or simply wait if auto-lock is enabled (it will lock itself after a few seconds).\n\nQuick House Rules:\n- Only registered guests allowed inside.\n- No parties or loud music.\n- No smoking inside the house.\n- Please keep furniture in its place.\n- Respect Maximum occupancy of the listing.\n\nIf you need anything before or during your stay, we're here for you. Enjoy your time at Praia!",
-              "title": "Check In Praia 40"
-            },
-            {
-              "id": "praia40-checkin-es",
-              "body": "¡Hola!\n\n¡Estamos muy emocionados de recibirte! Tu estadía está a la vuelta de la esquina, así que aquí tenés todo lo que necesitás para un check-in fácil y sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(A solo 1 minuto de la playa y del centro de Jacó)\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad, según las llegadas o salidas de ese día. Si no se solicita o confirma, por favor respetá estos horarios para que nuestro equipo de limpieza pueda preparar la casa correctamente.\n\nCheck-in y acceso a la casa:\nAl llegar, por favor pasá por la caseta de seguridad de la comunidad y dá tu nombre. Ellos te van a indicar exactamente cómo llegar a tu casa asignada.\n\nDatos de acceso a tu casa:\n- Código del Touch Pad: 225043\n- Nombre de la red WiFi: Praia 40\n- Contraseña del WiFi: monocongo\n\nCómo abrir la puerta:\n1. Tocá el teclado para activarlo.\n2. Ingresá tu código: 225043\n3. Vas a escuchar un beep y ver una luz de confirmación, y ahí podés abrir la puerta.\n4. Si no abre, esperá unos segundos y volvé a ingresar el código despacio.\nDespués de 5 intentos incorrectos, el teclado se bloquea por 1 minuto como medida de seguridad.\n\nCómo cerrar la puerta:\n- Desde adentro: girá la perilla hasta que el pasador se extienda.\n- Desde afuera: cerrá la puerta y presioná el ícono de candado en el teclado, o simplemente esperá si el bloqueo automático está activado (se cierra solo después de unos segundos).\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la casa.\n- Por favor mantené los muebles en su lugar.\n- Respetá la capacidad máxima de la propiedad.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte. ¡Disfrutá tu tiempo en Praia!",
-              "title": "Check In Praia 40 (Español)"
+              "id": "praia40-ingreso",
+              "title": "Check In Praia 40 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 40.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 225043 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 40 / Contraseña: monocongo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2061,7 +2044,8 @@
             "url": "https://auditoria.zafiropm.com/g/7af6a4b3-0869-4f66-9abd-01163252e9e9",
             "nota": "Guía digital de esta unidad. Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida (mismo patrón que Praia 43).",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836"
-          }
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
         },
         {
           "id": "praia38",
@@ -2092,14 +2076,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia38-checkin",
-              "body": "Hello,\n\nWe're so excited to welcome you! Your stay is just around the corner, so here's everything you need for a smooth and easy check-in.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(Only 1 minute from the beach and downtown Jacó)\n\nArrival links:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEarly check-in or late check-out must be requested in advance and are subject to availability, depending on arrivals or departures that day. If not requested or confirmed, please respect these times so our cleaning team can prepare the house properly.\n\nCheck-in & House Access:\nWhen you arrive, please stop by the community security gate and give your name. They'll point you straight to your assigned house.\n\nAccess details for your home:\n- KeyPad Code: 531262\n- Wifi Name: Praia 38\n- Wifi Password: colablanca\n\nHow to Unlock the Door:\n1. Touch the keypad to wake it up.\n2. Enter your code: 531262\n3. You'll hear a beep and see a confirmation light, then you can open the door.\n4. If it doesn't open, wait a few seconds and re-enter the code slowly.\nAfter 5 incorrect attempts, the keypad will lock for 1 minute as a safety feature.\n\nHow to Lock the Door:\n- From inside: turn the thumb-turn knob until the bolt extends.\n- From outside: close the door and press the lock icon on the keypad, or simply wait if auto-lock is enabled (it will lock itself after a few seconds).\n\nQuick House Rules:\n- Only registered guests allowed inside.\n- No parties or loud music.\n- No smoking inside the house.\n- Please keep furniture in its place.\n- Respect Maximum occupancy of the listing.\n\nIf you need anything before or during your stay, we're here for you. Enjoy your time at Praia!",
-              "title": "Check In Praia 38"
-            },
-            {
-              "id": "praia38-checkin-es",
-              "body": "¡Hola!\n\n¡Estamos muy emocionados de recibirte! Tu estadía está a la vuelta de la esquina, así que aquí tenés todo lo que necesitás para un check-in fácil y sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(A solo 1 minuto de la playa y del centro de Jacó)\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1ey7k83b\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad, según las llegadas o salidas de ese día. Si no se solicita o confirma, por favor respetá estos horarios para que nuestro equipo de limpieza pueda preparar la casa correctamente.\n\nCheck-in y acceso a la casa:\nAl llegar, por favor pasá por la caseta de seguridad de la comunidad y dá tu nombre. Ellos te van a indicar exactamente cómo llegar a tu casa asignada.\n\nDatos de acceso a tu casa:\n- Código del KeyPad: 531262\n- Nombre de la red WiFi: Praia 38\n- Contraseña del WiFi: colablanca\n\nCómo abrir la puerta:\n1. Tocá el teclado para activarlo.\n2. Ingresá tu código: 531262\n3. Vas a escuchar un beep y ver una luz de confirmación, y ahí podés abrir la puerta.\n4. Si no abre, esperá unos segundos y volvé a ingresar el código despacio.\nDespués de 5 intentos incorrectos, el teclado se bloquea por 1 minuto como medida de seguridad.\n\nCómo cerrar la puerta:\n- Desde adentro: girá la perilla hasta que el pasador se extienda.\n- Desde afuera: cerrá la puerta y presioná el ícono de candado en el teclado, o simplemente esperá si el bloqueo automático está activado (se cierra solo después de unos segundos).\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la casa.\n- Por favor mantené los muebles en su lugar.\n- Respetá la capacidad máxima de la propiedad.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte. ¡Disfrutá tu tiempo en Praia!",
-              "title": "Check In Praia 38 (Español)"
+              "id": "praia38-ingreso",
+              "title": "Check In Praia 38 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 38.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 531262 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 38 / Contraseña: colablanca\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2126,7 +2105,8 @@
             "url": "https://auditoria.zafiropm.com/g/887c7fd2-491d-481b-a203-7a3b4aa7907e",
             "nota": "Guía digital de esta unidad (mismo patrón que Praia 40/43: A/C automático, cerrar sesión de streaming, personal de mantenimiento uniformado, checklist de basura/salida).",
             "comoLlegar": "https://maps.google.com/maps?daddr=9.606667,-84.6166641"
-          }
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
         },
         {
           "id": "praia37",
@@ -2157,14 +2137,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia37-checkin",
-              "body": "Hello,\n\nWe're so excited to welcome you! Your stay is just around the corner, so here's everything you need for a smooth and easy check-in.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(Only 1 minute from the beach and downtown Jacó)\n\nArrival links:\nWaze: https://waze.com/ul/hd1eyds8pj\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEarly check-in or late check-out must be requested in advance and are subject to availability, depending on arrivals or departures that day. If not requested or confirmed, please respect these times so our cleaning team can prepare the house properly.\n\nCheck-in & House Access:\nWhen you arrive, please stop by the community security gate and give your name. They'll point you straight to your assigned house.\n\nAccess details for your home:\n- KeyPad Code: 841323\n- Wifi Name: Praia 37\n- Wifi Password: tortugabaula\n\nHow to Unlock the Door:\n1. Touch the keypad to wake it up.\n2. Enter your code: 841323\n3. You'll hear a beep and see a confirmation light, then you can open the door.\n4. If it doesn't open, wait a few seconds and re-enter the code slowly.\nAfter 5 incorrect attempts, the keypad will lock for 1 minute as a safety feature.\n\nHow to Lock the Door:\n- From inside: turn the thumb-turn knob until the bolt extends.\n- From outside: close the door and press the lock icon on the keypad, or simply wait if auto-lock is enabled (it will lock itself after a few seconds).\n\nQuick House Rules:\n- Only registered guests allowed inside.\n- No parties or loud music.\n- No smoking inside the house.\n- Please keep furniture in its place.\n- Respect Maximum occupancy of the listing.\n\nIf you need anything before or during your stay, we're here for you. Enjoy your time at Praia!",
-              "title": "Check In Praia 37"
-            },
-            {
-              "id": "praia37-checkin-es",
-              "body": "¡Hola!\n\n¡Estamos muy emocionados de recibirte! Tu estadía está a la vuelta de la esquina, así que aquí tenés todo lo que necesitás para un check-in fácil y sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(A solo 1 minuto de la playa y del centro de Jacó)\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1eyds8pj\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad, según las llegadas o salidas de ese día. Si no se solicita o confirma, por favor respetá estos horarios para que nuestro equipo de limpieza pueda preparar la casa correctamente.\n\nCheck-in y acceso a la casa:\nAl llegar, por favor pasá por la caseta de seguridad de la comunidad y dá tu nombre. Ellos te van a indicar exactamente cómo llegar a tu casa asignada.\n\nDatos de acceso a tu casa:\n- Código del KeyPad: 841323\n- Nombre de la red WiFi: Praia 37\n- Contraseña del WiFi: tortugabaula\n\nCómo abrir la puerta:\n1. Tocá el teclado para activarlo.\n2. Ingresá tu código: 841323\n3. Vas a escuchar un beep y ver una luz de confirmación, y ahí podés abrir la puerta.\n4. Si no abre, esperá unos segundos y volvé a ingresar el código despacio.\nDespués de 5 intentos incorrectos, el teclado se bloquea por 1 minuto como medida de seguridad.\n\nCómo cerrar la puerta:\n- Desde adentro: girá la perilla hasta que el pasador se extienda.\n- Desde afuera: cerrá la puerta y presioná el ícono de candado en el teclado, o simplemente esperá si el bloqueo automático está activado (se cierra solo después de unos segundos).\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la casa.\n- Por favor mantené los muebles en su lugar.\n- Respetá la capacidad máxima de la propiedad.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte. ¡Disfrutá tu tiempo en Praia!",
-              "title": "Check In Praia 37 (Español)"
+              "id": "praia37-ingreso",
+              "title": "Check In Praia 37 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 37.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 841323 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 37 / Contraseña: tortugabaula\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2190,7 +2165,8 @@
           "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/5f0e5b7b-7e50-4533-ac72-4738cd7fb336"
-          }
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
         },
         {
           "id": "praia42",
@@ -2221,14 +2197,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia42-checkin",
-              "body": "Hello,\n\nWe're so excited to welcome you! Your stay is just around the corner, so here's everything you need for a smooth and easy check-in.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(Only 1 minute from the beach and downtown Jacó)\n\nArrival links:\nWaze: https://waze.com/ul/hd1eyds8pj\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEarly check-in or late check-out must be requested in advance and are subject to availability, depending on arrivals or departures that day. If not requested or confirmed, please respect these times so our cleaning team can prepare the house properly.\n\nCheck-in & House Access:\nWhen you arrive, please stop by the community security gate and give your name. They'll point you straight to your assigned house.\n\nAccess details for your home:\n- KeyPad Code: 755714\n- Wifi Name: Praia 42\n- Wifi Password: laparoja\n\nHow to Unlock the Door:\n1. Touch the keypad to wake it up.\n2. Enter your code: 755714\n3. You'll hear a beep and see a confirmation light, then you can open the door.\n4. If it doesn't open, wait a few seconds and re-enter the code slowly.\nAfter 5 incorrect attempts, the keypad will lock for 1 minute as a safety feature.\n\nHow to Lock the Door:\n- From inside: turn the thumb-turn knob until the bolt extends.\n- From outside: close the door and press the lock icon on the keypad, or simply wait if auto-lock is enabled (it will lock itself after a few seconds).\n\nQuick House Rules:\n- Only registered guests allowed inside.\n- No parties or loud music.\n- No smoking inside the house.\n- Please keep furniture in its place.\n- Respect Maximum occupancy of the listing.\n\nIf you need anything before or during your stay, we're here for you. Enjoy your time at Praia!",
-              "title": "Check In Praia 42"
-            },
-            {
-              "id": "praia42-checkin-es",
-              "body": "¡Hola!\n\n¡Estamos muy emocionados de recibirte! Tu estadía está a la vuelta de la esquina, así que aquí tenés todo lo que necesitás para un check-in fácil y sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(A solo 1 minuto de la playa y del centro de Jacó)\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1eyds8pj\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad, según las llegadas o salidas de ese día. Si no se solicita o confirma, por favor respetá estos horarios para que nuestro equipo de limpieza pueda preparar la casa correctamente.\n\nCheck-in y acceso a la casa:\nAl llegar, por favor pasá por la caseta de seguridad de la comunidad y dá tu nombre. Ellos te van a indicar exactamente cómo llegar a tu casa asignada.\n\nDatos de acceso a tu casa:\n- Código del KeyPad: 755714\n- Nombre de la red WiFi: Praia 42\n- Contraseña del WiFi: laparoja\n\nCómo abrir la puerta:\n1. Tocá el teclado para activarlo.\n2. Ingresá tu código: 755714\n3. Vas a escuchar un beep y ver una luz de confirmación, y ahí podés abrir la puerta.\n4. Si no abre, esperá unos segundos y volvé a ingresar el código despacio.\nDespués de 5 intentos incorrectos, el teclado se bloquea por 1 minuto como medida de seguridad.\n\nCómo cerrar la puerta:\n- Desde adentro: girá la perilla hasta que el pasador se extienda.\n- Desde afuera: cerrá la puerta y presioná el ícono de candado en el teclado, o simplemente esperá si el bloqueo automático está activado (se cierra solo después de unos segundos).\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la casa.\n- Por favor mantené los muebles en su lugar.\n- Respetá la capacidad máxima de la propiedad.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte. ¡Disfrutá tu tiempo en Praia!",
-              "title": "Check In Praia 42 (Español)"
+              "id": "praia42-ingreso",
+              "title": "Check In Praia 42 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 42.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 755714 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 42 / Contraseña: laparoja\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2252,7 +2223,8 @@
           "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/b97cd724-3f79-4658-b555-28c74f00629f"
-          }
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
         },
         {
           "id": "praia41",
@@ -2283,14 +2255,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia41-checkin",
-              "body": "Hello,\n\nWe're so excited to welcome you! Your stay is just around the corner, so here's everything you need for a smooth and easy check-in.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(Only 1 minute from the beach and downtown Jacó)\n\nArrival links:\nWaze: https://waze.com/ul/hd1eyds8pj\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEarly check-in or late check-out must be requested in advance and are subject to availability, depending on arrivals or departures that day. If not requested or confirmed, please respect these times so our cleaning team can prepare the house properly.\n\nCheck-in & House Access:\nWhen you arrive, please stop by the community security gate and give your name. They'll point you straight to your assigned house.\n\nAccess details for your home:\n- KeyPad Code: 703571\n- Wifi Name: Praia 41\n- Wifi Password: osoperezoso\n\nHow to Unlock the Door:\n1. Touch the keypad to wake it up.\n2. Enter your code: 703571\n3. You'll hear a beep and see a confirmation light, then you can open the door.\n4. If it doesn't open, wait a few seconds and re-enter the code slowly.\nAfter 5 incorrect attempts, the keypad will lock for 1 minute as a safety feature.\n\nHow to Lock the Door:\n- From inside: turn the thumb-turn knob until the bolt extends.\n- From outside: close the door and press the lock icon on the keypad, or simply wait if auto-lock is enabled (it will lock itself after a few seconds).\n\nQuick House Rules:\n- Only registered guests allowed inside.\n- No parties or loud music.\n- No smoking inside the house.\n- Please keep furniture in its place.\n- Respect Maximum occupancy of the listing.\n\nIf you need anything before or during your stay, we're here for you. Enjoy your time at Praia!",
-              "title": "Check In Praia 41"
-            },
-            {
-              "id": "praia41-checkin-es",
-              "body": "¡Hola!\n\n¡Estamos muy emocionados de recibirte! Tu estadía está a la vuelta de la esquina, así que aquí tenés todo lo que necesitás para un check-in fácil y sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nThe Town at Praia – Jacó, Puntarenas, Costa Rica\n(A solo 1 minuto de la playa y del centro de Jacó)\n\nEnlaces de llegada:\nWaze: https://waze.com/ul/hd1eyds8pj\nGoogle Maps: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad, según las llegadas o salidas de ese día. Si no se solicita o confirma, por favor respetá estos horarios para que nuestro equipo de limpieza pueda preparar la casa correctamente.\n\nCheck-in y acceso a la casa:\nAl llegar, por favor pasá por la caseta de seguridad de la comunidad y dá tu nombre. Ellos te van a indicar exactamente cómo llegar a tu casa asignada.\n\nDatos de acceso a tu casa:\n- Código del KeyPad: 703571\n- Nombre de la red WiFi: Praia 41\n- Contraseña del WiFi: osoperezoso\n\nCómo abrir la puerta:\n1. Tocá el teclado para activarlo.\n2. Ingresá tu código: 703571\n3. Vas a escuchar un beep y ver una luz de confirmación, y ahí podés abrir la puerta.\n4. Si no abre, esperá unos segundos y volvé a ingresar el código despacio.\nDespués de 5 intentos incorrectos, el teclado se bloquea por 1 minuto como medida de seguridad.\n\nCómo cerrar la puerta:\n- Desde adentro: girá la perilla hasta que el pasador se extienda.\n- Desde afuera: cerrá la puerta y presioná el ícono de candado en el teclado, o simplemente esperá si el bloqueo automático está activado (se cierra solo después de unos segundos).\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la casa.\n- Por favor mantené los muebles en su lugar.\n- Respetá la capacidad máxima de la propiedad.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte. ¡Disfrutá tu tiempo en Praia!",
-              "title": "Check In Praia 41 (Español)"
+              "id": "praia41-ingreso",
+              "title": "Check In Praia 41 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 41.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 703571 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 41 / Contraseña: osoperezoso\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2316,21 +2283,11 @@
           "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/e0ee8181-fe9e-4450-bd38-b367ab9438a7"
-          }
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso en la caseta de seguridad, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (si vienen en carro)\n\nCon esta información podemos coordinar tu autorización de entrada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte y darte la bienvenida.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you! We'll be glad to coordinate everything for your arrival.\n\nTo manage your entry authorization at the security gate, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (if arriving by car)\n\nWith this information we can coordinate your entry authorization ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Check in",
@@ -2362,7 +2319,7 @@
         ],
         [
           "Mascotas",
-          "Solo de servicio"
+          "Si se aceptan pero deben seguir las normas del condominio"
         ],
         [
           "Visitantes",
@@ -2527,33 +2484,33 @@
             [
               "WiFi",
               "JunglyPH / PuraVida"
+            ],
+            [
+              "Parqueo",
+              "Hay espacio para dos carros, uno detrás del otro, es doble "
             ]
           ],
           "forms": "NO",
           "correo": "recepcion@condominioqbo.com",
           "checkin": [
             {
-              "id": "u1422-checkin",
-              "body": "¡Hola de nuevo! 😊\n\n¡Tu llegada está casi aquí!\n\n¡Queremos que te sientas como en casa y disfrutes de tu estancia en este espacio diseñado para ti! Es importante mencionar que este apartamento es un hogar, así que trátalo como tratarías el espacio de tu amigo o familiar.\n\nCuando llegues a Q-Bo Skyhomes, puedes aparcar delante del edificio. Entra y avisa al conserje de que te vas a alojar en el apartamento 1422. Te darán acceso al apartamento, encontrarás la tarjeta de acceso y la llave en el apartamento, así que cuídalas bien.\n\nPlaza de aparcamiento:\nSi has solicitado una plaza de aparcamiento, después de hacer el registro de entrada y tener tu tarjeta de acceso, puedes aparcar tu coche. El aparcamiento se encuentra en la parte trasera del edificio (norte), en el tercer piso (304). Una vez que hayas aparcado, puedes coger el ascensor por la rampa, pulsar 1 (primer piso) y dirigirte a los ascensores por el vestíbulo. Con la tarjeta en la mano, colócala en la caja de acceso negra y pulsa 14.\n\nHemos dejado algunos artículos en la cocina para tu comodidad: café costarricense, pimienta negra, aceite de oliva, sal y otras especias.\n\nTe agradeceríamos que revisaras las normas de la casa.\n\nHORARIO DE LAS ZONAS COMUNES:\nJacuzzis de contraste (planta 2): abierto de lunes a domingo de 5:00 a 22:00 horas. Cerrado por mantenimiento los lunes de 9:00 a 13:00 horas y los viernes de 10:00 a 12:00 horas.\nPiscina semiolímpica: abierta de lunes a domingo de 5:00 a 22:00 horas. Cerrada por mantenimiento los lunes de 9:00 a 13:00 horas y los viernes de 10:00 a 12:00 horas.\nGIMNASIO (pesas en el piso 2, cardio en el piso 15): abierto de lunes a domingo de 5:00 a 22:00 horas.\nSauna y spa: abierto de lunes a domingo de 7:00 a 22:00 horas. Las reservas se realizan a través de nosotros, por lo que si deseas utilizarlo, envíanos un mensaje (sujeto a disponibilidad).\nSala de masajes: abierta de lunes a domingo de 7:00 a 22:00 horas. Las reservas se realizan a través de nosotros, por lo que si deseas utilizarla, envíanos un mensaje (sujeto a disponibilidad).\nCo-Working: Abierto de lunes a domingo de 7:00 a.m. a 12:00 p.m. El tiempo máximo de reserva de las salas es de 2 horas. Las reservas se realizan a través de nosotros, por lo que si deseas utilizarlo, envíanos un mensaje (sujeto a disponibilidad).\nJacuzzi (planta 15): Abierto de lunes a domingo de 7:00 a.m. a 10:00 p.m. El horario de burbujas es de lunes a viernes: de 10:00 a.m. a 12:00 p.m. / de 2:00 p.m. a 4:00 p.m. / de 6:00 p.m. a 10:00 p.m.; sábados y domingos: de 7:00 a.m. a 10:00 p.m.\n\nTen en cuenta que cualquier daño en las zonas dará lugar a una penalización por las reparaciones que el huésped deberá cubrir. No está permitido fumar ni consumir alcohol.\n\nTe rogamos que cuides la ropa de cama y las toallas. Ten cuidado de no manchar ni dañarlas, ya que este es un alojamiento, no un hotel. Si se detecta algún daño, se cobrará una tarifa de 35 dólares por artículo dañado.\n\nDespués de tu salida, inspeccionaremos el apartamento. Si algún artículo está dañado, manchado o perdido, te informaremos y procederemos con un cargo si corresponde.\n\nAquí tienes la información del wifi:\nNombre de la red wifi: JunglyPH\nContraseña: PuraVida\n\nEsperamos que te sientas como en casa en este hermoso espacio y, si falta algo, no dudes en ponerte en contacto con nuestro equipo para preguntar.\n\nEnviarnos mensajes a través de Airbnb es siempre la mejor opción.\n\nGracias y que tengas una buena estancia.\nVaro y Michi",
-              "title": "Check In Qbo 1422 (Español)"
-            },
-            {
-              "id": "u1422-checkin-en",
-              "body": "Hello again, [guest first name]\n\nYour arrival is almost here!\n\nWe want you to feel at home and enjoy your stay in this space designed for you! It's important to mention that this apartment is a home, so please treat it as you would treat your friend or family's space.\n\nWhen you arrive at Q-Bo Skyhomes, you can park in front of the building. Enter and let the concierge know that you are staying in apartment 1422. They will give you access to the apartment, you will find the access card and the key at the apartment, so please take good care of them.\n\nParking Spot:\nIf you requested a parking spot, after you check in and have your access card, you can park your car. Parking is located at the back of the building (North), on the 3rd floor (306). Once you are parked, you can take the elevator by the ramp, press 1 (first floor), and head to the elevators by the lobby. With your card in hand, place it on the black access box and press 14.\n\nWe have left some items in the kitchen for your convenience: Costa Rican coffee, black pepper, olive oil, salt, and other spices.\n\nWe appreciate if you can review our house rules.\n\nCOMMON AREAS SCHEDULE:\nContrast Jacuzzis (Floor 2): Open Monday to Sunday from 5:00 a.m. to 10:00 p.m. Closed for maintenance on Mondays from 9 a.m. to 1 p.m. and Fridays from 10 a.m. to 12 p.m.\nSemi-Olympic Pool: Open Monday to Sunday from 5:00 a.m. to 10:00 p.m. Closed for maintenance on Mondays from 9 a.m. to 1 p.m. and Fridays from 10 a.m. to 12 p.m.\nGYM (Weights on Floor 2, Cardio on Floor 15): Open Monday to Sunday from 5:00 a.m. to 10:00 p.m.\nSauna and Spa: Open Monday to Sunday from 7:00 a.m. to 10:00 p.m. Reservations are made through us (subject to availability).\nMassage Room: Open Monday to Sunday from 7:00 a.m. to 10:00 p.m. Reservations are made through us (subject to availability).\nCo-Working: Open Monday to Sunday from 7:00 a.m. to 12:00 p.m. The maximum reservation time for rooms is 2 hours. Reservations are made through us (subject to availability).\nJacuzzi (Floor 15): Open Monday to Sunday from 7:00 a.m. to 10:00 p.m. Bubble hours are Monday-Friday: 10:00 a.m. to 12:00 p.m. / 2:00 p.m. to 4:00 p.m. / 6:00 p.m. to 10:00 p.m.; Saturdays and Sundays: 7:00 a.m. to 10:00 p.m.\n\nPlease note that any damage to the areas will result in a penalty fee for repairs that the guest must cover. Smoking and alcohol consumption are not allowed.\n\nWe kindly request you take care of the bedding and towels. Be careful not to stain or damage them, as this is a home, not a hotel. If any damage is detected, a fee of $35 per damaged item will be charged.\n\nAfter your check-out, we will inspect the apartment. If any items are damaged, stained, or lost, we'll inform you and proceed with a charge if applicable.\n\nWifi Name: JunglyPH\nPassword: PuraVida\n\nWe hope you feel at home in this beautiful space, and if anything is missing, please don't hesitate to reach out to our team to ask!\n\nMessaging us through Airbnb is always the best option.\n\nThank you, and have a good stay.\nVaro & Michi",
-              "title": "Check In Qbo 1422"
+              "id": "u1422-ingreso",
+              "title": "Check In Qbo 1422 – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Q-Bo Skyhomes (1422).\n\n📍 Ubicación: https://maps.app.goo.gl/keX7Qm7vVfgr4MGp7\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 1422.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia).\n\nCódigo de ingreso de la puerta: 18222214#\n\nEl espacio de parqueo asignado sería: 304\n\nWiFi: JunglyPH / Password : PuraVida\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
             }
           ],
           "parqueo": "304",
-          "whatsapp": "NO"
+          "whatsapp": "NO",
+          "destacadosMarketing": "Qbo Skyhomes (Apartamento 1422) es un sofisticado condominio ejecutivo ubicado en el elegante sector residencial de Rohrmoser, San José, directamente frente al tranquilo Parque del Café. Diseñado para hasta 4 personas, la unidad combina interiores de diseño con vistas hacia las montañas del Valle Central. Su ubicación es altamente estratégica para diplomáticos, ejecutivos y turistas de ciudad: conecta de forma directa con el Aeropuerto Internacional Juan Santamaría (SJO a 15 min), La Sabana y Escazú. La torre destaca por sus amenidades de clase mundial: piscina semi-olímpica, jacuzzis de contraste, gimnasio de dos niveles (cardio en piso 15), saunas, salas de masaje, área de coworking y un jacuzzi panorámico en la azotea del piso 15.",
+          "camposPersonalizados": {
+            "vacio_ccac3d96": "Si tene lavadora y si se aceptan mascotas con un fee de $50 adicionl"
+          },
+          "listing": {
+            "airbnbUrl": "https://www.airbnb.co.cr/rooms/1208016271787282268"
+          }
         }
       ],
-      "messages": [
-        {
-          "id": "qbo-welcome",
-          "body": "Hi [guest first name]\n\nThank you so much for choosing our place among many options. We're thrilled to have you stay with us at Skyhome Mountain & Park Views!\n\nBefore your arrival, we'll need a few details from you and your guests:\nFirst and last name\nID/Passport number\nEmail address of the main guest\nParking space needed: YES/NO\n\nThis information is required, and our concierge will ask for your passports at check-in to verify these details.\n\nIf you need parking, please let us know before your check-in so we can have everything ready for you. We're also happy to provide recommendations for places to eat, drink, or visit, so don't hesitate to ask!\n\nHOW TO GET THERE?\nGetting to the building is easy. Just search for \"Q-Bo Skyhomes\" on Google Maps or Waze to find the exact address. If you're using a taxi or transportation service, you can tell them that you're going to the building in front of Parque del Café in Rohrmoser, San José.\n\nWe'll send you more details the day before your check-in and a confirmation email. Have a great day, and we look forward to welcoming you soon!\n\nSafe travels,\nVaro and Michi, your hosts",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Check in",
@@ -2578,6 +2535,10 @@
         [
           "WhatsApp de Seguridad",
           "61578231"
+        ],
+        [
+          "Código Puerta",
+          "18222214#"
         ]
       ],
       "publicInfo": {
@@ -2603,7 +2564,7 @@
       "group": "sanjose",
       "owner": "Varo & Michi",
       "rules": [
-        "POOL: 5AM–9PM (cerrado por mantenimiento lun/mié/vie 3–4PM). Piso 7.",
+        "POOL: 5AM–9PM (cerrado por mantenimiento lun/mié/vie 3–4PM). Piso 7.  Deben de ducharse antes de entrar a la piscina. Y sólo se permiten dos huéspedes dentro de la piscina a la vez. Pueden estar dentro del área de la piscina. Pero dentro de la piscina solo 2 a la vez.",
         "GYM: 3:30AM–10:30PM (cerrado limpieza 11AM–12MD). Piso 7.",
         "COWORKING, YOGA ROOM & LOUNGE: 8AM–11PM. Piso 29.",
         "ÁREAS COMUNES, ROOFTOP, TV ROOM, TERRACE: 8AM–11PM. Piso 29. (Reserva de salas sujeta a disponibilidad)"
@@ -2634,14 +2595,9 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "u2307-checkin",
-              "body": "¡Hola de nuevo! 😊\n\nTu llegada está a punto de llegar! Aquí tienes algunas instrucciones importantes.\n\n¡Queremos que te sientas como en casa y disfrutes de tu estancia en este espacio diseñado para ti! Es importante mencionar que este apartamento es un hogar, por favor trátalo como tratarías el espacio de tu amigo o familia, realmente te agradeceríamos que pudieras revisar nuestras normas de la casa accediendo a este enlace: https://zafiro-rules.vercel.app/\n\nCuando llegues al edificio, ve al vestíbulo. Avísale al conserje que vas a APT: 2307. Por favor, presenta el documento de identificación de todos los huéspedes (como el pasaporte, documento de identidad, permiso de conducir, etc.) y entrega al conserje el número de apartamento para que pueda acelerar el proceso de llegada y darte la tarjeta de acceso y la llave del apartamento. Si solicitaste una plaza de estacionamiento para tu estancia, será S2P34.\n\nDebes escanear un código QR con las normas del edificio, así que ayúdanos a cumplir esos acuerdos.\n\nRecuerda que el registro de entrada es a las 15:00 y el de salida a las 11:00.\n\nHemos dejado algunos artículos en la cocina para tu comodidad: café costarricense, pimienta negra, aceite de oliva, sal y otras especias.\n\nLas siguientes zonas comunes están abiertas al público, no se permiten bebidas alcohólicas ni drogas.\n\nHORARIO DE LAS ZONAS COMUNES:\n- PISCINA: de 5:00 A. M. a 9:00 P. M. (Cerrado por mantenimiento: LUNES, MIÉRCOLES y VIERNES de 3:00 P. M. a 4:00 P. M.) Esta se encuentra en el 7mo piso.\n- GIMNASIO: 3:30 A. M. a 10:30 P. M. (Cerrado por limpieza de 11:00 A. M. a 12:00 A. M.) Este se encuentra en el 7mo piso.\n- COWORKING, SALA DE YOGA y SALÓN: de 8:00 A. M. a 11:00 P. M. Este se encuentra en el piso 29.\n- ZONAS COMUNES, AZOTEA, SALA de televisión, TERRAZA: de 8:00 A. M. a 11:00 P. M. Se encuentran en el piso 29.\n(Es necesario reservar las salas de reuniones, sujeto a disponibilidad)\n\nTe rogamos que cuides la ropa de cama y las toallas, que tengas cuidado de no mancharlas ni dañarlas. Estamos en casa, no en un hotel.\n\nAquí encontrarás la información del wifi:\nNombre wifi: APT2307-5G\nContraseña: mountainview\n\nEsperamos que te sientas como en casa en este hermoso espacio, y si falta algo, no dudes en ponerte en contacto con nuestro equipo para preguntar.\n\nEnviarnos un mensaje a través de Airbnb es siempre la mejor opción.\n\nGracias a ti, que tengas una buena estancia.\nVaro y Michi",
-              "title": "Check In Mountain City View (2307) (Español)"
-            },
-            {
-              "id": "u2307-checkin-en",
-              "body": "Hi again! 😊\n\nYour arrival is coming up! Here are some important instructions.\n\nWe want you to feel at home and enjoy your stay in this space designed for you! It's important to mention that this apartment is a home, please treat it as you would treat your friend or family's space — we'd really appreciate it if you could review our house rules by accessing this link: https://zafiro-rules.vercel.app/\n\nWhen you arrive at the building, go to the lobby. Let the concierge know you're going to APT: 2307. Please present the ID of all guests (passport, ID card, driver's license, etc.) and give the concierge the apartment number so they can speed up the check-in process and give you the access card and apartment key. If you requested a parking spot for your stay, it will be S2P34.\n\nYou'll need to scan a QR code with the building rules, so please help us follow those agreements.\n\nRemember that check-in is at 15:00 and check-out is at 11:00.\n\nWe've left some items in the kitchen for your convenience: Costa Rican coffee, black pepper, olive oil, salt, and other spices.\n\nThe following common areas are open to the public; alcohol and drugs are not allowed.\n\nCOMMON AREAS SCHEDULE:\n- POOL: 5:00 AM to 9:00 PM (Closed for maintenance: MONDAY, WEDNESDAY and FRIDAY from 3:00 PM to 4:00 PM). Located on the 7th floor.\n- GYM: 3:30 AM to 10:30 PM (Closed for cleaning from 11:00 AM to 12:00 PM). Located on the 7th floor.\n- CO-WORKING, YOGA ROOM & LOUNGE: 8:00 AM to 11:00 PM. Located on the 29th floor.\n- COMMON AREAS, ROOFTOP, TV ROOM, TERRACE: 8:00 AM to 11:00 PM. Located on the 29th floor.\n(Meeting rooms need to be reserved, subject to availability)\n\nWe kindly ask that you take care of the bedding and towels, being careful not to stain or damage them. We're a home, not a hotel.\n\nHere's the WiFi info:\nWiFi name: APT2307-5G\nPassword: mountainview\n\nWe hope you feel at home in this beautiful space, and if anything is missing, please don't hesitate to reach out to our team to ask.\n\nMessaging us through Airbnb is always the best option.\n\nThank you, have a great stay.\nVaro y Michi",
-              "title": "Check In Mountain City View (2307)"
+              "id": "u2307-ingreso",
+              "title": "Check In Mountain City View – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (2307).\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 2307.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: S2P34\n\nWiFi: APT2307-5G / Password : mountainview\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2663,7 +2619,11 @@
             "description": "Apartamento en el piso 23 de URBN, en Barrio Escalante. Conserje y seguridad 24/7, cowork, sala de yoga, sala de cine, Monkey Bar, gimnasio, piscina de agua templada. Vistas espectaculares a la montaña desde el balcón."
           },
           "parqueo": "S2P34",
-          "whatsapp": "NO"
+          "whatsapp": "NO",
+          "guiaDigital": {
+            "comoLlegar": "https://maps.app.goo.gl/oJersTwJwXquxQ239"
+          },
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central."
         },
         {
           "id": "u1208b",
@@ -2693,18 +2653,22 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "u1208b-checkin",
-              "body": "¡Hola de nuevo! 😊\n\nTu llegada está a punto de llegar! Aquí tienes algunas instrucciones importantes.\n\n¡Queremos que te sientas como en casa y disfrutes de tu estancia en este espacio diseñado para ti! Es importante mencionar que este apartamento es un hogar, por favor trátalo como tratarías el espacio de tu amigo o familia, realmente te agradeceríamos que pudieras revisar nuestras normas de la casa accediendo a este enlace: https://zafiro-rules.vercel.app/\n\nCuando llegues al edificio, ve al vestíbulo. Avísale al conserje que vas a APT: 1208B. Por favor, presenta el documento de identificación de todos los huéspedes (como el pasaporte, documento de identidad, permiso de conducir, etc.) y entrega al conserje el número de apartamento para que pueda acelerar el proceso de llegada y darte la tarjeta de acceso y la llave del apartamento.\n\nDebes escanear un código QR con las normas del edificio, así que ayúdanos a cumplir esos acuerdos.\n\nRecuerda que el registro de entrada es a las 15:00 y el de salida a las 11:00.\n\nHemos dejado algunos artículos en la cocina para tu comodidad: café costarricense, pimienta negra, aceite de oliva, sal y otras especias.\n\nLas siguientes zonas comunes están abiertas al público, no se permiten bebidas alcohólicas ni drogas.\n\nHORARIO DE LAS ZONAS COMUNES:\n- PISCINA: de 5:00 A. M. a 9:00 P. M. (Cerrado por mantenimiento: LUNES, MIÉRCOLES y VIERNES de 3:00 P. M. a 4:00 P. M.) Esta se encuentra en el 7mo piso.\n- GIMNASIO: 3:30 A. M. a 10:30 P. M. (Cerrado por limpieza de 11:00 A. M. a 12:00 A. M.) Este se encuentra en el 7mo piso.\n- COWORKING, SALA DE YOGA y SALÓN: de 8:00 A. M. a 11:00 P. M. Este se encuentra en el piso 29.\n- ZONAS COMUNES, AZOTEA, SALA de televisión, TERRAZA: de 8:00 A. M. a 11:00 P. M. Se encuentran en el piso 29.\n(Es necesario reservar las salas de reuniones, sujeto a disponibilidad)\n\nTe rogamos que cuides la ropa de cama y las toallas, que tengas cuidado de no mancharlas ni dañarlas. Estamos en casa, no en un hotel.\n\nAquí encontrarás la información del wifi:\nNombre del wifi: APT1208B\nContraseña: PuraVida\n\nEsperamos que te sientas como en casa en este hermoso espacio, y si falta algo, no dudes en ponerte en contacto con nuestro equipo para preguntar.\n\nEnviarnos un mensaje a través de Airbnb es siempre la mejor opción.\n\nGracias a ti, que tengas una buena estancia.\nVaro y Michi",
-              "title": "Check In Gourmet Terrace (1208B) (Español)"
-            },
-            {
-              "id": "u1208b-checkin-en",
-              "body": "Hi again! 😊\n\nYour arrival is coming up! Here are some important instructions.\n\nWe want you to feel at home and enjoy your stay in this space designed for you! It's important to mention that this apartment is a home, please treat it as you would treat your friend or family's space — we'd really appreciate it if you could review our house rules by accessing this link: https://zafiro-rules.vercel.app/\n\nWhen you arrive at the building, go to the lobby. Let the concierge know you're going to APT: 1208B. Please present the ID of all guests (passport, ID card, driver's license, etc.) and give the concierge the apartment number so they can speed up the check-in process and give you the access card and apartment key.\n\nYou'll need to scan a QR code with the building rules, so please help us follow those agreements.\n\nRemember that check-in is at 15:00 and check-out is at 11:00.\n\nWe've left some items in the kitchen for your convenience: Costa Rican coffee, black pepper, olive oil, salt, and other spices.\n\nThe following common areas are open to the public; alcohol and drugs are not allowed.\n\nCOMMON AREAS SCHEDULE:\n- POOL: 5:00 AM to 9:00 PM (Closed for maintenance: MONDAY, WEDNESDAY and FRIDAY from 3:00 PM to 4:00 PM). Located on the 7th floor.\n- GYM: 3:30 AM to 10:30 PM (Closed for cleaning from 11:00 AM to 12:00 PM). Located on the 7th floor.\n- CO-WORKING, YOGA ROOM & LOUNGE: 8:00 AM to 11:00 PM. Located on the 29th floor.\n- COMMON AREAS, ROOFTOP, TV ROOM, TERRACE: 8:00 AM to 11:00 PM. Located on the 29th floor.\n(Meeting rooms need to be reserved, subject to availability)\n\nWe kindly ask that you take care of the bedding and towels, being careful not to stain or damage them. We're a home, not a hotel.\n\nHere's the WiFi info:\nWiFi name: APT1208B\nPassword: PuraVida\n\nWe hope you feel at home in this beautiful space, and if anything is missing, please don't hesitate to reach out to our team to ask.\n\nMessaging us through Airbnb is always the best option.\n\nThank you, have a great stay.\nVaro y Michi",
-              "title": "Check In Gourmet Terrace (1208B)"
+              "id": "u1208b-ingreso",
+              "title": "Check In Gourmet Terrace – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (1208B)!\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 1208B, en el piso 12.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: N5P22\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
             }
           ],
           "parqueo": "N5P22",
-          "whatsapp": "NO"
+          "whatsapp": "NO",
+          "guiaDigital": {
+            "comoLlegar": "Link Google maps https://maps.app.goo.gl/tBEjYvhh8T2WEMut6"
+          },
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
+          "camposPersonalizados": {
+            "vacio_71257a78": "el aire acondicionado queda en la sala y en la cocina, en los cuartos solo hay abanico",
+            "vacio_f4c648a0": "Si cabe un Pickup de tamaño normal.",
+            "vacio_f8898f5a": "el costo de parque extra en Urban de 20$ por dia. y se paga al simpe 88314833"
+          }
         },
         {
           "id": "u1411",
@@ -2715,25 +2679,39 @@
           "extra": [
             [
               "WiFi",
-              "APTO 1411 / PuraVida"
+              "APT-1411 / Password: PuraVida1411"
+            ],
+            [
+              "Distribución",
+              "El apartamento ubicado en el piso #14 y tiene tres habitaciones, dos baños, una cocina bien equipada"
+            ],
+            [
+              "Piso del apartamento",
+              "Piso 14"
+            ],
+            [
+              "Camas",
+              "Dormitorio 1 con cama queen, segundo dormitorio con cama queen y el tercer dormitorio con un camarote de camas individuales."
             ]
           ],
           "forms": "SI",
           "correo": "NO",
           "checkin": [
             {
-              "id": "u1411-checkin",
-              "body": "¡Hola de nuevo! 😊\n\nTu llegada está a punto de llegar! Aquí tienes algunas instrucciones importantes.\n\n¡Queremos que te sientas como en casa y disfrutes de tu estancia en este espacio diseñado para ti! Es importante mencionar que este apartamento es un hogar, por favor trátalo como tratarías el espacio de tu amigo o familia, realmente te agradeceríamos que pudieras revisar nuestras normas de la casa accediendo a este enlace: https://zafiro-rules.vercel.app/\n\nCuando llegues al edificio, ve al vestíbulo. Avísale al conserje que vas a APT: 1411. Por favor, presenta el documento de identificación de todos los huéspedes (como el pasaporte, documento de identidad, permiso de conducir, etc.) y entrega al conserje el número de apartamento para que pueda acelerar el proceso de llegada y darte la tarjeta de acceso y la llave del apartamento. Si solicitaste una plaza de estacionamiento para tu estancia, será N4P25.\n\nDebes escanear un código QR con las normas del edificio, así que ayúdanos a cumplir esos acuerdos.\n\nRecuerda que el registro de entrada es a las 15:00 y el de salida a las 11:00.\n\nHemos dejado algunos artículos en la cocina para tu comodidad: café costarricense, pimienta negra, aceite de oliva, sal y otras especias.\n\nLas siguientes zonas comunes están abiertas al público, no se permiten bebidas alcohólicas ni drogas.\n\nHORARIO DE LAS ZONAS COMUNES:\n- PISCINA: de 5:00 A. M. a 9:00 P. M. (Cerrado por mantenimiento: LUNES, MIÉRCOLES y VIERNES de 3:00 P. M. a 4:00 P. M.) Esta se encuentra en el 7mo piso.\n- GIMNASIO: 3:30 A. M. a 10:30 P. M. (Cerrado por limpieza de 11:00 A. M. a 12:00 A. M.) Este se encuentra en el 7mo piso.\n- COWORKING, SALA DE YOGA y SALÓN: de 8:00 A. M. a 11:00 P. M. Este se encuentra en el piso 29.\n- ZONAS COMUNES, AZOTEA, SALA de televisión, TERRAZA: de 8:00 A. M. a 11:00 P. M. Se encuentran en el piso 29.\n(Es necesario reservar las salas de reuniones, sujeto a disponibilidad)\n\nTe rogamos que cuides la ropa de cama y las toallas, que tengas cuidado de no mancharlas ni dañarlas. Estamos en casa, no en un hotel.\n\nAquí encontrarás la información del wifi:\nNombre del wifi: APTO 1411\nContraseña: PuraVida\n\nEsperamos que te sientas como en casa en este hermoso espacio, y si falta algo, no dudes en ponerte en contacto con nuestro equipo para preguntar.\n\nEnviarnos un mensaje a través de Airbnb es siempre la mejor opción.\n\nGracias a ti, que tengas una buena estancia.\nVaro y Michi",
-              "title": "Check In Vistas de Volcanes (1411) (Español)"
-            },
-            {
-              "id": "u1411-checkin-en",
-              "body": "Hi again! 😊\n\nYour arrival is coming up! Here are some important instructions.\n\nWe want you to feel at home and enjoy your stay in this space designed for you! It's important to mention that this apartment is a home, please treat it as you would treat your friend or family's space — we'd really appreciate it if you could review our house rules by accessing this link: https://zafiro-rules.vercel.app/\n\nWhen you arrive at the building, go to the lobby. Let the concierge know you're going to APT: 1411. Please present the ID of all guests (passport, ID card, driver's license, etc.) and give the concierge the apartment number so they can speed up the check-in process and give you the access card and apartment key. If you requested a parking spot for your stay, it will be N4P25.\n\nYou'll need to scan a QR code with the building rules, so please help us follow those agreements.\n\nRemember that check-in is at 15:00 and check-out is at 11:00.\n\nWe've left some items in the kitchen for your convenience: Costa Rican coffee, black pepper, olive oil, salt, and other spices.\n\nThe following common areas are open to the public; alcohol and drugs are not allowed.\n\nCOMMON AREAS SCHEDULE:\n- POOL: 5:00 AM to 9:00 PM (Closed for maintenance: MONDAY, WEDNESDAY and FRIDAY from 3:00 PM to 4:00 PM). Located on the 7th floor.\n- GYM: 3:30 AM to 10:30 PM (Closed for cleaning from 11:00 AM to 12:00 PM). Located on the 7th floor.\n- CO-WORKING, YOGA ROOM & LOUNGE: 8:00 AM to 11:00 PM. Located on the 29th floor.\n- COMMON AREAS, ROOFTOP, TV ROOM, TERRACE: 8:00 AM to 11:00 PM. Located on the 29th floor.\n(Meeting rooms need to be reserved, subject to availability)\n\nWe kindly ask that you take care of the bedding and towels, being careful not to stain or damage them. We're a home, not a hotel.\n\nHere's the WiFi info:\nWiFi name: APTO 1411\nPassword: PuraVida\n\nWe hope you feel at home in this beautiful space, and if anything is missing, please don't hesitate to reach out to our team to ask.\n\nMessaging us through Airbnb is always the best option.\n\nThank you, have a great stay.\nVaro y Michi",
-              "title": "Check In Vistas de Volcanes (1411)"
+              "id": "u1411-ingreso",
+              "title": "Check In Vistas de Volcanes – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (1411).\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 1411.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: N4P25\n\nWiFi: APTO 1411 / Password : PuraVida1411\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
             }
           ],
           "parqueo": "N4P25",
-          "whatsapp": "NO"
+          "whatsapp": "NO",
+          "guiaDigital": {
+            "comoLlegar": "Google maps: https://maps.app.goo.gl/oJersTwJwXquxQ239"
+          },
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
+          "camposPersonalizados": {
+            "vacio_67636496": "El apartamento tiene tres habitaciones, dos baños, una cocina bien equipada"
+          }
         }
       ],
       "messages": [
@@ -2741,21 +2719,6 @@
           "id": "urban-house-rules",
           "body": "BIENVENIDOS A ZAFIRO PROPERTY MANAGEMENT\n\nNORMAS DE LA CASA A RESPETAR\nAquí hay algunas reglas que solicitamos cumplir. Si tiene alguna pregunta, por favor consulte.\n\nReglas de estadía:\n- Horarios: Entrada (Check-in) 3:00 PM | Salida (Check-out) 11:00 AM.\n- Fumado: Prohibido fumar dentro del edificio o en el balcón.\n- Energía: Apague los dispositivos cuando no estén en uso.\n- Convivencia: Sea silencioso y discreto con sus vecinos.\n- Basura: El ducto de basura es solo para residuos convencionales. No introduzca botellas de vidrio.\n- Prohibiciones: No se permiten fiestas ni drogas. No se permiten visitas.\n- Reciclaje: El centro de reciclaje está en el sótano #1 (S1).\n- Toallas: No use las toallas para limpiar suciedad o quitar el maquillaje.\n- Seguridad: Cuide las llaves y la tarjeta de acceso.\n- Objetos: No arroje objetos en los pasillos, áreas comunes, balcón o ventanas.\n- Restricciones legales: La prostitución o el turismo sexual están prohibidos.\n- Alcohol: No se permite alcohol en las áreas comunes.\n- Fotografía: Se prohíbe el video o fotografía profesional fuera del apartamento.\n- Áreas comunes: Las áreas comunes requieren reservación.\n\n¡DISFRUTE SU ESTADÍA!\n\nDirectorio de contactos:\n- Emergencias: 911 | Policía: 117 | Bomberos: 118\n- Persona a cargo: +506 8510 2056\n- Taxi Copetico: 2224-7979 | Taxi Alfaro: 2221-8466 | Taxi Aeropuerto: 2221-6865",
           "title": "Reglas de la Casa (Español)"
-        },
-        {
-          "id": "urban-house-rules-en",
-          "body": "WELCOME TO ZAFIRO PROPERTY MANAGEMENT\n\nHOUSE GUIDELINES TO RESPECT\nHere are some rules that we ask to apply. If you ever have any question, please ask.\n\nStay rules:\n- Hours: Check in 3:00 PM | Check out 11:00 AM.\n- Smoking: No smoking inside the building or balcony.\n- Energy: Turn off devices when not in use.\n- Neighbors: Be silent and discrete with your neighbours.\n- Trash: Trash duct only for conventional waste. No glass bottles.\n- Not allowed: Parties or drugs are not allowed. No visits are allowed.\n- Recycling: Recycling center is in basement #1 (S1).\n- Towels: Do not use towels to remove dirt or make up.\n- Security: Take care of the keys and access card.\n- Objects: Don't throw objects in hallways, common areas, balcony or windows.\n- Legal: Prostitution or sexual tourism is prohibited.\n- Alcohol: No alcohol in common areas.\n- Photography: Professional video or photography is prohibited outside the apartment.\n- Common areas: Common areas require reservation.\n\nENJOY YOUR STAY!\n\nContact directory:\n- Emergencies: 911 | Police: 117 | Fireman: 118\n- Person in charge: +506 8510 2056\n- Taxi Copetico: 2224-7979 | Taxi Alfaro: 2221-8466 | Taxi Airport: 2221-6865",
-          "title": "House Rules"
-        },
-        {
-          "id": "urban-welcome",
-          "body": "Hi [guest first name]\n\nThank you so much for choosing our place among many options. We are very happy that you are staying with us in our place [listing name]\n\nPrior arriving to the building, we will need the following information from you and all your guests:\n- First and last name\n- ID/Passport Number\n- Nationality\n- Email address of the main guest\n\nThis information is mandatory, at your check in the concierge will ask for your passport for this information.\n\nWe're happy to help with any recommendations for eating, drinking or touring. We will send more details the day prior to your arrival.\n\nHOW TO GET THERE?\nIt is very simple to get to the building. You can search on Google Maps or Waze for \"URBN Escalante\" and you will have the address displayed. Otherwise, let your taxi or transportation driver know that you are going 200mts south of Parque Francia in Barrio Escalante, San Jose.\n\nMake sure you CHECK IN FIRST, and then they will give you parking instructions. We will be sending you more details the day prior your check in date and will send you a confirmation email. Have a nice day! We hope to see you soon.\n\nHave a safe trip.\nVaro and Michi, your hosts.",
-          "title": "Welcome Message"
-        },
-        {
-          "id": "urban-welcome-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte en nuestro alojamiento en Barrio Escalante. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso, por favor envíanos la siguiente información de todos los huéspedes:\n- Nombre completo\n- Número de identificación (cédula o pasaporte)\n- Nacionalidad\n\nAdicionalmente, necesitamos únicamente el correo electrónico del huésped principal.\n\nEsta información es obligatoria — al hacer el check-in, el conserje va a pedir el pasaporte para confirmarla. Con gusto te recomendamos lugares para comer, tomar algo o pasear; te vamos a enviar más detalles el día antes de tu llegada.\n\n¿CÓMO LLEGAR?\nEs muy sencillo llegar al edificio. Podés buscar en Google Maps o Waze \"URBN Escalante\" y te va a mostrar la dirección exacta. Si vas en taxi o servicio de transporte, indicales que es 200 metros al sur del Parque Francia, en Barrio Escalante, San José.\n\nAsegurate de hacer el CHECK IN PRIMERO, y luego te van a dar las instrucciones de parqueo. Te vamos a enviar más detalles el día antes de tu llegada, junto con un correo de confirmación. ¡Que tengas un buen viaje! Esperamos verte pronto.\n\nCon cariño,\nVaro y Michi, tus anfitriones.",
-          "title": "Welcome Message (Español)"
         }
       ],
       "quickInfo": [
@@ -2782,12 +2745,21 @@
         [
           "Reglas de la casa (link para compartir)",
           "https://zafiro-rules.vercel.app/"
+        ],
+        [
+          "Google maps: ",
+          "https://maps.app.goo.gl/tBEjYvhh8T2WEMut6"
         ]
       ],
       "publicInfo": {
         "rules": [],
         "nearby": [],
         "amenities": []
+      },
+      "guiaDigital": {
+        "url": "",
+        "nota": "",
+        "comoLlegar": "Google maps:  https://maps.app.goo.gl/oJersTwJwXquxQ239"
       },
       "requisitosCheckIn": {
         "link": "https://docs.google.com/forms/d/e/1FAIpQLSe3mnUmQeWruJvsPMnOVt2uLG4HPneCRWPLeh0j5ao4_jdvkw/viewform",
@@ -2809,7 +2781,7 @@
           "id": "oasis1",
           "num": "1",
           "pax": "5",
-          "name": "Oasis 1",
+          "name": "Oasis  Casa #1",
           "extra": [
             [
               "WiFi",
@@ -2825,20 +2797,15 @@
             ]
           ],
           "rooms": [
-            "Habitación 1: Cama Queen",
-            "Habitación 2: Cama Queen",
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
             "Sala: Sofá cama"
           ],
           "checkin": [
             {
-              "id": "oasis1-checkin",
-              "body": "Hello,\n\nWelcome to Casas Oasis del Pacifico at Villa Verde, Quebrada Ganado!\n\nWe're excited to host you. Here's everything you need for a smooth arrival.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(A quiet area just a short drive from Jaco Beach)\n\nArrival links:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEarly check-in or late check-out must be requested in advance and are subject to availability.\n\nCheck-in & Access\nUpon arrival, please stop at the security gate and provide your name. They will guide you to your unit. Please make sure you have completed the check-in form in advance, as security will need this information to validate your access. If the form has not been submitted, entry may be delayed.\n\nAccess details:\n- Lockbox Code: 0501\n- Wifi Name: Oasis del Pacifico\n- Wifi Password: Casa52026\n\nHow to open the lockbox\n1. Locate the lockbox near the entrance door\n2. Slide the black cover down to reveal the code dials\n3. Enter your code: 0501\n4. Pull the front panel to open the box\n5. Inside you will find the key to access the unit\nAfter taking the key, please close the lockbox and scramble the code.\n\nHow to close it\n1. Place the key back inside\n2. Close the lockbox firmly\n3. Change the code numbers to lock it securely\n\nQuick house guidelines\n- Only registered guests allowed\n- No parties or loud music\n- No smoking inside\n- Please take care of the space\n- Respect maximum occupancy\n\nIf you need anything before or during your stay, we're here to help.\nEnjoy your stay at Villa Verde,",
-              "title": "Check In Oasis 1"
-            },
-            {
-              "id": "oasis1-checkin-es",
-              "body": "¡Hola!\n\n¡Bienvenido/a a Casas Oasis del Pacifico en Villa Verde, Quebrada Ganado!\n\nEstamos muy emocionados de recibirte. Aquí tenés todo lo que necesitás para una llegada sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(Una zona tranquila a poca distancia en auto de Playa Jacó)\n\nEnlaces de llegada:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad.\n\nCheck-in y acceso:\nAl llegar, por favor detenete en la caseta de seguridad y dá tu nombre. Ahí te van a guiar hasta tu unidad. Asegurate de haber completado el formulario de check-in con anticipación, ya que seguridad necesita esa información para autorizar tu acceso. Si el formulario no fue enviado, el ingreso puede demorarse.\n\nDatos de acceso:\n- Código del Lockbox: 0501\n- Nombre de la red WiFi: Oasis del Pacifico\n- Contraseña del WiFi: Casa52026\n\nCómo abrir el lockbox:\n1. Ubicá el lockbox cerca de la puerta de entrada.\n2. Deslizá la tapa negra hacia abajo para ver los discos del código.\n3. Ingresá tu código: 0501\n4. Jalá el panel frontal para abrirlo.\n5. Adentro vas a encontrar la llave para ingresar a la unidad.\nDespués de sacar la llave, por favor cerrá el lockbox y desordená el código.\n\nCómo cerrarlo:\n1. Volvé a poner la llave adentro.\n2. Cerrá el lockbox firmemente.\n3. Cambiá los números del código para dejarlo bloqueado correctamente.\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la unidad.\n- Por favor cuidá el espacio.\n- Respetá la capacidad máxima.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte.\n¡Disfrutá tu estadía en Villa Verde!",
-              "title": "Check In Oasis 1 (Español)"
+              "id": "oasis1-ingreso",
+              "title": "Check In Oasis  Casa #1 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #1.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0501\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2863,14 +2830,15 @@
           "comoLlegar": "https://maps.app.goo.gl/KPJS8oMQr49c2tqB6",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/59368ad5-20a5-4062-b17f-084db5a056de",
-            "comoLlegar": "https://www.google.com/maps/dir/?api=1&destination=9.714207%2C-84.638063"
-          }
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
         },
         {
           "id": "oasis2",
           "num": "2",
           "pax": "5",
-          "name": "Oasis 2",
+          "name": "Oasis Casa #2",
           "extra": [
             [
               "WiFi",
@@ -2882,20 +2850,15 @@
             ]
           ],
           "rooms": [
-            "Habitación 1: Cama queen",
-            "Habitación 2: Cama queen",
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
             "Sala: Sofá cama"
           ],
           "checkin": [
             {
-              "id": "oasis2-checkin",
-              "body": "Hello,\n\nWelcome to Casas Oasis del Pacifico at Villa Verde, Quebrada Ganado!\n\nWe're excited to host you. Here's everything you need for a smooth arrival.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(A quiet area just a short drive from Jaco Beach)\n\nArrival links:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEarly check-in or late check-out must be requested in advance and are subject to availability.\n\nCheck-in & Access\nUpon arrival, please stop at the security gate and provide your name. They will guide you to your unit. Please make sure you have completed the check-in form in advance, as security will need this information to validate your access. If the form has not been submitted, entry may be delayed.\n\nAccess details:\n- Lockbox Code: 0502\n- Wifi Name: Oasis del Pacifico\n- Wifi Password: Casa52026\n\nHow to open the lockbox\n1. Locate the lockbox near the entrance door\n2. Slide the black cover down to reveal the code dials\n3. Enter your code: 0502\n4. Pull the front panel to open the box\n5. Inside you will find the key to access the unit\nAfter taking the key, please close the lockbox and scramble the code.\n\nHow to close it\n1. Place the key back inside\n2. Close the lockbox firmly\n3. Change the code numbers to lock it securely\n\nQuick house guidelines\n- Only registered guests allowed\n- No parties or loud music\n- No smoking inside\n- Please take care of the space\n- Respect maximum occupancy\n\nIf you need anything before or during your stay, we're here to help.\nEnjoy your stay at Villa Verde,",
-              "title": "Check In Oasis 2"
-            },
-            {
-              "id": "oasis2-checkin-es",
-              "body": "¡Hola!\n\n¡Bienvenido/a a Casas Oasis del Pacifico en Villa Verde, Quebrada Ganado!\n\nEstamos muy emocionados de recibirte. Aquí tenés todo lo que necesitás para una llegada sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(Una zona tranquila a poca distancia en auto de Playa Jacó)\n\nEnlaces de llegada:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad.\n\nCheck-in y acceso:\nAl llegar, por favor detenete en la caseta de seguridad y dá tu nombre. Ahí te van a guiar hasta tu unidad. Asegurate de haber completado el formulario de check-in con anticipación, ya que seguridad necesita esa información para autorizar tu acceso. Si el formulario no fue enviado, el ingreso puede demorarse.\n\nDatos de acceso:\n- Código del Lockbox: 0502\n- Nombre de la red WiFi: Oasis del Pacifico\n- Contraseña del WiFi: Casa52026\n\nCómo abrir el lockbox:\n1. Ubicá el lockbox cerca de la puerta de entrada.\n2. Deslizá la tapa negra hacia abajo para ver los discos del código.\n3. Ingresá tu código: 0502\n4. Jalá el panel frontal para abrirlo.\n5. Adentro vas a encontrar la llave para ingresar a la unidad.\nDespués de sacar la llave, por favor cerrá el lockbox y desordená el código.\n\nCómo cerrarlo:\n1. Volvé a poner la llave adentro.\n2. Cerrá el lockbox firmemente.\n3. Cambiá los números del código para dejarlo bloqueado correctamente.\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la unidad.\n- Por favor cuidá el espacio.\n- Respetá la capacidad máxima.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte.\n¡Disfrutá tu estadía en Villa Verde!",
-              "title": "Check In Oasis 2 (Español)"
+              "id": "oasis2-ingreso",
+              "title": "Check In Oasis Casa #2 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #2.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0502\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2920,14 +2883,15 @@
           "guiaDigital": {
             "url": "https://auditoria.zafiropm.com/g/8940c5db-dcd9-494c-92f4-c903e8adf035",
             "nota": "Guía digital de esta unidad.",
-            "comoLlegar": "https://maps.google.com/maps?daddr=9.7146185666351,-84.638650417328"
-          }
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
         },
         {
           "id": "oasis3",
           "num": "3",
           "pax": "5",
-          "name": "Oasis 3",
+          "name": "Oasis Casa #3",
           "extra": [
             [
               "WiFi",
@@ -2939,20 +2903,15 @@
             ]
           ],
           "rooms": [
-            "Habitación 1: Cama queen",
-            "Habitación 2: Cama queen",
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
             "Sala: Sofá cama"
           ],
           "checkin": [
             {
-              "id": "oasis3-checkin",
-              "body": "Hello,\n\nWelcome to Casas Oasis del Pacifico at Villa Verde, Quebrada Ganado!\n\nWe're excited to host you. Here's everything you need for a smooth arrival.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(A quiet area just a short drive from Jaco Beach)\n\nArrival links:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEarly check-in or late check-out must be requested in advance and are subject to availability.\n\nCheck-in & Access\nUpon arrival, please stop at the security gate and provide your name. They will guide you to your unit. Please make sure you have completed the check-in form in advance, as security will need this information to validate your access. If the form has not been submitted, entry may be delayed.\n\nAccess details:\n- Lockbox Code: 0503\n- Wifi Name: Oasis del Pacifico\n- Wifi Password: Casa52026\n\nHow to open the lockbox\n1. Locate the lockbox near the entrance door\n2. Slide the black cover down to reveal the code dials\n3. Enter your code: 0503\n4. Pull the front panel to open the box\n5. Inside you will find the key to access the unit\nAfter taking the key, please close the lockbox and scramble the code.\n\nHow to close it\n1. Place the key back inside\n2. Close the lockbox firmly\n3. Change the code numbers to lock it securely\n\nQuick house guidelines\n- Only registered guests allowed\n- No parties or loud music\n- No smoking inside\n- Please take care of the space\n- Respect maximum occupancy\n\nIf you need anything before or during your stay, we're here to help.\nEnjoy your stay at Villa Verde,",
-              "title": "Check In Oasis 3"
-            },
-            {
-              "id": "oasis3-checkin-es",
-              "body": "¡Hola!\n\n¡Bienvenido/a a Casas Oasis del Pacifico en Villa Verde, Quebrada Ganado!\n\nEstamos muy emocionados de recibirte. Aquí tenés todo lo que necesitás para una llegada sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(Una zona tranquila a poca distancia en auto de Playa Jacó)\n\nEnlaces de llegada:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad.\n\nCheck-in y acceso:\nAl llegar, por favor detenete en la caseta de seguridad y dá tu nombre. Ahí te van a guiar hasta tu unidad. Asegurate de haber completado el formulario de check-in con anticipación, ya que seguridad necesita esa información para autorizar tu acceso. Si el formulario no fue enviado, el ingreso puede demorarse.\n\nDatos de acceso:\n- Código del Lockbox: 0503\n- Nombre de la red WiFi: Oasis del Pacifico\n- Contraseña del WiFi: Casa52026\n\nCómo abrir el lockbox:\n1. Ubicá el lockbox cerca de la puerta de entrada.\n2. Deslizá la tapa negra hacia abajo para ver los discos del código.\n3. Ingresá tu código: 0503\n4. Jalá el panel frontal para abrirlo.\n5. Adentro vas a encontrar la llave para ingresar a la unidad.\nDespués de sacar la llave, por favor cerrá el lockbox y desordená el código.\n\nCómo cerrarlo:\n1. Volvé a poner la llave adentro.\n2. Cerrá el lockbox firmemente.\n3. Cambiá los números del código para dejarlo bloqueado correctamente.\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la unidad.\n- Por favor cuidá el espacio.\n- Respetá la capacidad máxima.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte.\n¡Disfrutá tu estadía en Villa Verde!",
-              "title": "Check In Oasis 3 (Español)"
+              "id": "oasis3-ingreso",
+              "title": "Check In Oasis Casa #3 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #3.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0503\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -2977,14 +2936,15 @@
           "comoLlegar": "https://maps.app.goo.gl/KPJS8oMQr49c2tqB6",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/42df290c-1801-4209-ac2a-c65413fc8966",
-            "comoLlegar": "https://www.google.com/maps/dir/?api=1&destination=9.714207%2C-84.638063"
-          }
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
         },
         {
           "id": "oasis4",
           "num": "4",
           "pax": "5",
-          "name": "Oasis 4",
+          "name": "Oasis Casa #4",
           "extra": [
             [
               "WiFi",
@@ -3000,20 +2960,15 @@
             ]
           ],
           "rooms": [
-            "Habitación 1: Cama Queen",
-            "Habitación 2: Cama Queen",
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
             "Sala: Sofá cama"
           ],
           "checkin": [
             {
-              "id": "oasis4-checkin",
-              "body": "Hello,\n\nWelcome to Casas Oasis del Pacifico at Villa Verde, Quebrada Ganado!\n\nWe're excited to host you. Here's everything you need for a smooth arrival.\n\nDefault check-in time: 15:00\nDefault check-out time: 11:00\n\nLocation:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(A quiet area just a short drive from Jaco Beach)\n\nArrival links:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEarly check-in or late check-out must be requested in advance and are subject to availability.\n\nCheck-in & Access\nUpon arrival, please stop at the security gate and provide your name. They will guide you to your unit. Please make sure you have completed the check-in form in advance, as security will need this information to validate your access. If the form has not been submitted, entry may be delayed.\n\nAccess details:\n- Lockbox Code: 0504\n- Wifi Name: Oasis del Pacifico\n- Wifi Password: Casa52026\n\nHow to open the lockbox\n1. Locate the lockbox near the entrance door\n2. Slide the black cover down to reveal the code dials\n3. Enter your code: 0504\n4. Pull the front panel to open the box\n5. Inside you will find the key to access the unit\nAfter taking the key, please close the lockbox and scramble the code.\n\nHow to close it\n1. Place the key back inside\n2. Close the lockbox firmly\n3. Change the code numbers to lock it securely\n\nQuick house guidelines\n- Only registered guests allowed\n- No parties or loud music\n- No smoking inside\n- Please take care of the space\n- Respect maximum occupancy\n\nIf you need anything before or during your stay, we're here to help.\nEnjoy your stay at Villa Verde,",
-              "title": "Check In Oasis 4"
-            },
-            {
-              "id": "oasis4-checkin-es",
-              "body": "¡Hola!\n\n¡Bienvenido/a a Casas Oasis del Pacifico en Villa Verde, Quebrada Ganado!\n\nEstamos muy emocionados de recibirte. Aquí tenés todo lo que necesitás para una llegada sin contratiempos.\n\nHora de check-in: 3:00 PM\nHora de check-out: 11:00 AM\n\nUbicación:\nVilla Verde – Quebrada Ganado, Puntarenas, Costa Rica\n(Una zona tranquila a poca distancia en auto de Playa Jacó)\n\nEnlaces de llegada:\nGoogle Maps: https://maps.app.goo.gl/KPJS8oMQr49c2tqB6\nWaze: https://waze.com/ul/hd1ez602wn\n\nEl early check-in o late check-out se debe solicitar con anticipación y está sujeto a disponibilidad.\n\nCheck-in y acceso:\nAl llegar, por favor detenete en la caseta de seguridad y dá tu nombre. Ahí te van a guiar hasta tu unidad. Asegurate de haber completado el formulario de check-in con anticipación, ya que seguridad necesita esa información para autorizar tu acceso. Si el formulario no fue enviado, el ingreso puede demorarse.\n\nDatos de acceso:\n- Código del Lockbox: 0504\n- Nombre de la red WiFi: Oasis del Pacifico\n- Contraseña del WiFi: Casa52026\n\nCómo abrir el lockbox:\n1. Ubicá el lockbox cerca de la puerta de entrada.\n2. Deslizá la tapa negra hacia abajo para ver los discos del código.\n3. Ingresá tu código: 0504\n4. Jalá el panel frontal para abrirlo.\n5. Adentro vas a encontrar la llave para ingresar a la unidad.\nDespués de sacar la llave, por favor cerrá el lockbox y desordená el código.\n\nCómo cerrarlo:\n1. Volvé a poner la llave adentro.\n2. Cerrá el lockbox firmemente.\n3. Cambiá los números del código para dejarlo bloqueado correctamente.\n\nReglas rápidas de la casa:\n- Solo se permite el ingreso de huéspedes registrados.\n- No se permiten fiestas ni música alta.\n- No fumar dentro de la unidad.\n- Por favor cuidá el espacio.\n- Respetá la capacidad máxima.\n\nCualquier cosa que necesités antes o durante tu estadía, estamos para ayudarte.\n¡Disfrutá tu estadía en Villa Verde!",
-              "title": "Check In Oasis 4 (Español)"
+              "id": "oasis4-ingreso",
+              "title": "Check In Oasis Casa #4 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #4.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0504\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
@@ -3038,26 +2993,16 @@
           "comoLlegar": "https://maps.app.goo.gl/KPJS8oMQr49c2tqB6",
           "guiaDigital": {
             "url": "https://guia.zafiropm.com/g/d14552fe-9160-4087-960f-124e0b483423",
-            "comoLlegar": "https://www.google.com/maps/dir/?api=1&destination=9.714207%2C-84.638063"
-          }
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
         }
       ],
-      "messages": [
-        {
-          "id": "welcome-playa-es",
-          "body": "¡Hola! 😊\n\nNos alegra mucho recibirte. Con gusto estaremos coordinando todo para tu llegada.\n\nPara poder gestionar la autorización de ingreso en la caseta de seguridad, por favor envíanos la siguiente información:\n\n- Nombre completo de todos los huéspedes\n- Cédula o pasaporte de todos los huéspedes\n- Cantidad total de huéspedes y cuántos son adultos\n- Placa del vehículo (si vienen en carro)\n\nCon esta información podemos coordinar tu autorización de entrada a tiempo. ¡Muchas gracias por tu colaboración! Será un placer recibirte y darte la bienvenida.",
-          "title": "Welcome Message (Español)"
-        },
-        {
-          "id": "welcome-playa-en",
-          "body": "Hi there! 😊\n\nWe're so happy to welcome you! We'll be glad to coordinate everything for your arrival.\n\nTo manage your entry authorization at the security gate, please send us the following information:\n\n- Full name of all guests\n- ID or passport number for all guests\n- Total number of guests and how many are adults\n- Vehicle license plate (if arriving by car)\n\nWith this information we can coordinate your entry authorization ahead of time. Thank you so much for your help! We look forward to welcoming you.",
-          "title": "Welcome Message"
-        }
-      ],
+      "messages": [],
       "quickInfo": [
         [
           "Casa",
-          "Casa Oasis (# casa 1-2-3-4)"
+          "Casa Oasis (# casa 1-2-3-4) en el Lote 5 de Condominio Oasis"
         ],
         [
           "Parqueo",
@@ -3078,6 +3023,22 @@
         [
           "Complejo",
           "4 apartamentos independientes, construidos en febrero 2026, cerca de la piscina"
+        ],
+        [
+          "Lote del condominio",
+          "Lote 5 de Condominio Oasis es donde estan las 4 casas"
+        ],
+        [
+          "Google maps link",
+          "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+        ],
+        [
+          "La basura",
+          "Deben de dejarla en el basurero principal de la entrada, cerca de la caseta de salida"
+        ],
+        [
+          "Horario de la piscina ",
+          "De 6 am a 10 pm"
         ]
       ],
       "publicInfo": {
@@ -3130,6 +3091,11 @@
           "Agua caliente",
           "Comunidad con cancha de tenis"
         ]
+      },
+      "guiaDigital": {
+        "url": "",
+        "nota": "",
+        "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
       },
       "localExperiences": {
         "url": "https://p.localbird.io/zafiro-jaco/browse",

@@ -67,7 +67,8 @@ if (data && Array.isArray(data.properties)) {
 
       if (u.listing) {
         if (!u.listing.images || u.listing.images.length === 0) {
-          errores.push(`Unidad "${u.id}": tiene "listing" pero sin "images" (o vacío) — esto rompe la página completa al abrirla.`);
+          // ListingGallery ya no se muestra sin fotos (no rompe la página): solo avisamos.
+          avisos.push(`Unidad "${u.id}": el listing no tiene fotos ("images" vacío).`);
         }
         if (!u.listing.url) avisos.push(`Unidad "${u.id}": el listing no tiene "url".`);
       }

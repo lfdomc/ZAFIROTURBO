@@ -1,0 +1,3166 @@
+{
+  "checkInGeneral": "3:00 PM",
+  "checkOutGeneral": "11:00 AM",
+  "general": {
+    "faqs": [
+      {
+        "a": "Depende de la disponibilidad de la unidad ese día. Podemos confirmarlo más cerca de la fecha de check-in — escribinos por acá para coordinarlo.",
+        "q": "¿Puedo hacer early check in?"
+      },
+      {
+        "a": "Depende de la disponibilidad de la unidad ese día. Podemos confirmarlo más cerca de la fecha de check-out — escribinos por acá para coordinarlo.",
+        "q": "¿Puedo hacer late check out?"
+      },
+      {
+        "a": "Solicitar fotografías de lo reportado. Si es de limpieza, coordinar con el equipo de limpieza. Si es aire acondicionado o falla general, indicar al huésped que se va a coordinar con mantenimiento — y reportármelo a mí directamente para coordinarlo.",
+        "q": "Reporte de algún daño en el apartamento"
+      },
+      {
+        "a": "Puedes buscar recomendaciones en nuestra guía de localbird  https://p.localbird.io/zafiro-costa-rica",
+        "q": "Recomendaciones de actividades o restaurantes"
+      },
+      {
+        "a": "En ninguna propiedad se permiten visitas adicionales a las personas registradas en la reserva.",
+        "q": "Visitas"
+      },
+      {
+        "a": "Generalmente están en el cuarto de lavado, cerca de la lavadora.",
+        "q": "¿Dónde hay escoba y pala/recogedor?"
+      },
+      {
+        "a": "En zonas como Jacó es común que fauna local (mapaches, gatos, etc.) revuelva los basureros durante la noche — no necesariamente es un problema de la propiedad. De todas formas, avisale al equipo para coordinar la limpieza del área.",
+        "q": "¿Por qué amaneció el basurero volcado o la basura regada por el suelo?"
+      }
+    ],
+    "contactos": [
+      {
+        "note": "Solo si es de madrugada. Decir que es para recoger un cliente de parte de Michelle y Álvaro, Urbn Escalante.",
+        "label": "Chofer / Taxi (Edwin)",
+        "value": "8865-5664"
+      },
+      {
+        "note": "Llamar si se necesita limpieza en Praia.",
+        "label": "Limpieza Praia (Felipe)",
+        "value": "Coordinar directo"
+      },
+      {
+        "note": "Sea Scape Rentals",
+        "label": "Golf cart Hacienda Pinilla (Paulina Suárez)",
+        "value": "+506 8483 6903"
+      },
+      {
+        "label": "Correo Qbo Skyhomes",
+        "value": "recepcion@condominioqbo.com"
+      },
+      {
+        "note": "Número de anfitrión que aparece en las guías digitales de huésped (auditoria.zafiropm.com).",
+        "label": "Anfitrión Zafiro PM (WhatsApp general)",
+        "value": "+506 8888-7777"
+      }
+    ],
+    "formulario": {
+      "link": "https://docs.google.com/forms/d/e/1FAIpQLSe3mnUmQeWruJvsPMnOVt2uLG4HPneCRWPLeh0j5ao4_jdvkw/viewform",
+      "texto": "Enviar el formulario o el correo en las mañanas (idealmente antes de las 11) de las reservas que ingresarán en el día.",
+      "linkLabel": "Formulario Urban Escalante",
+      "espaciosObligatorios": "Todo lo que aparece con asterisco rojo en el formulario es obligatorio. Los nombres de los invitados idealmente deben incluirse (si el huésped manda la información a tiempo); si no llega a tiempo, se envía sin esa información. El nombre del huésped principal siempre es obligatorio."
+    },
+    "comunicacion": {
+      "titulo": "Cómo contestar mensajes",
+      "bullets": [
+        "Idealmente no dejar pasar más de 1-2 horas sin respuesta.",
+        "Responder con alta atención al cliente, buscando solucionar con mucha amabilidad todo lo que se pueda (al final se busca una buena reseña).",
+        "Horario de atención: 8am a 10pm (de ser posible).",
+        "Ya se cuenta con mensajes automáticos de check-in, instrucciones y check-out — enfocarse en atender dudas y consultas puntuales del huésped."
+      ]
+    },
+    "reservaDirecta": {
+      "url": "https://www.zafiropm.com/",
+      "nota": "Link general de reserva directa con Zafiro PM (el mismo para todas las propiedades) — mejor tarifa, sin comisiones de la plataforma."
+    },
+    "mensajesFrecuentes": [
+      {
+        "id": "solicitud-datos-ingreso",
+        "body": "¡Hola! 😊 Estamos muy contentos y ansiosos de recibirlos en la casa.\n\nPara poder gestionar la autorización de ingreso, ¿serían tan amables de compartirnos los nombres completos y números de cédula de todos los huéspedes? Además, si vienen en vehículo, agradeceríamos que nos indiquen el número de placa.\n\nMuchas gracias por la información. Será un gusto recibirlos y esperamos que disfruten muchísimo su estadía. ¡Estamos para servirles en todo lo que necesiten!",
+        "title": "Solicitud de datos para autorizar ingreso"
+      }
+    ]
+  },
+  "masterTable": [
+    {
+      "property": "Arenas - Casa Celeste",
+      "unit": "Casa Celeste (158)",
+      "pax": "6",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "arenas"
+    },
+    {
+      "property": "Casa Mística",
+      "unit": "Barca 5 (Barca 5)",
+      "pax": "8",
+      "parqueo": "Espacio #5 (asignado exclusivamente a Barca 5)",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "SI (ADITUM)",
+      "propertyId": "casa-mistica"
+    },
+    {
+      "property": "Casa Providencia 97",
+      "unit": "Casa Providencia (97)",
+      "pax": "22",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "casa-providencia"
+    },
+    {
+      "property": "Lagos de Palma Real - Hacienda Pinilla",
+      "unit": "Palma Real (LPR 241)",
+      "pax": "10",
+      "parqueo": "2 parqueos",
+      "forms": "No",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "SI (HAC)",
+      "propertyId": "del-roble"
+    },
+    {
+      "property": "Heavenly Highlands (FarmStay)",
+      "unit": "Heavenly Highlands ()",
+      "pax": "6",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "farmstay"
+    },
+    {
+      "property": "Hermosa Palms",
+      "unit": "Casa 23A (23A)",
+      "pax": "8",
+      "parqueo": "2 parqueos o dejar afuera todo bien",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "hermosa-palms"
+    },
+    {
+      "property": "Hermosa Palms",
+      "unit": "Hermosa Palms Zafiro 23B (23B)",
+      "pax": "6",
+      "parqueo": "2 parqueos o dejar afuera todo bien",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "hermosa-palms"
+    },
+    {
+      "property": "Malinches - Hacienda Pinilla",
+      "unit": "Casa Malinches 26A (26A)",
+      "pax": "8",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "malinches"
+    },
+    {
+      "property": "Casa Levita - Nosara Estates",
+      "unit": "Casa Levita ()",
+      "pax": "6",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "nosara-estates"
+    },
+    {
+      "property": "Ocean Nest · Live Jaco",
+      "unit": "Ocean Nest (1801)",
+      "pax": "4",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "HAC",
+      "propertyId": "ocean-nest-live-jaco"
+    },
+    {
+      "property": "Casa Praia",
+      "unit": "Praia 43 (43)",
+      "pax": "8",
+      "parqueo": "1 parqueo y visitas",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "praia"
+    },
+    {
+      "property": "Casa Praia",
+      "unit": "Praia 40 (40)",
+      "pax": "6",
+      "parqueo": "1 parqueo y visitas",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "praia"
+    },
+    {
+      "property": "Casa Praia",
+      "unit": "Praia 38 (38)",
+      "pax": "6",
+      "parqueo": "1 parqueo y visitas",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "praia"
+    },
+    {
+      "property": "Casa Praia",
+      "unit": "Praia 37 (37)",
+      "pax": "6",
+      "parqueo": "1 parqueo y visitas",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "praia"
+    },
+    {
+      "property": "Casa Praia",
+      "unit": "Praia 42 (42)",
+      "pax": "6",
+      "parqueo": "1 parqueo y visitas",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "praia"
+    },
+    {
+      "property": "Casa Praia",
+      "unit": "Praia 41 (41)",
+      "pax": "6",
+      "parqueo": "1 parqueo y visitas",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "SI",
+      "app": "NO",
+      "propertyId": "praia"
+    },
+    {
+      "property": "Qbo Skyhomes",
+      "unit": "Qbo 1422 (1422)",
+      "pax": "4",
+      "parqueo": "304",
+      "forms": "NO",
+      "correo": "recepcion@condominioqbo.com",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "qbo"
+    },
+    {
+      "property": "Urban Escalante",
+      "unit": "Mountain City View (2307)",
+      "pax": "6",
+      "parqueo": "S2P34",
+      "forms": "SI",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "urban-escalante"
+    },
+    {
+      "property": "Urban Escalante",
+      "unit": "Gourmet Terrace (1208B)",
+      "pax": "4",
+      "parqueo": "N5P22",
+      "forms": "SI",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "urban-escalante"
+    },
+    {
+      "property": "Urban Escalante",
+      "unit": "Vistas de Volcanes (1411)",
+      "pax": "6",
+      "parqueo": "N4P25",
+      "forms": "SI",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "urban-escalante"
+    },
+    {
+      "property": "Villa Verde - Oasis",
+      "unit": "Oasis  Casa #1 (1)",
+      "pax": "5",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "villa-verde"
+    },
+    {
+      "property": "Villa Verde - Oasis",
+      "unit": "Oasis Casa #2 (2)",
+      "pax": "5",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "villa-verde"
+    },
+    {
+      "property": "Villa Verde - Oasis",
+      "unit": "Oasis Casa #3 (3)",
+      "pax": "5",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "villa-verde"
+    },
+    {
+      "property": "Villa Verde - Oasis",
+      "unit": "Oasis Casa #4 (4)",
+      "pax": "5",
+      "parqueo": "",
+      "forms": "NO",
+      "correo": "NO",
+      "whatsapp": "NO",
+      "app": "NO",
+      "propertyId": "villa-verde"
+    }
+  ],
+  "properties": [
+    {
+      "id": "arenas",
+      "name": "Arenas - Casa Celeste",
+      "zone": "Herradura",
+      "group": "jaco",
+      "owner": "—",
+      "rules": [],
+      "units": [
+        {
+          "id": "arenas-celeste",
+          "num": "158",
+          "pax": "6",
+          "name": "Casa Celeste",
+          "extra": [
+            [
+              "WiFi",
+              "Maki playa / Perrofoca2024"
+            ],
+            [
+              "Camas",
+              "Dos camas y un sofa"
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: Cama queen",
+            "Habitación 2: Cama matrimonial",
+            "Sala: Sofá cama "
+          ],
+          "checkin": [
+            {
+              "id": "arenas-celeste-ingreso",
+              "title": "Check In Casa Celeste – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Condominio Arenas, casa 158 (Casa Celeste).\n\n📍 Dirección: https://maps.google.com/maps?daddr=9.6645545,-84.6353114\n\n🛂 Al llegar al condominio, detente en la caseta de seguridad y da tu nombre; te guiarán hasta la casa.\n\n🚪 Código de puerta: 42865 (toca suavemente el teclado para activar la pantalla, ingresa el código y presiona ✓)\n🔑 Caja de llaves: 2539\n\n📶 Wi-Fi: Maki playa / Contraseña: Perrofoca2024\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400038676",
+            "beds": 4,
+            "title": "Family House in Herradura | Near Jacó | Near Beach",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/23f0952cdae08cbc548b8877f697c029-lg.jpg",
+              "https://img.hostify.com/400000158/property/91ce57c956881b0120b65794ce901e68-lg.jpg",
+              "https://img.hostify.com/400000158/property/e378a231d3d3257aa4664e4821f5ff48-lg.jpg",
+              "https://img.hostify.com/400000158/property/ead3cdfbc17a34a14fdbb47595efcc97-lg.jpg",
+              "https://img.hostify.com/400000158/property/2b68f0163ac69ea04a241823b6c469cb-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1592935499113594432",
+            "bathrooms": 2,
+            "airbnbTitle": "Casa familiar en Herradura | Cerca de Jacó | Cerca de la playa",
+            "description": "Condominio Arenas: comunidad cerrada en Herradura con piscina estilo resort, casa club, zonas verdes, juegos infantiles y cancha deportiva. Cocina totalmente equipada, habitaciones con A/C, terraza privada y wifi rápido. A 2 minutos de Plaza Herradura (Auto Mercado) y cerca de Los Sueños Marina. Acceso a gimnasio, 3 piscinas, canchas de básquet/fútbol/vóleibol, parques infantiles, ping pong, billar y zona de coworking."
+          },
+          "accessCode": "Puerta principal (cerradura inteligente): código 42865 (tocar el teclado para activar la pantalla, ingresar el código, y presionar ✓ para confirmar). Caja de seguridad de llaves: código 2539.",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/d945f352-85b0-4c42-ad30-9d274bdd714b",
+            "nota": "Guía digital de esta unidad. La dirección en la guía dice \"Playa Hermosa\" aunque la propiedad es en Herradura — posible error de la plantilla, no de la ubicación real.",
+            "comoLlegar": "https://maps.google.com/maps?daddr=9.6645545,-84.6353114"
+          },
+          "destacadosMarketing": "Villa Palma Real & Beach Resort es una exclusiva comunidad vacacional y residencial ubicada en Playa Jacó, a solo 5 minutos caminando del mar y del centro comercial. El concepto combina la privacidad y amplitud de residencias completamente equipadas con el estilo de vida de un resort de playa: piscinas tropicales, gimnasio con aire acondicionado, áreas de BBQ, parque infantil y seguridad privada 24/7.\n\nEs una propiedad versátil diseñada tanto para familias y grupos que buscan descanso sin complicaciones, como para profesionales en teletrabajo que requieren conectividad de fibra óptica de alta velocidad (200 Mbps) en un ambiente seguro, tranquilo y pet-friendly.\n\nUbicación Estratégica: Cerca de la acción de Jacó (restaurantes, supermercados como Automercado, tours de surf y aventura), pero ubicada en un entorno residencial pacífico con estricto horario de silencio nocturno.\n\nConfort y Equipamiento Completo: Llegada autónoma con cerradura digital, aire acondicionado garantizado en toda la propiedad, agua caliente solar y cocina de primer nivel."
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Casa",
+          "Casa Celeste"
+        ],
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Parqueo",
+          "2 parqueos o dejar afuera todo bien"
+        ],
+        [
+          "Formulario",
+          "SI"
+        ],
+        [
+          "Ingreso app",
+          "SI (TREA)"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "No se permiten fiestas ni eventos.",
+          "No fumar dentro de la propiedad.",
+          "Mascotas permitidas (consultar condiciones).",
+          "Horario silencioso de 10:00 pm a 7:00 am."
+        ],
+        "nearby": [
+          {
+            "url": "https://maps.google.com/?cid=1347495756619901181",
+            "text": "Koko — Restaurante ★4.6 (1119 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=12181984869846835961",
+            "text": "Soda Garabito — Restaurante ★4.6 (2380 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=9084303398156280050",
+            "text": "Restaurant Green Room Jaco — Restaurante ★4.4 (1688 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=12821907371088116548",
+            "text": "El Hicaco Seafood — Restaurante de mariscos ★4.3 (1170 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=13042613877878419361",
+            "text": "Orange Pub — Bar ★4.0 (570 reseñas)"
+          }
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Piscinas (3)",
+          "Gimnasio",
+          "Cocina equipada",
+          "Parqueo gratis",
+          "Cancha básket/fútbol/vóley",
+          "Juegos infantiles (3)",
+          "Ping pong y billar",
+          "Workspace",
+          "Lavadora",
+          "BBQ"
+        ]
+      },
+      "guiaDigital": {
+        "url": "https://guia.zafiropm.com/g/d945f352-85b0-4c42-ad30-9d274bdd714b",
+        "nota": "",
+        "comoLlegar": ""
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-jaco/browse",
+        "resumen": "Catálogo de 121 experiencias y tours cerca de Jacó (Localbird), con chat de concierge (Luna) para armar itinerarios o resolver dudas.",
+        "categorias": [
+          "Tours de aventura",
+          "Tours aéreos y traslados",
+          "ATV",
+          "Avistamiento de aves",
+          "Paseos en bote/yate",
+          "Canopy",
+          "Alquiler de auto/ATV",
+          "Tours de cocodrilos y manglares",
+          "Pesca",
+          "Cabalgatas",
+          "Tours por la ciudad de Jacó",
+          "Kayak y SUP",
+          "Tours de naturaleza",
+          "Chef privado",
+          "Spa y masajes",
+          "Clases de surf",
+          "Cascadas",
+          "Rafting",
+          "Yoga y bienestar"
+        ],
+        "destacados": [
+          {
+            "nombre": "Isla Tortuga One Day Cruise",
+            "precio": "Desde $150"
+          },
+          {
+            "nombre": "Massage by Isaura",
+            "precio": "Desde $80"
+          },
+          {
+            "nombre": "10 Waterfalls Hike",
+            "precio": "Desde $72"
+          },
+          {
+            "nombre": "Extreme Full-day Adventure Park in Jaco",
+            "precio": "Desde $210"
+          },
+          {
+            "nombre": "Private Lunch Chef in Jaco",
+            "precio": "Desde $280"
+          },
+          {
+            "nombre": "Paragliding Experience in Jaco",
+            "precio": "Desde $160"
+          },
+          {
+            "nombre": "Surf Lesson with Personal Instructor",
+            "precio": "Desde $70"
+          },
+          {
+            "nombre": "Thrilling Horseback Riding, Waterfall & ATV Adventure",
+            "precio": "Desde $131"
+          }
+        ]
+      },
+      "requisitosCheckIn": {
+        "detalle": "Confirmar también el ingreso en la app TREA.",
+        "resumen": "Llenar el formulario correspondiente antes de la llegada del huésped."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "casa-mistica",
+      "name": "Casa Mística",
+      "zone": "Jacó · Playa Hermosa (Místico)",
+      "group": "jaco",
+      "owner": "Jose Alberto",
+      "rules": [],
+      "units": [
+        {
+          "id": "barca5",
+          "app": "SI (ADITUM)",
+          "num": "Barca 5",
+          "pax": "8",
+          "name": "Barca 5",
+          "note": "Si se agregan huéspedes adicionales después de la primera confirmación de la reserva, el costo puede aumentar.",
+          "extra": [
+            [
+              "Distribución",
+              "3 habitaciones, 5 camas, 2.5 baños"
+            ],
+            [
+              "WiFi",
+              "TicoPassCasa5ONU / Jose2024$"
+            ],
+            [
+              "KeyPad",
+              "74742"
+            ],
+            [
+              "Nombre Airbnb",
+              "Casa Lakeside Piscina privada- Playa Hermosa"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama queen",
+            "Habitación 2: Cama queen",
+            "Habitación 3: 1 camarote cama queen",
+            "2.5 baños separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400030821",
+            "beds": 3,
+            "title": "Mística Lakeside House (Místico)",
+            "guests": 8,
+            "images": [
+              "https://img.hostify.com/400000158/property/c027856b8bec4f91f299a2a4e97dff72-lg.jpg",
+              "https://img.hostify.com/400000158/property/8f7483e2eb3743b4a3126cbe7d05e9d1-lg.jpg",
+              "https://img.hostify.com/400000158/property/ab64a3470e7c82668c64630d0b24fd77-lg.jpg",
+              "https://img.hostify.com/400000158/property/1ea877f516ca9187aea619b24ce4501a-lg.jpg",
+              "https://img.hostify.com/400000158/property/5f9d127d02e8d2a37ac79ae799e225b3-lg.jpg"
+            ],
+            "bedrooms": 3,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1420476142534015378",
+            "bathrooms": 2.5,
+            "airbnbTitle": "Casa Lakeside Piscina privada- Playa Hermosa",
+            "description": "Casa dentro del residencial Místico, frente al lago. 3 habitaciones, cocina completamente equipada, piscina y vista al lago muy tranquila. A pocos minutos de Jacó y Herradura."
+          },
+          "parqueo": "Espacio #5 (asignado exclusivamente a Barca 5)",
+          "whatsapp": "SI",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/a52dbe38-b076-45d0-b128-615ea8cddb10"
+          },
+          "destacadosMarketing": "\nCasa Mística (Barca 5) es una elegante villa vacacional de 3 habitaciones ubicada dentro del exclusivo residencial Místico en Playa Hermosa. Diseñada para albergar hasta 8 personas, su mayor atractivo es su ubicación privilegiada frente al lago, ofreciendo una experiencia de privacidad absoluta y contacto con la naturaleza, complementada por su propia piscina privada con vistas directas al agua. Se encuentra en la zona más prestigiosa para el surf y el avistamiento de atardeceres del Pacífico Central, ofreciendo un refugio pacífico alejado del ruido urbano pero con la ventaja estratégica de estar a tan solo 10 minutos en auto de la oferta gastronómica y comercial de Jacó.",
+          "checkin": [
+            {
+              "id": "barca5-ingreso",
+              "title": "Check In Barca 5 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Casa Mística (Barca 5), Playa Hermosa.\n\n📍 Dirección: https://maps.google.com/maps?daddr=9.5627822318555,-84.576035575269\n\n🛂 Al llegar, preséntate en la caseta de seguridad e indica que vas a la casa Barca 5.\n\n🚪 Código del keypad: 74742\n🅿️ Parqueo: espacio #5 (asignado a la casa)\n\n📶 Wi-Fi: TicoPassCasa5ONU / Contraseña: Jose2024$\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Early check in",
+          "Dejar maletas desde 12PM (no pueden entrar a la casa)"
+        ],
+        [
+          "Beach club",
+          "No tiene, hay café cerca de las caballerizas"
+        ],
+        [
+          "Puertas",
+          "Llave física (la dan los guardas)"
+        ],
+        [
+          "TV",
+          "Streaming, sin cable"
+        ],
+        [
+          "Parqueos",
+          "2 vehículos + visitas"
+        ],
+        [
+          "Mascotas",
+          "No se permiten"
+        ],
+        [
+          "Visitantes",
+          "Solo estadías +5 días y con identificación"
+        ],
+        [
+          "Check in interno",
+          "Enviar mensaje con datos de huéspedes, fechas y # casa antes de las 11AM"
+        ],
+        [
+          "Parrilla",
+          "No hay, cocina totalmente equipada"
+        ]
+      ],
+      "publicInfo": {
+        "note": "La ficha pública de esta propiedad no detalla reglas de la casa; para dudas específicas usar el link de la ficha.",
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Piscina",
+          "Cocina equipada",
+          "Parqueo gratis",
+          "TV",
+          "Agua caliente",
+          "Vista al lago",
+          "Lavadora"
+        ]
+      },
+      "guiaDigital": {
+        "url": "https://auditoria.zafiropm.com/g/a52dbe38-b076-45d0-b128-615ea8cddb10",
+        "nota": "Guía digital que recibe el huésped al llegar (dirección con Google Maps, checklist de salida, wifi/keypad, reglas, botón de emergencias 911, link de reseña en Airbnb y link de reserva directa).",
+        "comoLlegar": "https://maps.google.com/maps?daddr=9.5627822318555,-84.576035575269"
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-jaco/browse",
+        "resumen": "Catálogo de 121 experiencias y tours cerca de Jacó (Localbird), con chat de concierge (Luna) para armar itinerarios o resolver dudas.",
+        "categorias": [
+          "Tours de aventura",
+          "Tours aéreos y traslados",
+          "ATV",
+          "Avistamiento de aves",
+          "Paseos en bote/yate",
+          "Canopy",
+          "Alquiler de auto/ATV",
+          "Tours de cocodrilos y manglares",
+          "Pesca",
+          "Cabalgatas",
+          "Tours por la ciudad de Jacó",
+          "Kayak y SUP",
+          "Tours de naturaleza",
+          "Chef privado",
+          "Spa y masajes",
+          "Clases de surf",
+          "Cascadas",
+          "Rafting",
+          "Yoga y bienestar"
+        ],
+        "destacados": [
+          {
+            "nombre": "Isla Tortuga One Day Cruise",
+            "precio": "Desde $150"
+          },
+          {
+            "nombre": "Massage by Isaura",
+            "precio": "Desde $80"
+          },
+          {
+            "nombre": "10 Waterfalls Hike",
+            "precio": "Desde $72"
+          },
+          {
+            "nombre": "Extreme Full-day Adventure Park in Jaco",
+            "precio": "Desde $210"
+          },
+          {
+            "nombre": "Private Lunch Chef in Jaco",
+            "precio": "Desde $280"
+          },
+          {
+            "nombre": "Paragliding Experience in Jaco",
+            "precio": "Desde $160"
+          },
+          {
+            "nombre": "Surf Lesson with Personal Instructor",
+            "precio": "Desde $70"
+          },
+          {
+            "nombre": "Thrilling Horseback Riding, Waterfall & ATV Adventure",
+            "precio": "Desde $131"
+          }
+        ]
+      },
+      "requisitosCheckIn": {
+        "detalle": "Por WhatsApp: datos de los huéspedes, fechas de la reserva, y número de casa. Además, hay que registrar el ingreso en la app ADITUM para que la caseta lo tenga habilitado.",
+        "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM, y crear el ingreso del huésped en la app ADITUM."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "casa-providencia",
+      "name": "Casa Providencia 97",
+      "note": "Usa el mismo procedimiento de check-in que Del Roble y Malinches (misma comunidad, Hacienda Pinilla).",
+      "zone": "Guanacaste · Hacienda Pinilla (Pinilla)",
+      "group": "guanacaste",
+      "owner": "Michelle / Bruno, Varo & Michi, Adriana (coanfitriones)",
+      "rules": [],
+      "units": [
+        {
+          "id": "providencia-main",
+          "num": "97",
+          "pax": "22",
+          "name": "Casa Providencia",
+          "extra": [
+            [
+              "WiFi",
+              "Red: Reserva97 / Contraseña: Reserva97$"
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: 1 cama King (principal)",
+            "Habitación 2: 2 camas queen",
+            "Habitación 3: 4 camas queen (2 camarotes)",
+            "Habitación 4: 2 camas queen",
+            "Habitación 5: 2 camas queen",
+            "Habitación 6: 1 cama King",
+            "Habitación 7: 1 cama King (principal)"
+          ],
+          "listing": {
+            "url": "https://www.airbnb.mx/rooms/1757383237540886870",
+            "beds": 13,
+            "title": "Villa nueva de 7 recámaras con alberca · Hacienda Pinilla",
+            "guests": 22,
+            "images": [
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1757383237540886870/original/ec5dae40-00bd-43e3-a95f-31600e68b0b6.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1757383237540886870/original/df4b20e7-acd3-42a9-8870-cdb6634ed910.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1757383237540886870/original/b32e176e-dc04-4090-9f30-4e37ba47084f.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1757383237540886870/original/f5c94462-765d-42b6-830f-f228c5b281c3.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1757383237540886870/original/e7c92673-b097-48b3-b2c3-d7d44c218869.jpeg"
+            ],
+            "bedrooms": 7,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1757383237540886870",
+            "bathrooms": 7,
+            "airbnbTitle": "Villa nueva de 7 recámaras con alberca · Hacienda Pinilla",
+            "description": "Villa nueva de 2026 en Hacienda Pinilla, construida para grupos grandes: 7 recámaras, 7 baños, espacio para 22 personas, en 940 m². Cocina completa, aire acondicionado en todas las áreas, agua caliente y asador para largas cenas. Estacionamiento para 6 autos (2 cubiertos). Comunidad cerrada y tranquila, a minutos de las playas y el campo de golf de Pinilla. No se permiten mascotas, no fumar, no fiestas."
+          },
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/f8c4298f-857c-4c28-b333-fe5e9fdcecad"
+          },
+          "destacadosMarketing": "Casa Providencia 97 es una majestuosa villa de lujo de 940 m² recién construida (2026), ubicada en la prestigiosa comunidad privada de Hacienda Pinilla, Guanacaste. Concebida para grupos grandes, retiros corporativos o reuniones familiares de hasta 22 personas, la propiedad ofrece 7 recámaras, 7 baños, piscina privada, terraza con asador y estacionamiento para 6 vehículos. Su ubicación dentro de la reserva de Hacienda Pinilla brinda acceso a más de 3 millas de costa privada, al icónico restaurante Lola's en Playa Avellanas, campo de golf de 18 hoyos, canchas de tenis, senderos de bicicleta y la cercanía (15 minutos) a la activa vida nocturna de Tamarindo.",
+          "camposPersonalizados": {
+            "vacio_d435b070": "Los carros de golf son para 4 y 6 personas. Costo por semana dependiendo de la cantidad de personas y la temporada."
+          },
+          "checkin": [
+            {
+              "id": "providencia-main-ingreso",
+              "title": "Check In Casa Providencia – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Hacienda Pinilla, casa 97.\n\n📍 Dirección: https://maps.app.goo.gl/RsatJocHoAS4vyho6\n\n🚪 Código de puerta: 0097\n\n📶 Wi-Fi: Reserva97 / Contraseña: Reserva97$\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Capacidad",
+          "22 personas (fijo — según camas, baños y reglas de la comunidad)"
+        ],
+        [
+          "Tamaño",
+          "940 m² (~10,100 pies²)"
+        ],
+        [
+          "Parqueo",
+          "6 vehículos (2 cubiertos, 4 en la entrada)"
+        ],
+        [
+          "Ingreso app",
+          "SI (HAC)"
+        ],
+        [
+          "Acceso al Bech Club",
+          "$5 por persona"
+        ],
+        [
+          "Código de la puerta",
+          "0097"
+        ],
+        [
+          "Google Maps:",
+          "https://maps.app.goo.gl/RsatJocHoAS4vyho6"
+        ],
+        [
+          "Posibilidad de servicios de limpieza adicional",
+          "Si con un costo adicional de $8 la hora"
+        ],
+        [
+          "Tenemos concierge",
+          "Para que pueda ayudarles a reservar actividades como tours, restaurantes, etc"
+        ],
+        [
+          "Posibilidad de proporcionar un chef",
+          "Con un costo adicional aproximado de $12 la hora"
+        ],
+        [
+          "Carrito de Golf",
+          "6 pasajeros $95 el día y el día y 4 pasajeros $75 el día "
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "No se permiten mascotas.",
+          "No fumar.",
+          "No se permiten fiestas ni eventos.",
+          "Capacidad máxima fija de 22 personas — no se puede exceder (camas, baños y reglas de la comunidad).",
+          "Comunidad cerrada (Hacienda Pinilla) con entrada controlada."
+        ],
+        "nearby": [
+          {
+            "url": "https://maps.google.com/?cid=14754113381433584347",
+            "text": "Lola's — Restaurante ★4.4 (2482 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=339225820671964313",
+            "text": "El Mercadito de Tamarindo Food and Cocktail Market — Restaurante ★4.6 (2697 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=9989620688696004242",
+            "text": "El Chiringuito — Restaurante ★4.3 (1228 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=8661615348354458630",
+            "text": "Langosta Beach Club — Restaurante ★4.3 (814 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=16748676877245021109",
+            "text": "Dragonfly Bar & Grill — Restaurante ★4.7 (1039 reseñas)"
+          }
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C en toda la casa",
+          "Piscina privada",
+          "Cocina totalmente equipada",
+          "Parqueo gratis",
+          "Asador",
+          "Agua caliente en todos los baños",
+          "Terraza cubierta"
+        ]
+      },
+      "guiaDigital": {
+        "comoLlegar": "HACIENDA PINILLA, RESERVA DE GOLF CASA 97, Pinilla. Coordenadas: 10.250222, -85.839389. La mejor manera de llegar a Casa Providencia es en carro. Desde el Aeropuerto Internacional de Liberia (LIR) el trayecto toma alrededor de 1 hora y 15 minutos; desde San José (SJO), entre 4,5 y 5 horas según el tráfico. Recomendamos alquilar carro: dentro de Hacienda Pinilla las distancias son cortas pero no aptas para caminar. En la entrada principal de Hacienda Pinilla los recibe seguridad: dar el nombre y el de los acompañantes (Zafiro pre-registra a los huéspedes antes de la llegada). Ya adentro, seguir hasta Reserva de Golf, casa 97."
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-tamarindo",
+        "resumen": "Reservá tours, aventuras y servicios con LocalBird, nuestro socio local en Costa Rica — proveedores verificados y precios justos."
+      },
+      "requisitosCheckIn": {
+        "detalle": "Mismo procedimiento que Del Roble Refuge y Malinches, por estar dentro de la misma comunidad (Hacienda Pinilla). Códigos de acceso y wifi específicos de la casa: pendientes de documentar.",
+        "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "del-roble",
+      "name": "Lagos de Palma Real - Hacienda Pinilla",
+      "zone": "Guanacaste · Hacienda Pinilla (Lagos de Palma Real)",
+      "group": "guanacaste",
+      "owner": "Melissa Marie",
+      "rules": [],
+      "units": [
+        {
+          "id": "roble-241",
+          "app": "SI (HAC)",
+          "num": "LPR 241",
+          "pax": "10",
+          "name": "Palma Real",
+          "alias": [
+            "Palma Real",
+            "LPR241",
+            "LPR 241",
+            "LPR",
+            "Del Roble Refuge",
+            "Del Roble"
+          ],
+          "extra": [
+            [
+              "Distribución",
+              "3 habitaciones, 5 camas, 3.5 baños"
+            ],
+            [
+              "Internet",
+              "LPR 241 (4102) / PinillaLagos241"
+            ],
+            [
+              "Piscina",
+              "8AM–9PM"
+            ]
+          ],
+          "forms": "No",
+          "rooms": [
+            "Habitación 1: 2 camas queen",
+            "Habitación 2: 2 camas queen",
+            "Habitación 3: Cama king",
+            "4.5 baños (cada habitación con baño privado)"
+          ],
+          "correo": "NO",
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400035799",
+            "beds": 5,
+            "title": "Del Roble Refuge, Hacienda Pinilla, Beach House",
+            "guests": 10,
+            "images": [
+              "https://img.hostify.com/400000158/property/7eb119ea7d1b7b0d2348fc2b927f211f-lg.jpg",
+              "https://img.hostify.com/400000158/property/897ace8bc9633a82ccc67fec842f9c68-lg.jpg",
+              "https://img.hostify.com/400000158/property/f3930fc9a8e974ebae13de1b07d9d6ac-lg.jpg",
+              "https://img.hostify.com/400000158/property/985ae3932a79d5c18712726fbd7c96fd-lg.jpg",
+              "https://img.hostify.com/400000158/property/9836f1d27642fb12d1d1f7ddf0b64cee-lg.jpg"
+            ],
+            "bedrooms": 3,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1537070702417758761",
+            "bathrooms": 4.5,
+            "airbnbTitle": "Luxury Pinilla de 3 habitaciones (10 personas), a pocos minutos de la playa",
+            "description": "Villa de estilo español dentro de Hacienda Pinilla, con habitaciones amplias cada una con baño privado. Vive de forma indoor-outdoor con acceso a Beach Club, cancha de golf, canchas de tenis y senderos para bicicleta dentro de más de 4,500 acres de terreno preservado."
+          },
+          "parqueo": "2 parqueos",
+          "whatsapp": "NO",
+          "accessCode": "Código de caja: #4102",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/31bf8720-3645-47bb-ae7e-0ba3ea3bf945",
+            "nota": "Guía digital de esta unidad.",
+            "comoLlegar": "https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922"
+          },
+          "destacadosMarketing": "Lagos de Palma Real (Del Roble Refuge - LPR 241) es una distinguida villa de arquitectura hispana ubicada dentro del exclusivo residencial Hacienda Pinilla en Guanacaste. Diseñada para hospedar hasta 10 personas en un ambiente de confort total, cuenta con 3 amplias habitaciones (cada una con su propio baño privado, total 4.5 baños), concepto indoor-outdoor, área de parrilla y un entorno pacífico rodeado de jardines. Su ubicación estratégica permite disfrutar de la privacidad de un entorno residencial cerrado con la ventaja de estar inmerso en más de 4,500 acres de reserva natural con acceso a playas vírgenes, campo de golf profesional, canchas de tenis y opción de acceso al Beach Club frente al mar.",
+          "camposPersonalizados": {
+            "vacio_2667c56d": "No cuenta con Gimnasio"
+          },
+          "checkin": [
+            {
+              "id": "roble-241-ingreso",
+              "title": "Check In Palma Real – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Lagos de Palma Real, casa 241 (Hacienda Pinilla).\n\n📍 Dirección: https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922\n\n🔑 Código de la caja de llaves: #4102\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi: LPR 241 (4102) / Contraseña: PinillaLagos241\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Early check in",
+          "Dejar maletas desde 12PM (no pueden entrar a la casa)"
+        ],
+        [
+          "Beach club",
+          "Sí tiene"
+        ],
+        [
+          "Puertas",
+          "Llave física (candado en la entrada)"
+        ],
+        [
+          "TV",
+          "Streaming, sin cable"
+        ],
+        [
+          "Parqueos",
+          "2 vehículos + visitas"
+        ],
+        [
+          "Mascotas",
+          "$50/día, no en estadías de 5 días"
+        ],
+        [
+          "Visitantes",
+          "Solo estadías +5 días y con identificación"
+        ],
+        [
+          "Check in interno",
+          "App HAC, enviar QR para ingresar"
+        ],
+        [
+          "Parrilla",
+          "Sí hay"
+        ],
+        [
+          "Limpieza",
+          "LPR 241"
+        ],
+        [
+          "Dirección",
+          "Lagos de Palma Real, Hacienda Pinilla, Tamarindo, 50309"
+        ],
+        [
+          "Acceso",
+          "Desde Aeropuerto Liberia (LIR): ~1h15. Desde San José (SJO): ~4.5-5h. Se recomienda alquilar auto; dentro de Hacienda Pinilla conviene auto, carrito de golf o bicicleta."
+        ],
+        [
+          "Número de casa",
+          "Casa #41, Lagos de Palma Real (confirmado — el mensaje de check-in viejo decía #42 por error, ya corregido)"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "Respetar los horarios de check-in / check-out salvo acuerdo previo.",
+          "No se permiten fiestas ni eventos.",
+          "No exceder el máximo de ocupación.",
+          "Silencio después de las 10:00 pm.",
+          "No fumar dentro de la propiedad.",
+          "Mascotas solo con aprobación previa.",
+          "Cuidar la casa como si fuera propia; reportar cualquier daño de inmediato.",
+          "Seguir todas las reglas del residencial Hacienda Pinilla durante la estadía."
+        ],
+        "nearby": [
+          "Lola's — Restaurante ★4.4 (2471 reseñas)",
+          "El Mercadito de Tamarindo Food and Cocktail Market — Restaurante ★4.6 (2691 reseñas)",
+          "El Chiringuito — Restaurante ★4.3 (1227 reseñas)",
+          "Langosta Beach Club — Restaurante ★4.3 (811 reseñas)",
+          "Dragonfly Bar & Grill — Restaurante ★4.7 (1036 reseñas)"
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Piscina",
+          "Jacuzzi",
+          "Cocina equipada",
+          "Parqueo gratis",
+          "Cancha de golf",
+          "Tenis",
+          "Concierge",
+          "TV cable",
+          "Caja fuerte",
+          "Comunidad cerrada",
+          "Bicicletas"
+        ]
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-tamarindo",
+        "resumen": "Guía de experiencias, traslados y tours cerca de Tamarindo (Localbird), con chat de concierge (Luna) para armar el itinerario.",
+        "categorias": [],
+        "destacados": []
+      },
+      "requisitosCheckIn": {
+        "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "farmstay",
+      "name": "Heavenly Highlands (FarmStay)",
+      "note": "Propiedad nueva del portal de Zafiro PM. Aún no tiene proceso operativo interno documentado (códigos, wifi, mensajes de check-in) — solo la ficha pública.",
+      "zone": "San José · Santa Ana / Tabarcia",
+      "group": "sanjose",
+      "owner": "Bruno y Erica",
+      "units": [
+        {
+          "id": "farmstay-main",
+          "num": "",
+          "pax": "6",
+          "name": "Heavenly Highlands",
+          "checkin": [
+            {
+              "id": "farmstay-checkin",
+              "body": "¡Hola! 😊\n\nTu día de llegada ya está aquí y queremos asegurarnos de que todo vaya lo mejor posible.\n\nCheck-in: 3:00 PM\nCheck-out: 11:00 AM\n\nEl camino de acceso es seguro pero angosto y empinado; el último tramo no está pavimentado, se recomienda SUV.\n\n⚠️ Nota interna: todavía no tenemos registrado el código de acceso (self check-in) ni los datos de WiFi de esta propiedad en el sistema — completar antes de enviar este mensaje a un huésped real.\n\nReglas de la casa:\n- No se permiten sustancias ilegales en la propiedad.\n- No se permiten huéspedes no registrados.\n- Ruido mínimo entre 10 pm y 8 am.\n- No fumar en ningún área de la propiedad.\n- Mascotas bienvenidas solo si se acordaron previamente.\n\n¡Esperamos tu estancia!",
+              "title": "Check In Heavenly Highlands (genérico, Español)"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400013844",
+            "beds": 3,
+            "title": "FarmStay Family Vacation: Nature, Views, Wellness",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/1a59c739b642176be7e95108d89c673e-lg.jpg",
+              "https://img.hostify.com/400000158/property/1132a74a57ef05ffa59f7ab637e8b75e-lg.jpg",
+              "https://img.hostify.com/400000158/property/6e9f035992531bd0b7fd08e9388889fd-lg.jpg",
+              "https://img.hostify.com/400000158/property/f13aa5ee6f7a066fa9ee97aef56f939a-lg.jpg",
+              "https://img.hostify.com/400000158/property/4d31c8c3c096ac211ff41c8f3e11483f-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "bathrooms": 1,
+            "description": "Finca familiar en las montañas cerca de Santa Ana, con huerta, árboles frutales, cabras, un burrito y gallinas. Arquitectura moderna con fachada oscura, terrazas panorámicas, horno de pizza y senderos privados. Ideal para desconectar en familia con vistas espectaculares."
+          }
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Acceso",
+          "Último tramo de camino lastreado, muy empinado — se recomienda SUV"
+        ]
+      ],
+      "publicInfo": {
+        "note": "El camino de acceso es seguro pero angosto y empinado; el último kilómetro no está pavimentado, se recomienda SUV.",
+        "rules": [
+          "No mover el mobiliario.",
+          "No se permiten sustancias ilegales en la propiedad.",
+          "No se permiten huéspedes no registrados.",
+          "Prohibido el uso comercial de la propiedad.",
+          "No publicar fotos en redes sociales que comprometan la privacidad de la propiedad.",
+          "Ruido mínimo entre 10 pm y 8 am.",
+          "No fumar en ningún área de la propiedad.",
+          "Mascotas bienvenidas solo si se acordaron previamente.",
+          "Respetar los límites de la propiedad — salir de ellos se considera invasión de propiedad privada vecina."
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Chimenea interior/exterior",
+          "Fogata",
+          "Horno de pizza",
+          "Cocina completa",
+          "Parqueo gratis",
+          "Self check-in con clave",
+          "Recomendaciones de niñera",
+          "Acceso para silla de ruedas",
+          "Mascota en la propiedad"
+        ]
+      },
+      "requisitosCheckIn": {
+        "detalle": "Propiedad nueva — completar este dato apenas se defina el procedimiento interno de check-in.",
+        "resumen": "Sin requisito de formulario, correo o WhatsApp registrado para esta propiedad."
+      }
+    },
+    {
+      "id": "hermosa-palms",
+      "name": "Hermosa Palms",
+      "zone": "Jacó · Playa Hermosa",
+      "group": "jaco",
+      "owner": "Gustavo y Bruno",
+      "rules": [],
+      "units": [
+        {
+          "id": "u23a",
+          "app": "NO",
+          "num": "23A",
+          "pax": "8",
+          "name": "Casa 23A",
+          "note": "No tiene aire acondicionado en la zona compartida (sala/comedor). Para subir a las habitaciones de la segunda planta se entra por unas gradas exteriores.",
+          "extra": [
+            [
+              "Distribución",
+              "3 habitaciones, 4 camas, 2 baños"
+            ],
+            [
+              "Internet 1er piso",
+              "ITALMEX / chupichingon"
+            ],
+            [
+              "Internet 2do piso",
+              "ITALMEX 2D / chupichingonup"
+            ],
+            [
+              "Piscina",
+              "9AM–9PM"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: Cama king",
+            "Habitación 3: 2 camas individuales",
+            "2 baños separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "u23a-ingreso",
+              "title": "Check In Casa 23A – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Hermosa Palms, casa 23A.\n\n📍 Dirección: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\n🛂 En la entrada principal del condominio, regístrate con seguridad e indica que vas a la casa 23A. Si aún no nos enviaste la placa del vehículo y los nombres y documentos de identificación de los huéspedes mayores de edad, envíalos antes de llegar: sin esos datos no podrán ingresar.\n\n🔑 Caja de seguridad en la puerta principal (llaves): #1991\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi primer piso: ITALMEX / Contraseña: chupichingon\n📶 Wi-Fi segundo piso: ITALMEX 2D / Contraseña: chupichingonup\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400017387",
+            "beds": 5,
+            "title": "Hermosa Palms Breeze & Beach Club",
+            "guests": 8,
+            "images": [
+              "https://img.hostify.com/400000158/property/1f457b222695fd78a6a5a827e8a0363b-lg.jpg",
+              "https://img.hostify.com/400000158/property/0516210dfb86d01bd7b0cd5e8a8f5024-lg.jpg",
+              "https://img.hostify.com/400000158/property/032c92a01fa55b2c1ba5a71c2944f367-lg.jpg",
+              "https://img.hostify.com/400000158/property/d9392fb064c2d52285cd0d5585ee8a44-lg.jpg",
+              "https://img.hostify.com/400000158/property/4adb9a5afb2bf23527326420859ca97e-lg.jpg"
+            ],
+            "bedrooms": 3,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1095899689699640924",
+            "bathrooms": 2,
+            "airbnbTitle": "Hermosa casa Palms con club de playa y vista al mar",
+            "description": "Dúplex en comunidad cerrada frente al mar. Sala, cocina equipada, comedor exterior, bar, 2 baños completos, terraza en la azotea y 3 habitaciones (todas con A/C). Parqueo para 3 vehículos, jardín trasero y acceso al Beach Club con spa, restaurante, bar y cafetería. Cerca: Playa Jacó (15 min), Parque Nacional Carara (30 min), Puente de Cocodrilos Río Tárcoles (25 min), Los Sueños Marina (20 min), Playa Herradura (20 min), Parque Nacional Manuel Antonio (1h15)."
+          },
+          "parqueo": "2 parqueos o dejar afuera todo bien",
+          "whatsapp": "SI",
+          "accessCode": "Código de caja: #1991",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/afbdc39b-756b-49e7-ad29-9e06d1ac1d9c",
+            "nota": "Guía digital confirmada como link fijo de esta propiedad (Zafiro confirmó que Místico usa el mismo patrón). Check-out confirmado: 11:00 AM.",
+            "comoLlegar": "https://maps.google.com/maps?daddr=9.5620728020015,-84.582859615869"
+          },
+          "destacadosMarketing": "Hermosa Palms Casa 23A  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó."
+        },
+        {
+          "id": "u23b",
+          "app": "NO",
+          "num": "23B",
+          "pax": "6",
+          "name": "Hermosa Palms Zafiro 23B",
+          "extra": [
+            [
+              "Distribución",
+              "3 habitaciones, 5 camas, 2 baños"
+            ],
+            [
+              "Internet",
+              "CASA 23 / Casahermosa23"
+            ],
+            [
+              "Piscina",
+              "8AM–10PM"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: Cama king",
+            "Habitación 3: 2 camas individuales",
+            "2 baños separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "u23b-ingreso",
+              "title": "Check In Hermosa Palms Zafiro 23B – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Hermosa Palms, casa 23B.\n\n📍 Dirección: https://goo.gl/maps/wocaUdp4KHJrEZzm7\n\n🛂 En la entrada principal del condominio, regístrate con seguridad e indica que vas a la casa 23B. Si aún no nos enviaste la placa del vehículo y los nombres y documentos de identificación de los huéspedes mayores de edad, envíalos antes de llegar: sin esos datos no podrán ingresar.\n\n🔑 Caja de seguridad en la puerta principal (llaves): 3287\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi: CASA 23 / Contraseña: Casahermosa23\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400013842",
+            "beds": 4,
+            "title": "Hermosa Palms Refuge Beach Front Club House",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/29ecd8f305461b8437ab2d85ce826c88-lg.jpg",
+              "https://img.hostify.com/400000158/property/a3c33b5f63319b034d25ed210839b6a4-lg.jpg",
+              "https://img.hostify.com/400000158/property/9f61d33c2a578b7a314d95f75713bd47-lg.jpg",
+              "https://img.hostify.com/400000158/property/ce0d5b90e907e3f9f6d7979cb6b58850-lg.jpg",
+              "https://img.hostify.com/400000158/property/922e9a4ea8aaf892b72b873df633e8d8-lg.jpg"
+            ],
+            "bedrooms": 3,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1019045547334632955",
+            "bathrooms": 2,
+            "airbnbTitle": "Gran estudio",
+            "description": "Casa \"Refugio Hermosa\" dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Habitación principal con cama king, segunda habitación con cama king y balcón, tercera con dos camas individuales (todas con A/C). Sala y cocina de concepto abierto, terraza para comer entre la naturaleza, y acceso al Beach Club con piscina vista al mar y restaurante. Parqueo para 2 vehículos. ⚠️ La lavandería NO es de acceso libre — solo se abre si el huésped la solicita. Cerca: Playa Jacó (15 min), Los Sueños Marina (20 min), Playa Herradura (20 min), Parque Nacional Manuel Antonio (1h15)."
+          },
+          "parqueo": "2 parqueos o dejar afuera todo bien",
+          "whatsapp": "SI",
+          "accessCode": "Código de caja: 3287",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/864a35b9-67f5-4740-bdcf-8a2f62605aa6"
+          },
+          "destacadosMarketing": "Hermosa Palms Casa 23B  es un conjunto residencial vacacional de primera línea ubicado dentro del Refugio Nacional de Vida Silvestre Playa Hermosa. Diseñadas para alojar entre 6 y 8 personas, estas residencias de playa destacan por su cercanía inmediata al mar, terrazas con brisa tropical, áreas integradas y aire acondicionado en dormitorios. Su ubicación brinda la experiencia de despertar escuchando el océano y avistando lapas rojas en su hábitat natural, manteniéndose a tan solo 15 minutos en auto de la animada oferta comercial y nocturna de Playa Jacó."
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Early check in",
+          "Dejar maletas desde 12PM (no pueden entrar a la casa)"
+        ],
+        [
+          "Beach club",
+          "8AM–10PM (no todas las casas tienen acceso, hay restaurante y spa)"
+        ],
+        [
+          "Puertas",
+          "Llave física (candado en la entrada)"
+        ],
+        [
+          "TV",
+          "Streaming, sin cable"
+        ],
+        [
+          "Parqueos",
+          "2 vehículos"
+        ],
+        [
+          "Mascotas",
+          "Solo de servicio"
+        ],
+        [
+          "Visitantes",
+          "Solo estadías +5 días y con identificación"
+        ],
+        [
+          "Check in interno",
+          "Enviar mensaje con datos de huéspedes, fechas y # casa antes de las 11AM"
+        ],
+        [
+          "Parrilla",
+          "No hay, cocina totalmente equipada"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "El acceso al Beach Club está incluido con la tarjeta de afiliado; reponerla cuesta $50 si se pierde.",
+          "Respetar las reglas de la piscina (es de uso del condominio).",
+          "No se permite recibir visitas por política del condominio.",
+          "Prohibido colgar ropa o toallas visibles desde la zona de piscina.",
+          "Volumen moderado después de las 10:00 pm.",
+          "No fumar dentro de la casa (aplica cargo de limpieza y posibles penalidades).",
+          "No mover el mobiliario de lugar.",
+          "No se permiten fiestas ni eventos.",
+          "Mascotas a discreción del anfitrión; no pueden subirse a camas ni sofás.",
+          "Capacidad máxima 6-8 personas según la unidad; todos los huéspedes deben estar identificados.",
+          "Solo puede ingresar antes del check-in la gente pre-registrada.",
+          "Uso de drogas ilegales: se reporta a las autoridades y se pide desalojar."
+        ],
+        "nearby": [
+          "10 min — Mini Market Calle Hermosa",
+          "15 min — Farmacia",
+          "15 min — Royal Butterflies",
+          "15 min — The Park at Ocean Ranch",
+          "15 min — Jacó",
+          "2 h — Aeropuerto Internacional Juan Santamaría",
+          {
+            "url": "https://maps.google.com/?cid=6973166465829797315",
+            "text": "Vida Hermosa Bar and Restaurant — Restaurante de mariscos ★4.5 (1635 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=13116553035606468819",
+            "text": "PuddleFish Brewery — Cervecería ★4.6 (808 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=15684692709591387144",
+            "text": "Cafe Bohio — Café ★4.7 (274 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=13015114035591487407",
+            "text": "Mahi Mahi Restaurant — Restaurante ★4.3 (206 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=10605020768466844964",
+            "text": "Restaurante Vista Hermosa — Restaurante de mariscos ★4.4 (960 reseñas)"
+          }
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Cocina equipada",
+          "Piscina",
+          "Parqueo gratis",
+          "TV",
+          "Cafetera",
+          "Agua caliente",
+          "Acceso a la playa",
+          "BBQ grill",
+          "Secadora de pelo",
+          "Jacuzzi (23A)"
+        ]
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-jaco/browse",
+        "resumen": "Catálogo de 121 experiencias y tours cerca de Jacó (Localbird), con chat de concierge (Luna) para armar itinerarios o resolver dudas.",
+        "categorias": [
+          "Tours de aventura",
+          "Tours aéreos y traslados",
+          "ATV",
+          "Avistamiento de aves",
+          "Paseos en bote/yate",
+          "Canopy",
+          "Alquiler de auto/ATV",
+          "Tours de cocodrilos y manglares",
+          "Pesca",
+          "Cabalgatas",
+          "Tours por la ciudad de Jacó",
+          "Kayak y SUP",
+          "Tours de naturaleza",
+          "Chef privado",
+          "Spa y masajes",
+          "Clases de surf",
+          "Cascadas",
+          "Rafting",
+          "Yoga y bienestar"
+        ],
+        "destacados": [
+          {
+            "nombre": "Isla Tortuga One Day Cruise",
+            "precio": "Desde $150"
+          },
+          {
+            "nombre": "Massage by Isaura",
+            "precio": "Desde $80"
+          },
+          {
+            "nombre": "10 Waterfalls Hike",
+            "precio": "Desde $72"
+          },
+          {
+            "nombre": "Extreme Full-day Adventure Park in Jaco",
+            "precio": "Desde $210"
+          },
+          {
+            "nombre": "Private Lunch Chef in Jaco",
+            "precio": "Desde $280"
+          },
+          {
+            "nombre": "Paragliding Experience in Jaco",
+            "precio": "Desde $160"
+          },
+          {
+            "nombre": "Surf Lesson with Personal Instructor",
+            "precio": "Desde $70"
+          },
+          {
+            "nombre": "Thrilling Horseback Riding, Waterfall & ATV Adventure",
+            "precio": "Desde $131"
+          }
+        ]
+      },
+      "requisitosCheckIn": {
+        "detalle": "Por WhatsApp: datos de los huéspedes, fechas de la reserva, y número de casa.",
+        "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "malinches",
+      "name": "Malinches - Hacienda Pinilla",
+      "zone": "Guanacaste · Hacienda Pinilla",
+      "group": "guanacaste",
+      "owner": "—",
+      "rules": [],
+      "units": [
+        {
+          "id": "malinches-26a",
+          "num": "26A",
+          "pax": "8",
+          "name": "Casa Malinches 26A",
+          "extra": [
+            [
+              "WiFi",
+              "Mnet26A / SurfMalinches26A"
+            ],
+            [
+              "Main Gate",
+              "2102#"
+            ],
+            [
+              "Keypad",
+              "1407"
+            ],
+            [
+              "Nombre Airbnb",
+              ""
+            ],
+            [
+              "Beach club no incluido",
+              "Se cobra $5 el día por entrar al beach club"
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: Cama queen (baño privado)",
+            "Habitación 2: Cama queen (baño privado)",
+            "Habitación 3: Cama queen (baño privado)",
+            "Habitación 4: Cama king (baño privado)"
+          ],
+          "checkin": [
+            {
+              "id": "malinches-26a-ingreso",
+              "title": "Check In Casa Malinches 26A – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Casa Malinches 26A, Hacienda Pinilla.\n\n📍 Dirección: https://maps.google.com/maps?daddr=10.258694448142,-85.833212037249\n\n🛂 En la entrada principal, regístrate con seguridad e indica que vas a la casa Malinches 26A.\n\n🚪 Portón principal (Main Gate): 2102#\n🔑 Keypad de la casa: 1407\n🅿️ Parqueo: 2 vehículos\n\n📶 Wi-Fi: Mnet26A / Contraseña: SurfMalinches26A\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400041562",
+            "beds": 4,
+            "title": "Casa Malinches 26A Nature Retreat",
+            "guests": 8,
+            "images": [
+              "https://img.hostify.com/400000158/property/96f1f975078763afd7d15ae2c9264666-lg.jpg",
+              "https://img.hostify.com/400000158/property/f7e8670c20867bacd21ea7a7531acc80-lg.jpg",
+              "https://img.hostify.com/400000158/property/e0f82ea212bb6a20f055833ae67303fd-lg.jpg",
+              "https://img.hostify.com/400000158/property/4043756ff7aa6b1fface6e8a9aae2416-lg.jpg",
+              "https://img.hostify.com/400000158/property/76e05c0eb33e6fa64a56cc7c22bcfef8-lg.jpg"
+            ],
+            "bedrooms": 4,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1663859606938607939",
+            "bathrooms": 4.5,
+            "airbnbTitle": "Casa Malinches | 4BR Relax Stay | Hacienda Pinilla",
+            "description": "Villa de lujo dentro de Hacienda Pinilla, con habitaciones amplias cada una con baño privado y terraza cubierta indoor-outdoor. Acceso al Beach Club con piscina infinita frente al mar, gimnasio, cancha de golf, tenis y senderos para bicicleta. Cerca de Avellanas y Tamarindo."
+          },
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/404be756-9ca0-4ae5-9cbb-b8113449cf18"
+          },
+          "destacadosMarketing": "Casa Malinches 26A es una sofisticada villa de retiro vacacional para hasta 8 personas, ubicada en el codiciado sector de Los Malinches dentro de Hacienda Pinilla. La propiedad ofrece 4 amplias habitaciones, cada una con su propio baño privado, y una terraza cubierta diseñada para disfrutar del estilo de vida indoor-outdoor rodeado de vegetación tropical. Su ubicación privilegiada otorga un ambiente de máxima seguridad y serenidad, con opción de acceso al famoso Beach Club de Pinilla (con piscina infinita frente al mar y restaurante), campo de golf, canchas de tenis y cercanía rápida a las famosas playas de surf de Avellanas y Tamarindo."
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Casa",
+          "Casa Malinches 26A"
+        ],
+        [
+          "Parqueo",
+          "2 parqueos"
+        ],
+        [
+          "Formulario",
+          "No"
+        ],
+        [
+          "Ingreso app",
+          "SI (HAC)"
+        ],
+        [
+          "Beach Club",
+          "Para reservar/ingresar, reportarlo al grupo de WhatsApp \"Malinches BeachClub\" para que autoricen el acceso"
+        ],
+        [
+          "Acceso",
+          "Desde Aeropuerto Liberia (LIR): ~1h15. Desde San José (SJO): ~4.5-5h. Se recomienda alquilar auto; dentro de Hacienda Pinilla conviene auto, carrito de golf o bicicleta para moverse."
+        ],
+        [
+          "Check In",
+          "3:00 PM"
+        ],
+        [
+          "CHeck Out",
+          "11:00 AM"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "Respetar los horarios de check-in / check-out salvo acuerdo previo.",
+          "No se permiten fiestas ni eventos.",
+          "No exceder el máximo de ocupación.",
+          "Silencio después de las 10:00 pm.",
+          "No fumar dentro de la propiedad.",
+          "Cuidar la casa como propia; reportar cualquier daño de inmediato.",
+          "Seguir todas las reglas del residencial Hacienda Pinilla."
+        ],
+        "nearby": [
+          "Lola's — Restaurante ★4.4 (2471 reseñas en Google)",
+          "El Mercadito de Tamarindo Food and Cocktail Market — Restaurante ★4.6 (2689 reseñas)",
+          "El Chiringuito — Restaurante ★4.3 (1227 reseñas)",
+          "Pangas Tamarindo — Restaurante ★4.5 (1190 reseñas)",
+          "Langosta Beach Club — Restaurante ★4.3 (810 reseñas)"
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Piscina",
+          "Gimnasio",
+          "Beach club (reservar vía WhatsApp \"Malinches BeachClub\")",
+          "Cocina equipada",
+          "Parqueo gratis",
+          "Cancha de golf",
+          "Tenis",
+          "Workspace",
+          "Chef disponible",
+          "Terraza cubierta"
+        ]
+      },
+      "guiaDigital": {
+        "url": "https://auditoria.zafiropm.com/g/404be756-9ca0-4ae5-9cbb-b8113449cf18",
+        "nota": "Guía digital que recibe el huésped al llegar (cómo llegar desde Liberia/SJO, checklist de salida, wifi/main gate/keypad, reglas, recomendaciones locales, botón de emergencias 911, reseña y reserva directa).",
+        "comoLlegar": "https://maps.google.com/maps?daddr=10.258694448142,-85.833212037249"
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-tamarindo",
+        "resumen": "Guía de experiencias, traslados y tours cerca de Tamarindo (Localbird), con chat de concierge (Luna) para armar el itinerario.",
+        "categorias": [],
+        "destacados": []
+      },
+      "requisitosCheckIn": {
+        "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "nosara-estates",
+      "name": "Casa Levita - Nosara Estates",
+      "note": "Distribución y fotos agregadas desde la ficha pública de Zafiro PM (Lévita Nosara).",
+      "zone": "Nosara",
+      "group": "guanacaste",
+      "owner": "—",
+      "rules": [],
+      "units": [
+        {
+          "id": "levita",
+          "num": "",
+          "pax": "6",
+          "name": "Casa Levita",
+          "extra": [
+            [
+              "WiFi",
+              "Red: Bazinga / Contraseña: Bazinga202517"
+            ],
+            [
+              "WiFi invitados",
+              "Red: Bazingaguest / Contraseña: Bazingag202517"
+            ],
+            [
+              "Llaves del Studio",
+              "Están dentro de la casa principal — se encuentran una vez adentro."
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: Cama queen",
+            "Habitación 2: Cama individual",
+            "Habitación 3: Cama individual",
+            "Habitación 4: Cama queen"
+          ],
+          "checkin": [
+            {
+              "id": "levita-ingreso",
+              "title": "Check In Casa Levita – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Nosara Estates, casa 67.\n\n📍 Dirección: https://goo.gl/maps/KrWh28a7eFoydqJn8\nRecuerda que es ideal un vehículo 4x4 para llegar a la propiedad.\n\n🚪 Código de puerta: 2313\n\n📶 Wi-Fi: Bazinga / Contraseña: Bazinga202517\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400045451",
+            "beds": 4,
+            "title": "Lévita Nosara — Mountain-Top Retreat with Ocean View",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/70b7f08207fdd9ce172b6023a1dc16a5-lg.jpg",
+              "https://img.hostify.com/400000158/property/a64e8943e33f5af7d8c0851fb022db0f-lg.jpg",
+              "https://img.hostify.com/400000158/property/24dfa5908d5385a5c30ce43f7209e788-lg.jpg",
+              "https://img.hostify.com/400000158/property/f963ae98b0b4a960f63f4fdefb0e3ffe-lg.jpg",
+              "https://img.hostify.com/400000158/property/d602aa8dad0e18d77da6ad162190720b-lg.jpg"
+            ],
+            "bedrooms": 4,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1746423835691167461",
+            "bathrooms": 3,
+            "airbnbTitle": "Lévita Nosara: retiro en la cima de la montaña con vista al mar",
+            "description": "Casa de arquitectura moderna en la montaña de Nosara, con paredes de vidrio que se abren hacia la selva y vista al mar. Piscina privada, terraza y 4 habitaciones con vista propia. Se recomienda 4x4 para el último tramo de camino de lastre."
+          },
+          "accessCode": "2313",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/eabead01-7b52-4143-9540-6621ac3f6db7"
+          },
+          "destacadosMarketing": "Lévita Nosara es un santuario arquitectónico de concepto vanguardista situado en la cima de la montaña dentro del desarrollo privado Nosara Estates. Diseñada para hasta 6 personas, la villa destaca por sus imponentes paredes de vidrio que se abren hacia la selva tropical, ofreciendo vistas panorámicas despejadas hacia el Océano Pacífico, piscina privada y 4 dormitorios con panorámicas propias. Su ubicación estratégica en las alturas brinda una privacidad total en un entorno rodeado de naturaleza, situándose a solo 15-20 minutos en auto (se requiere vehículo 4x4) de las icónicas Playas Guiones y Garza, reconocidas mundialmente por sus escuelas de surf, centros de yoga y gastronomía sostenible."
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Casa",
+          "Casa Levita"
+        ],
+        [
+          "Parqueo",
+          "3-4 parqueos"
+        ],
+        [
+          "Formulario",
+          "No"
+        ],
+        [
+          "Ingreso app",
+          "NO"
+        ],
+        [
+          "Zona",
+          "El condominio se llama Nosara Estates y está ubicado en una zona muy tranquila y rodeada de naturaleza. En carro, aproximadamente está a 15–20 minutos de Playa Garza y unos 20–30 minutos de Playa Guiones. El pueblo de Nosara también queda a pocos minutos en carro, donde encontrarán restaurantes, cafés y diferentes comercios."
+        ],
+        [
+          "Vehículo requerido",
+          "4x4 obligatorio — el último tramo es camino de lastre"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "No fiestas ni eventos — es una comunidad residencial tranquila (Nosara Estates).",
+          "No fumar ni vapear en la propiedad.",
+          "Horario de silencio 10 pm–7 am.",
+          "Se requiere vehículo 4x4 para el último tramo (camino de lastre) — manejar con cuidado.",
+          "No alimentar a los monos; mantener puertas y mosquiteros cerrados.",
+          "Ducharse antes de usar la piscina; avisar de inmediato si algo necesita atención."
+        ],
+        "nearby": [
+          {
+            "url": "",
+            "text": "Restaurante La Luna — Restaurante Mediterráneo ★4.4 (2064 reseñas)"
+          },
+          {
+            "url": "",
+            "text": "Sunrise Coffee — Cafetería ★4.7 (361 reseñas)"
+          },
+          {
+            "url": "",
+            "text": "Coyol Restaurant — Restaurante ★4.6 (435 reseñas)"
+          },
+          {
+            "url": "",
+            "text": "Orgánico Bakery — Restaurante ★4.4 (621 reseñas)"
+          },
+          {
+            "url": "",
+            "text": "Howler's Beach Lounge — Bar de Cócteles ★4.8 (371 reseñas)"
+          }
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Piscina privada",
+          "Calefacción",
+          "Cocina equipada",
+          "Parqueo gratis",
+          "Vista al mar y montaña",
+          "Concierge",
+          "Terraza",
+          "Caja fuerte",
+          "Lavadora/secadora"
+        ]
+      },
+      "guiaDigital": {
+        "comoLlegar": "Casa 67, Nosara Estates — comunidad residencial privada arriba de Nosara. Coordenadas: 9.949683, -85.624069. Es indispensable un vehículo 4x4 / de alto despeje — el último tramo es un camino rural de lastre (más difícil en época verde). No hay caseta de guardia ni control de ingreso en la entrada: se puede entrar manejando directamente. Seguir el camino hacia arriba hasta Casa 67 y parquear en el parqueo de la finca, junto a las casas."
+      },
+      "requisitosCheckIn": {
+        "resumen": "Sin requisito de formulario, correo o WhatsApp registrado para esta propiedad."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "ocean-nest-live-jaco",
+      "name": "Ocean Nest · Live Jaco",
+      "zone": "Jacó · Live Jaco",
+      "group": "jaco",
+      "owner": "Geiner Jimenez Jimenez",
+      "rules": [
+        "Al salir: apagar las luces y el aire acondicionado.",
+        "Al salir: cerrar las ventanas.",
+        "Al salir: dejar la basura en el área designada.",
+        "Al salir: asegurar la puerta y devolver las llaves a la caja de llaves.",
+        "No hace falta lavar los platos ni la ropa de cama — de eso se encarga el equipo de limpieza."
+      ],
+      "units": [
+        {
+          "id": "ocean-nest-1801",
+          "app": "HAC",
+          "num": "1801",
+          "pax": "4",
+          "name": "Ocean Nest",
+          "extra": [
+            [
+              "WiFi",
+              "Red: Ocean Nest / Clave: Nest1801"
+            ],
+            [
+              "Caja de llaves",
+              "1944"
+            ],
+            [
+              "Waze",
+              "https://waze.com/ul/hd1eydp96g"
+            ]
+          ],
+          "accessCode": "Caja de llaves (puerta del apartamento) 1944",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/c7c36b35-b349-4c11-8bb7-0029c5b4f1da",
+            "comoLlegar": "https://maps.app.goo.gl/jaaJ3CxrkmtBVxKcA"
+          },
+          "destacadosMarketing": "Ocean Nest (Apartamento 1801) es un moderno condominio urbano de playa ubicado en los pisos más altos de la torre Live Jacó. Diseñado para parejas, pequeñas familias o profesionales en teletrabajo de hasta 4 personas, ofrece vistas panorámicas al mar y a la montaña, estacionamiento privado. Su mayor fortaleza es su ubicación privilegiada sobre la Avenida Pastor Díaz: estás a un corto paseo caminando de la playa, supermercados, restaurantes y vida nocturna, disfrutando dentro de la torre de amenidades estilo resort urbano que incluyen piscinas, gimnasio y área de coworking.",
+          "checkin": [
+            {
+              "id": "ocean-nest-1801-ingreso",
+              "title": "Check In Ocean Nest – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a Condominio Live Jaco, apartamento 1801.\n\n📍 Dirección: https://www.google.com/maps/dir/?api=1&destination=9.622088%2C-84.636516\n\n🚪 Código de la caja: # 1944\n\n📶 Wi-Fi: Ocean Nest / Clave: Nest1801\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ]
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 p.m."
+        ],
+        [
+          "Check out",
+          "11:00 a.m."
+        ],
+        [
+          "Parqueo",
+          "Espacio 172, incluido en la estadía (1 carro)"
+        ],
+        [
+          "Codigo Acceso",
+          "6813#"
+        ],
+        [
+          "Utiliza la llave física que está dentro del lockbox.",
+          "1801"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          " Ocupación máxima: 4 huéspedes. Solo pueden ingresar las personas registradas en la reservación.\n· No se permiten fiestas, eventos ni reuniones.\n· Es un edificio residencial: mantené el ruido moderado, sobre todo entre las 10:00 p. m. y las 7:00 a. m.\n· Está prohibido fumar o vapear dentro del apartamento y en el balcón.\n· No se permiten mascotas.\n· Por seguridad, no te sentés, apoyés ni coloqués objetos o ropa sobre la baranda del balcón.\n· Usá el aire acondicionado con puertas y ventanas cerradas, y apagalo al salir.\n· Evitá entrar al apartamento con arena o con ropa de baño muy mojada.\n· Las toallas, sábanas y muebles del apartamento no se llevan a la playa.\n· No tirés toallitas húmedas ni otros objetos al inodoro.\n· Cuidá las llaves: su pérdida puede generar un cargo de reposición.\n· Avisanos de inmediato si algo se daña o pasa algo durante la estadía.",
+          "Áreas comunes · horarios\nPiscinas: 7:00 a. m. a 10:00 p. m.\nGimnasio: 5:00 a. m. a 10:00 p. m.\nCoworking: 5:00 a. m. a 10:00 p. m.\nCasa Club: 7:00 a. m. a 10:00 p. m.\n\nSon áreas compartidas con los residentes del condominio, así que hay algunas reglas — están abajo, una por área.",
+          "Piscinas\n· Duchate antes de ingresar.\n· Los niños tienen que estar acompañados por un adulto, y los bebés usar pañal de natación.\n· No se permiten alimentos, envases de vidrio, mascotas, balones ni juguetes que no sean para piscina.\n· No corrás, empujés ni hagás clavados.\n· Secate antes de volver a entrar al edificio.",
+          "Gimnasio\n· Usá ropa y calzado adecuados, y llevá una toalla.\n· Limpiá el equipo después de usarlo y guardá los implementos al terminar.\n· Usá audífonos.\n· No se permiten alimentos, bebidas alcohólicas ni mascotas.\n· El equipo no se saca del gimnasio.",
+          "Coworking\n· Usá audífonos y evitá alimentos con olores fuertes.\n· No se permiten mascotas.\n· Los controles y el mobiliario no se sacan de la oficina.",
+          "Casa Club\nEs un espacio de uso familiar y residencial.\n\n· Mantené la música y las conversaciones a volumen moderado.\n· No ingresés mojado.\n· Devolvé los accesorios a su lugar."
+        ],
+        "nearby": [],
+        "amenities": []
+      },
+      "guiaDigital": {
+        "comoLlegar": "Condominio Live Jaco, Avenida Pastor Díaz, Barrio Santa Lucía, Jacó, Garabito, Puntarenas. En carro: unas 2 horas desde el Aeropuerto Juan Santamaría (SJO). En bus: Transportes Jacó sale de la Terminal Atlántico Norte en San José hasta la terminal de Jacó; desde ahí el condominio queda 200 metros al norte."
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-jaco",
+        "resumen": "",
+        "categorias": [],
+        "destacados": []
+      },
+      "requisitosCheckIn": {
+        "detalle": "El ingreso al condominio y a las áreas comunes es con un código QR generado desde la app HAC — se le envía al huésped junto con las instrucciones de llegada.",
+        "resumen": "Generar y enviar el código QR de acceso al condominio a través de la app HAC."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "praia",
+      "name": "Casa Praia",
+      "zone": "Jacó · The Town at Praia",
+      "group": "jaco",
+      "owner": "Bruno Casalvolone",
+      "rules": [],
+      "units": [
+        {
+          "id": "praia43",
+          "app": "NO",
+          "num": "43",
+          "pax": "8",
+          "name": "Praia 43",
+          "note": "Si se agregan huéspedes adicionales después de la primera confirmación de la reserva, el costo puede aumentar.",
+          "extra": [
+            [
+              "Distribución",
+              "3 habitaciones, 3 baños"
+            ],
+            [
+              "WiFi",
+              "Praia 43 / cocodrilo"
+            ],
+            [
+              "KeyPad",
+              "567763"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1 y 3: Cama king",
+            "Habitación 2: 1 cama king, 1 camarote",
+            "Baños completos separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "praia43-ingreso",
+              "title": "Check In Praia 43 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 43.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 567763 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 43 / Contraseña: cocodrilo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400036456",
+            "beds": 4,
+            "title": "The Town Praia 43",
+            "guests": 8,
+            "images": [
+              "https://img.hostify.com/400000158/property/bc6ae54d59939c52f26cc910f4d7209c-lg.jpg",
+              "https://img.hostify.com/400000158/property/04b9f378079b320d6be213a2d26ddcb4-lg.jpg",
+              "https://img.hostify.com/400000158/property/5463bbc6dd573cd0cb17bc25c4b32ef1-lg.jpg",
+              "https://img.hostify.com/400000158/property/91c0d359db754c9dff8b4f17eda7e0de-lg.jpg",
+              "https://img.hostify.com/400000158/property/bf21c11577b3e86789589c278c17c842-lg.jpg"
+            ],
+            "bedrooms": 3,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548075920626225332",
+            "bathrooms": 3,
+            "airbnbTitle": "Villa con piscina privada a minutos de la playa de Jacó",
+            "description": "Villa de 3 habitaciones y 3 baños completos en Casa Praia, Jacó. Piscina privada, zona de BBQ y espacios abiertos que combinan diseño moderno con confort tropical. Acceso al beach club de Casa Praia con jardines, restaurante y acceso directo al mar."
+          },
+          "parqueo": "1 parqueo y visitas",
+          "whatsapp": "SI",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/9fb36a72-02b6-4426-9805-d5f81800f5f4",
+            "nota": "Guía digital de esta unidad (probablemente link fijo por propiedad, igual que Casa Mística). Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida.",
+            "comoLlegar": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391"
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+        },
+        {
+          "id": "praia40",
+          "app": "NO",
+          "num": "40",
+          "pax": "6",
+          "name": "Praia 40",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, 2.5 baños"
+            ],
+            [
+              "WiFi",
+              "Praia 40 / monocongo"
+            ],
+            [
+              "Touch Pad",
+              "225043"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: 1 cama king, 1 camarote",
+            "2 baños completos separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "praia40-ingreso",
+              "title": "Check In Praia 40 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 40.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 225043 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 40 / Contraseña: monocongo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400036453",
+            "beds": 3,
+            "title": "The Town Praia 40",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/dbc09f458c880412953a5e675715da76-lg.jpg",
+              "https://img.hostify.com/400000158/property/c5f8db6409f97af0a8cc2f00a2a1cc36-lg.jpg",
+              "https://img.hostify.com/400000158/property/2eed956163317799ed2bba583a0e901c-lg.jpg",
+              "https://img.hostify.com/400000158/property/ff7152f7fe7ba4e5e77dafabb6364db6-lg.jpg",
+              "https://img.hostify.com/400000158/property/d637af34b8ef04cbc4d3fbbe5fc8812f-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548069108301621074",
+            "bathrooms": 2.5,
+            "airbnbTitle": "Villa con piscina privada cerca de los lugares de surf de Jacó",
+            "description": "Casa de playa de 2 habitaciones con piscina privada, zona de BBQ y living abierto hacia el exterior. Cocina completamente equipada y acceso al beach club exclusivo de Casa Praia."
+          },
+          "parqueo": "1 parqueo y visitas",
+          "whatsapp": "SI",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/7af6a4b3-0869-4f66-9abd-01163252e9e9",
+            "nota": "Guía digital de esta unidad. Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida (mismo patrón que Praia 43).",
+            "comoLlegar": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836"
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+        },
+        {
+          "id": "praia38",
+          "app": "NO",
+          "num": "38",
+          "pax": "6",
+          "name": "Praia 38",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, 2.5 baños"
+            ],
+            [
+              "WiFi",
+              "Praia 38 / colablanca"
+            ],
+            [
+              "KeyPad",
+              "531262"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: 1 cama king, 1 camarote",
+            "2 baños completos separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "praia38-ingreso",
+              "title": "Check In Praia 38 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 38.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 531262 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 38 / Contraseña: colablanca\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400036454",
+            "beds": 3,
+            "title": "The Town Praia 38",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/6856b2f39844ec56586d982ef9a7b8fd-lg.jpg",
+              "https://img.hostify.com/400000158/property/2b10c1db5785b3a858a18c2ae9616df5-lg.jpg",
+              "https://img.hostify.com/400000158/property/e040d0b27d176c5bda3e031cc2b0e36f-lg.jpg",
+              "https://img.hostify.com/400000158/property/8c3607178a08da5a743e48d7cb97700b-lg.jpg",
+              "https://img.hostify.com/400000158/property/1c8ed934bdb7c85b90920f1e4902305e-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548069535822513327",
+            "bathrooms": 2.5,
+            "airbnbTitle": "Villa en Jacó con piscina y Beach Club",
+            "description": "Villa tropical moderna en Casa Praia, Jacó. Piscina privada, BBQ exterior y acceso al beach club exclusivo. Cerca de restaurantes, playas de surf y parques naturales."
+          },
+          "parqueo": "1 parqueo y visitas",
+          "whatsapp": "SI",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/887c7fd2-491d-481b-a203-7a3b4aa7907e",
+            "nota": "Guía digital de esta unidad (mismo patrón que Praia 40/43: A/C automático, cerrar sesión de streaming, personal de mantenimiento uniformado, checklist de basura/salida).",
+            "comoLlegar": "https://maps.google.com/maps?daddr=9.606667,-84.6166641"
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+        },
+        {
+          "id": "praia37",
+          "app": "NO",
+          "num": "37",
+          "pax": "6",
+          "name": "Praia 37",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, 2.5 baños"
+            ],
+            [
+              "WiFi",
+              "Praia 37 / tortugabaula"
+            ],
+            [
+              "KeyPad",
+              "841323"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: 1 cama king, 1 camarote",
+            "2 baños completos separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "praia37-ingreso",
+              "title": "Check In Praia 37 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 37.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 841323 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 37 / Contraseña: tortugabaula\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400036455",
+            "beds": 3,
+            "title": "The Town Praia 37",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/bdbe6242f79dd8b1d2a4f96dd03651d4-lg.jpg",
+              "https://img.hostify.com/400000158/property/aa44087bc53c881223beb1002f0f08bb-lg.jpg",
+              "https://img.hostify.com/400000158/property/a6cc3c872a9246818fedcb2569331a69-lg.jpg",
+              "https://img.hostify.com/400000158/property/9ae067a47abccc4aaf0c2eee5144a285-lg.jpg",
+              "https://img.hostify.com/400000158/property/19924dd33af02da18fd147a80549c461-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548072961229257403",
+            "bathrooms": 2.5,
+            "airbnbTitle": "Villa en comunidad cerrada en Jacó con alberca privada",
+            "description": "Villa contemporánea a pasos del mar en Casa Praia, Jacó. Piscina privada, BBQ y diseño tropical elegante. A 40 minutos del Parque Nacional Manuel Antonio."
+          },
+          "parqueo": "1 parqueo y visitas",
+          "whatsapp": "SI",
+          "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/5f0e5b7b-7e50-4533-ac72-4738cd7fb336"
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+        },
+        {
+          "id": "praia42",
+          "app": "NO",
+          "num": "42",
+          "pax": "6",
+          "name": "Praia 42",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, 2.5 baños"
+            ],
+            [
+              "WiFi",
+              "Praia 42 / laparoja"
+            ],
+            [
+              "KeyPad",
+              "755714"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: 1 cama king, 1 camarote",
+            "2 baños completos separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "praia42-ingreso",
+              "title": "Check In Praia 42 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 42.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 755714 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 42 / Contraseña: laparoja\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400036451",
+            "beds": 3,
+            "title": "The Town Praia 42",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/ca7ebcb5f28368aaa77da86eac4c3f20-lg.jpg",
+              "https://img.hostify.com/400000158/property/bb7d1cbccf8415e3c70eb5b28bad5604-lg.jpg",
+              "https://img.hostify.com/400000158/property/f4fb0b9775991e7db757ba1cd5595477-lg.jpg",
+              "https://img.hostify.com/400000158/property/f505cc9a43e3b8a7f4cd0f794ffef050-lg.jpg",
+              "https://img.hostify.com/400000158/property/81a4e6168f745d6f9bcd25e38e851138-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "bathrooms": 2.5,
+            "description": "Villa luminosa de 2 habitaciones en la comunidad segura de Casa Praia, con piscina privada, BBQ y diseño tropical moderno. A 40 minutos del Parque Nacional Manuel Antonio."
+          },
+          "parqueo": "1 parqueo y visitas",
+          "whatsapp": "SI",
+          "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/b97cd724-3f79-4658-b555-28c74f00629f"
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+        },
+        {
+          "id": "praia41",
+          "app": "NO",
+          "num": "41",
+          "pax": "6",
+          "name": "Praia 41",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, 2.5 baños"
+            ],
+            [
+              "WiFi",
+              "Praia 41 / osoperezoso"
+            ],
+            [
+              "KeyPad",
+              "703571"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: 1 cama king, 1 camarote",
+            "2 baños completos separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "praia41-ingreso",
+              "title": "Check In Praia 41 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 41.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 703571 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 41 / Contraseña: osoperezoso\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400036452",
+            "beds": 3,
+            "title": "The Town Praia 41",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/338da820c51669c649232a6da45c1cf5-lg.jpg",
+              "https://img.hostify.com/400000158/property/4b56ff1f1d1260df0d5f43cc3ef1ff72-lg.jpg",
+              "https://img.hostify.com/400000158/property/c1d8b0fc609708c798fb4a2117a0f5b2-lg.jpg",
+              "https://img.hostify.com/400000158/property/6ebdbc118f18f2540203d75fcfbb2f51-lg.jpg",
+              "https://img.hostify.com/400000158/property/91f0d67cab626ade5b8ab4bc6d43f739-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548066448539019493",
+            "bathrooms": 2.5,
+            "airbnbTitle": "Ubicación privilegiada, piscina privada, lugares para hacer surf en Jacó",
+            "description": "Villa de playa tropical-moderna en Casa Praia. Piscina privada, BBQ y diseño sereno, a pasos de los mejores surf breaks, restaurantes y vida nocturna de Jacó."
+          },
+          "parqueo": "1 parqueo y visitas",
+          "whatsapp": "SI",
+          "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/e0ee8181-fe9e-4450-bd38-b367ab9438a7"
+          },
+          "destacadosMarketing": "ubicado en una posición inmejorable a tan solo 1 minuto caminando de la playa y del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y la conveniencia de acceder a pie a la playa, escuelas de surf y a la variada gastronomía de Jacó"
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Early check in",
+          "Dejar maletas desde 12PM (no pueden entrar a la casa)"
+        ],
+        [
+          "Beach club",
+          "Sí"
+        ],
+        [
+          "Puertas",
+          "Código; si falla, candado con llave física a la par"
+        ],
+        [
+          "TV",
+          "Streaming, sin cable"
+        ],
+        [
+          "Parqueos",
+          "1 vehículo + visitas sujeto a disponibilidad"
+        ],
+        [
+          "Mascotas",
+          "Si se aceptan pero deben seguir las normas del condominio"
+        ],
+        [
+          "Visitantes",
+          "Solo estadías +5 días y con identificación"
+        ],
+        [
+          "Check in interno",
+          "Enviar mensaje con datos de huéspedes, fechas y # casa antes de las 11AM"
+        ],
+        [
+          "Parrilla",
+          "Llamar a Felipe si se necesita limpieza"
+        ],
+        [
+          "Servicios opcionales",
+          "Se pueden coordinar con cargo adicional: preabastecimiento de comestibles, chef privado, limpieza diaria (según anuncios de Airbnb)"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "Solo pueden ingresar los huéspedes registrados en la reserva; visitas no autorizadas serán rechazadas por seguridad.",
+          "Cualquier visita debe aprobarse con el anfitrión de antemano.",
+          "Horario de silencio: 10:00 pm a 7:00 am.",
+          "La piscina y zona de BBQ son exclusivas de los huéspedes registrados; supervisar niños en todo momento.",
+          "No fiestas, no música alta, no fumar dentro de la casa.",
+          "Enjuagar la arena antes de entrar a la casa o piscina.",
+          "Comunidad cerrada con seguridad 24/7 — cerrar siempre el portón principal.",
+          "Cuidar la casa como propia y reportar cualquier daño de inmediato."
+        ],
+        "nearby": [
+          {
+            "url": "https://maps.google.com/?cid=1347495756619901181",
+            "text": "Koko — Restaurante ★4.6 (1123 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=6973166465829797315",
+            "text": "Vida Hermosa Bar and Restaurant — Restaurante de mariscos ★4.5 (1635 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=9084303398156280050",
+            "text": "Restaurant Green Room Jaco — Restaurante ★4.4 (1688 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=12181984869846835961",
+            "text": "Soda Garabito — Restaurante ★4.6 (2382 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=13042613877878419361",
+            "text": "Orange Pub — Bar ★4.0 (570 reseñas)"
+          }
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Piscina privada",
+          "Piscina infantil",
+          "Cocina equipada",
+          "Parqueo gratis",
+          "Gimnasio",
+          "BBQ",
+          "Lavadora",
+          "Secadora",
+          "TV",
+          "Workspace",
+          "Cargador EV"
+        ]
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-jaco/browse",
+        "resumen": "Catálogo de 121 experiencias y tours cerca de Jacó (Localbird), con chat de concierge (Luna) para armar itinerarios o resolver dudas.",
+        "categorias": [
+          "Tours de aventura",
+          "Tours aéreos y traslados",
+          "ATV",
+          "Avistamiento de aves",
+          "Paseos en bote/yate",
+          "Canopy",
+          "Alquiler de auto/ATV",
+          "Tours de cocodrilos y manglares",
+          "Pesca",
+          "Cabalgatas",
+          "Tours por la ciudad de Jacó",
+          "Kayak y SUP",
+          "Tours de naturaleza",
+          "Chef privado",
+          "Spa y masajes",
+          "Clases de surf",
+          "Cascadas",
+          "Rafting",
+          "Yoga y bienestar"
+        ],
+        "destacados": [
+          {
+            "nombre": "Isla Tortuga One Day Cruise",
+            "precio": "Desde $150"
+          },
+          {
+            "nombre": "Massage by Isaura",
+            "precio": "Desde $80"
+          },
+          {
+            "nombre": "10 Waterfalls Hike",
+            "precio": "Desde $72"
+          },
+          {
+            "nombre": "Extreme Full-day Adventure Park in Jaco",
+            "precio": "Desde $210"
+          },
+          {
+            "nombre": "Private Lunch Chef in Jaco",
+            "precio": "Desde $280"
+          },
+          {
+            "nombre": "Paragliding Experience in Jaco",
+            "precio": "Desde $160"
+          },
+          {
+            "nombre": "Surf Lesson with Personal Instructor",
+            "precio": "Desde $70"
+          },
+          {
+            "nombre": "Thrilling Horseback Riding, Waterfall & ATV Adventure",
+            "precio": "Desde $131"
+          }
+        ]
+      },
+      "requisitosCheckIn": {
+        "detalle": "Por WhatsApp: datos de los huéspedes, fechas de la reserva, y número de casa.",
+        "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "qbo",
+      "name": "Qbo Skyhomes",
+      "zone": "San José · Rohrmoser",
+      "group": "sanjose",
+      "owner": "Varo & Michi",
+      "rules": [
+        "Contrast Jacuzzis (piso 2): 5AM–10PM. Cerrado lun 9AM–1PM y vie 10AM–12PM.",
+        "Piscina Semi-Olímpica: 5AM–10PM. Mismos cierres por mantenimiento.",
+        "GYM (pesas piso 2, cardio piso 15): 5AM–10PM.",
+        "Sauna y Spa: 7AM–10PM. Reserva por nosotros (sujeto a disponibilidad).",
+        "Sala de masajes: 7AM–10PM. Reserva por nosotros (sujeto a disponibilidad).",
+        "Co-Working: 7AM–12PM. Máximo 2h por reserva; reserva por nosotros.",
+        "Jacuzzi (piso 15): 7AM–10PM. Horas de burbujas lun–vie 10–12 / 2–4 / 6–10PM; sáb–dom 7AM–10PM.",
+        "Daño a áreas comunes: penalidad a cargo del huésped. No fumar ni alcohol.",
+        "Daño a blancos: $35 por artículo dañado."
+      ],
+      "units": [
+        {
+          "id": "u1422",
+          "app": "NO",
+          "num": "1422",
+          "pax": "4",
+          "name": "Qbo 1422",
+          "alias": [
+            "1422",
+            "Apartamento 1422"
+          ],
+          "extra": [
+            [
+              "WiFi",
+              "JunglyPH / PuraVida"
+            ],
+            [
+              "Parqueo",
+              "Hay espacio para dos carros, uno detrás del otro, es doble "
+            ]
+          ],
+          "forms": "NO",
+          "correo": "recepcion@condominioqbo.com",
+          "checkin": [
+            {
+              "id": "u1422-ingreso",
+              "title": "Check In Qbo 1422 – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Q-Bo Skyhomes (1422).\n\n📍 Ubicación: https://maps.app.goo.gl/keX7Qm7vVfgr4MGp7\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 1422.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia).\n\nCódigo de ingreso de la puerta: 18222214#\n\nEl espacio de parqueo asignado sería: 304\n\nWiFi: JunglyPH / Password : PuraVida\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
+            }
+          ],
+          "parqueo": "304",
+          "whatsapp": "NO",
+          "destacadosMarketing": "Qbo Skyhomes (Apartamento 1422) es un sofisticado condominio ejecutivo ubicado en el elegante sector residencial de Rohrmoser, San José, directamente frente al tranquilo Parque del Café. Diseñado para hasta 4 personas, la unidad combina interiores de diseño con vistas hacia las montañas del Valle Central. Su ubicación es altamente estratégica para diplomáticos, ejecutivos y turistas de ciudad: conecta de forma directa con el Aeropuerto Internacional Juan Santamaría (SJO a 15 min), La Sabana y Escazú. La torre destaca por sus amenidades de clase mundial: piscina semi-olímpica, jacuzzis de contraste, gimnasio de dos niveles (cardio en piso 15), saunas, salas de masaje, área de coworking y un jacuzzi panorámico en la azotea del piso 15.",
+          "camposPersonalizados": {
+            "vacio_ccac3d96": "Si tene lavadora y si se aceptan mascotas con un fee de $50 adicionl"
+          },
+          "listing": {
+            "airbnbUrl": "https://www.airbnb.co.cr/rooms/1208016271787282268"
+          }
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Correo recepción",
+          "recepcion@condominioqbo.com"
+        ],
+        [
+          "WhatsApp caseta",
+          "NO"
+        ],
+        [
+          "Ingreso app",
+          "NO"
+        ],
+        [
+          "WhatsApp de Seguridad",
+          "61578231"
+        ],
+        [
+          "Código Puerta",
+          "18222214#"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [],
+        "nearby": [],
+        "amenities": []
+      },
+      "correoTemplate": {
+        "id": "qbo-correo",
+        "body": "Buenos dias, Adjunto la información de los huéspedes de hoy:\n\nNombres y apellidos:\n[nombre y apellidos del huésped principal]\n\nNúmero de documento de identidad o pasaporte:\n[número de documento]\n\nCorreo electrónico del huésped principal:\n[correo electrónico]\n\n¿Ocupa espacio de parqueo?:\n[Sí / No]\n\nGracias, saludos.",
+        "title": "Correo diario a recepción (huéspedes del día)"
+      },
+      "requisitosCheckIn": {
+        "detalle": "Datos a incluir: nombres y apellidos, número de documento de identidad o pasaporte, dirección de correo electrónico del huésped principal, y si ocupa espacio de parqueo.",
+        "resumen": "Enviar correo a recepcion@condominioqbo.com antes de la llegada del huésped."
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "urban-escalante",
+      "name": "Urban Escalante",
+      "zone": "San José · Barrio Escalante",
+      "group": "sanjose",
+      "owner": "Varo & Michi",
+      "rules": [
+        "POOL: 5AM–9PM (cerrado por mantenimiento lun/mié/vie 3–4PM). Piso 7.  Deben de ducharse antes de entrar a la piscina. Y sólo se permiten dos huéspedes dentro de la piscina a la vez. Pueden estar dentro del área de la piscina. Pero dentro de la piscina solo 2 a la vez.",
+        "GYM: 3:30AM–10:30PM (cerrado limpieza 11AM–12MD). Piso 7.",
+        "COWORKING, YOGA ROOM & LOUNGE: 8AM–11PM. Piso 29.",
+        "ÁREAS COMUNES, ROOFTOP, TV ROOM, TERRACE: 8AM–11PM. Piso 29. (Reserva de salas sujeta a disponibilidad)"
+      ],
+      "units": [
+        {
+          "id": "u2307",
+          "app": "NO",
+          "num": "2307",
+          "pax": "6",
+          "name": "Mountain City View",
+          "extra": [
+            [
+              "WiFi",
+              "APT2307-5G / mountainview"
+            ],
+            [
+              "Velocidad WiFi",
+              "164 Mbps"
+            ]
+          ],
+          "forms": "SI",
+          "rooms": [
+            "Habitación 1",
+            "Habitación 2",
+            "Sala: Sofá cama (para el 5to/6to huésped)"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "u2307-ingreso",
+              "title": "Check In Mountain City View – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (2307).\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 2307.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: S2P34\n\nWiFi: APT2307-5G / Password : mountainview\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://www.airbnb.mx/rooms/52509641",
+            "beds": 2,
+            "title": "Experiencia con vistas a la montaña y la ciudad",
+            "guests": 6,
+            "images": [
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/108e6c62-dca5-4a38-8368-bf79671a7707.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/fd8bdf7c-2ba0-42d2-a997-a0af6130fe13.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/17aa08ba-ca85-4f50-b158-00ccd4fcba8d.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/bddf9247-6b94-42b4-b3b6-aef8c3e4fe02.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/188fee88-991e-4512-9194-8c8578816ec9.jpeg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/52509641",
+            "bathrooms": 2,
+            "airbnbTitle": "Experiencia con vistas a la montaña y la ciudad",
+            "description": "Apartamento en el piso 23 de URBN, en Barrio Escalante. Conserje y seguridad 24/7, cowork, sala de yoga, sala de cine, Monkey Bar, gimnasio, piscina de agua templada. Vistas espectaculares a la montaña desde el balcón."
+          },
+          "parqueo": "S2P34",
+          "whatsapp": "NO",
+          "guiaDigital": {
+            "comoLlegar": "https://maps.app.goo.gl/oJersTwJwXquxQ239"
+          },
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central."
+        },
+        {
+          "id": "u1208b",
+          "app": "NO",
+          "num": "1208B",
+          "pax": "4",
+          "name": "Gourmet Terrace",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, capacidad máxima 4 personas"
+            ],
+            [
+              "WiFi",
+              "APT1208B / PuraVida"
+            ],
+            [
+              "Router de internet",
+              "En el closet de la sala"
+            ]
+          ],
+          "forms": "SI",
+          "rooms": [
+            "Habitación 1: Cama Queen",
+            "Habitación 2: Cama Queen"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "u1208b-ingreso",
+              "title": "Check In Gourmet Terrace – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (1208B)!\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 1208B, en el piso 12.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: N5P22\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
+            }
+          ],
+          "parqueo": "N5P22",
+          "whatsapp": "NO",
+          "guiaDigital": {
+            "comoLlegar": "Link Google maps https://maps.app.goo.gl/tBEjYvhh8T2WEMut6"
+          },
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
+          "camposPersonalizados": {
+            "vacio_71257a78": "el aire acondicionado queda en la sala y en la cocina, en los cuartos solo hay abanico",
+            "vacio_f4c648a0": "Si cabe un Pickup de tamaño normal.",
+            "vacio_f8898f5a": "el costo de parque extra en Urban de 20$ por dia. y se paga al simpe 88314833"
+          }
+        },
+        {
+          "id": "u1411",
+          "app": "NO",
+          "num": "1411",
+          "pax": "6",
+          "name": "Vistas de Volcanes",
+          "extra": [
+            [
+              "WiFi",
+              "APT-1411 / Password: PuraVida1411"
+            ],
+            [
+              "Distribución",
+              "El apartamento ubicado en el piso #14 y tiene tres habitaciones, dos baños, una cocina bien equipada"
+            ],
+            [
+              "Piso del apartamento",
+              "Piso 14"
+            ],
+            [
+              "Camas",
+              "Dormitorio 1 con cama queen, segundo dormitorio con cama queen y el tercer dormitorio con un camarote de camas individuales."
+            ]
+          ],
+          "forms": "SI",
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "u1411-ingreso",
+              "title": "Check In Vistas de Volcanes – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (1411).\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 1411.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: N4P25\n\nWiFi: APTO 1411 / Password : PuraVida1411\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
+            }
+          ],
+          "parqueo": "N4P25",
+          "whatsapp": "NO",
+          "guiaDigital": {
+            "comoLlegar": "Google maps: https://maps.app.goo.gl/oJersTwJwXquxQ239"
+          },
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
+          "camposPersonalizados": {
+            "vacio_67636496": "El apartamento tiene tres habitaciones, dos baños, una cocina bien equipada"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "id": "urban-house-rules",
+          "body": "BIENVENIDOS A ZAFIRO PROPERTY MANAGEMENT\n\nNORMAS DE LA CASA A RESPETAR\nAquí hay algunas reglas que solicitamos cumplir. Si tiene alguna pregunta, por favor consulte.\n\nReglas de estadía:\n- Horarios: Entrada (Check-in) 3:00 PM | Salida (Check-out) 11:00 AM.\n- Fumado: Prohibido fumar dentro del edificio o en el balcón.\n- Energía: Apague los dispositivos cuando no estén en uso.\n- Convivencia: Sea silencioso y discreto con sus vecinos.\n- Basura: El ducto de basura es solo para residuos convencionales. No introduzca botellas de vidrio.\n- Prohibiciones: No se permiten fiestas ni drogas. No se permiten visitas.\n- Reciclaje: El centro de reciclaje está en el sótano #1 (S1).\n- Toallas: No use las toallas para limpiar suciedad o quitar el maquillaje.\n- Seguridad: Cuide las llaves y la tarjeta de acceso.\n- Objetos: No arroje objetos en los pasillos, áreas comunes, balcón o ventanas.\n- Restricciones legales: La prostitución o el turismo sexual están prohibidos.\n- Alcohol: No se permite alcohol en las áreas comunes.\n- Fotografía: Se prohíbe el video o fotografía profesional fuera del apartamento.\n- Áreas comunes: Las áreas comunes requieren reservación.\n\n¡DISFRUTE SU ESTADÍA!\n\nDirectorio de contactos:\n- Emergencias: 911 | Policía: 117 | Bomberos: 118\n- Persona a cargo: +506 8510 2056\n- Taxi Copetico: 2224-7979 | Taxi Alfaro: 2221-8466 | Taxi Aeropuerto: 2221-6865",
+          "title": "Reglas de la Casa (Español)"
+        }
+      ],
+      "quickInfo": [
+        [
+          "Check in",
+          "3:00 PM"
+        ],
+        [
+          "Check out",
+          "11:00 AM"
+        ],
+        [
+          "Correo recepción",
+          "NO"
+        ],
+        [
+          "WhatsApp caseta",
+          "NO"
+        ],
+        [
+          "Ingreso app",
+          "NO"
+        ],
+        [
+          "Reglas de la casa (link para compartir)",
+          "https://zafiro-rules.vercel.app/"
+        ],
+        [
+          "Google maps: ",
+          "https://maps.app.goo.gl/tBEjYvhh8T2WEMut6"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [],
+        "nearby": [],
+        "amenities": []
+      },
+      "guiaDigital": {
+        "url": "",
+        "nota": "",
+        "comoLlegar": "Google maps:  https://maps.app.goo.gl/oJersTwJwXquxQ239"
+      },
+      "requisitosCheckIn": {
+        "link": "https://docs.google.com/forms/d/e/1FAIpQLSe3mnUmQeWruJvsPMnOVt2uLG4HPneCRWPLeh0j5ao4_jdvkw/viewform",
+        "detalle": "Todo lo marcado con asterisco rojo en el formulario es obligatorio. El nombre del huésped principal siempre es obligatorio; los nombres de los demás invitados se incluyen si llegan a tiempo. Después de llenarlo, enviar por WhatsApp los datos del huésped junto con una captura de pantalla que confirme que el formulario ya fue enviado.",
+        "resumen": "Llenar el formulario antes de las 11am de las reservas que ingresan ese día, y mandar por WhatsApp los datos del huésped junto con una foto de que el formulario ya fue enviado.",
+        "linkLabel": "Formulario Urban Escalante"
+      },
+      "camposPersonalizados": {}
+    },
+    {
+      "id": "villa-verde",
+      "name": "Villa Verde - Oasis",
+      "zone": "Herradura · Quebrada Ganado",
+      "group": "jaco",
+      "owner": "—",
+      "rules": [],
+      "units": [
+        {
+          "id": "oasis1",
+          "num": "1",
+          "pax": "5",
+          "name": "Oasis  Casa #1",
+          "extra": [
+            [
+              "WiFi",
+              "Oasis del Pacifico / Casa52026"
+            ],
+            [
+              "Dirección",
+              "Casas Oasis del Pacifico, Villa Verde, Quebrada Ganado, Puntarenas"
+            ],
+            [
+              "Nombre Airbnb",
+              "Escapada Perfecta | Privacidad, Espacio y Confort"
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
+            "Sala: Sofá cama"
+          ],
+          "checkin": [
+            {
+              "id": "oasis1-ingreso",
+              "title": "Check In Oasis  Casa #1 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #1.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0501\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400041272",
+            "beds": 3,
+            "title": "Oasis 1 Near Jaco Beach Spacious Great Value Stay",
+            "guests": 5,
+            "images": [
+              "https://img.hostify.com/400000158/property/f8f22d01629a5cd32ab3b798bd3d65a9-lg.jpg",
+              "https://img.hostify.com/400000158/property/62fc73b3857643816b3ce769485b7436-lg.jpg",
+              "https://img.hostify.com/400000158/property/b7bceb31d81cf975a3fab2479f5b0c92-lg.jpg",
+              "https://img.hostify.com/400000158/property/43ae2850757036ea0575dbaa33c640a1-lg.jpg",
+              "https://img.hostify.com/400000158/property/674b5266ae68ef2b7f9226c7330435a4-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1642013545896334036",
+            "bathrooms": 1,
+            "airbnbTitle": "Escapada Perfecta | Privacidad, Espacio y Confort",
+            "description": "Unidad en Villa Verde, Quebrada Ganado, a pocos minutos de Playa Jacó. Áreas amplias, cocina funcional y ambiente privado; buena relación espacio/precio fuera del bullicio de Jacó. Cerca de Jacó (15 min), Herradura (8 min) y Punta Leona (5 min)."
+          },
+          "accessCode": "Lockbox cerca de la puerta: código 0501. Deslizar la tapa negra hacia abajo para ver los discos del código, ingresarlo, y jalar el panel frontal para abrir. Adentro está la llave. Al salir: volver a poner la llave, cerrar firme, y revolver los números para bloquearla.",
+          "comoLlegar": "https://maps.app.goo.gl/KPJS8oMQr49c2tqB6",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/59368ad5-20a5-4062-b17f-084db5a056de",
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+        },
+        {
+          "id": "oasis2",
+          "num": "2",
+          "pax": "5",
+          "name": "Oasis Casa #2",
+          "extra": [
+            [
+              "WiFi",
+              "Oasis del Pacifico / Casa52026"
+            ],
+            [
+              "Dirección",
+              "Condominio Villa Verde, Quebrada Ganado, Puntarenas"
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
+            "Sala: Sofá cama"
+          ],
+          "checkin": [
+            {
+              "id": "oasis2-ingreso",
+              "title": "Check In Oasis Casa #2 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #2.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0502\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400041273",
+            "beds": 3,
+            "title": "Oasis 2 Near Jaco Quiet And Comfortable Apartment",
+            "guests": 5,
+            "images": [
+              "https://img.hostify.com/400000158/property/934c0630e5d9fa70b851dbd82a7f30ae-lg.jpg",
+              "https://img.hostify.com/400000158/property/d5462e1a225dc78c973910da361afe33-lg.jpg",
+              "https://img.hostify.com/400000158/property/851f29408ca2cf588edc79b97ac9a77b-lg.jpg",
+              "https://img.hostify.com/400000158/property/02976134392c17f1b420629206bcfa6d-lg.jpg",
+              "https://img.hostify.com/400000158/property/5a93580429b886bf6a32f8a5ac0f9716-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1642467124401607109",
+            "bathrooms": 1,
+            "airbnbTitle": "Escapada minutos de Jacó | Paz y confort",
+            "description": "Unidad en Villa Verde, Quebrada Ganado, a pocos minutos de Playa Jacó. Áreas amplias, cocina funcional y ambiente privado; buena relación espacio/precio fuera del bullicio de Jacó."
+          },
+          "accessCode": "Caja de seguridad (lockbox) cerca de la puerta: código 0502. Deslizar la tapa negra hacia abajo para ver los discos del código, ingresarlo, y jalar el panel frontal para abrir. Adentro está la llave. Al salir: volver a poner la llave, cerrar firme, y revolver los números para bloquearla.",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/8940c5db-dcd9-494c-92f4-c903e8adf035",
+            "nota": "Guía digital de esta unidad.",
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+        },
+        {
+          "id": "oasis3",
+          "num": "3",
+          "pax": "5",
+          "name": "Oasis Casa #3",
+          "extra": [
+            [
+              "WiFi",
+              "Oasis del Pacifico / Casa52026"
+            ],
+            [
+              "Dirección",
+              "Casas Oasis del Pacifico, Villa Verde, Quebrada Ganado, Puntarenas"
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
+            "Sala: Sofá cama"
+          ],
+          "checkin": [
+            {
+              "id": "oasis3-ingreso",
+              "title": "Check In Oasis Casa #3 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #3.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0503\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400041271",
+            "beds": 3,
+            "title": "Oasis 3 Best Value Near Jacó Peaceful Stay",
+            "guests": 5,
+            "images": [
+              "https://img.hostify.com/400000158/property/c122fcca0e4b8122654d36e954ad0506-lg.jpg",
+              "https://img.hostify.com/400000158/property/450b840cc7700c73941e433bc08dcdc2-lg.jpg",
+              "https://img.hostify.com/400000158/property/893cc5c65b1179d8468dd23b39862d7d-lg.jpg",
+              "https://img.hostify.com/400000158/property/d816e09a4af7136ba8604fd0caffa0b8-lg.jpg",
+              "https://img.hostify.com/400000158/property/08ff77938f90293294e27fd7ccfdfb3a-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1641742453744802368",
+            "bathrooms": 1,
+            "airbnbTitle": "Cerca de Jacó | Amplia, privada y relajante",
+            "description": "Unidad en Villa Verde, Quebrada Ganado, a pocos minutos de Playa Jacó. Áreas amplias, cocina funcional y ambiente privado; buena relación espacio/precio fuera del bullicio de Jacó."
+          },
+          "accessCode": "Lockbox cerca de la puerta: código 0503. Deslizar la tapa negra hacia abajo para ver los discos del código, ingresarlo, y jalar el panel frontal para abrir. Adentro está la llave. Al salir: volver a poner la llave, cerrar firme, y revolver los números para bloquearla.",
+          "comoLlegar": "https://maps.app.goo.gl/KPJS8oMQr49c2tqB6",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/42df290c-1801-4209-ac2a-c65413fc8966",
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+        },
+        {
+          "id": "oasis4",
+          "num": "4",
+          "pax": "5",
+          "name": "Oasis Casa #4",
+          "extra": [
+            [
+              "WiFi",
+              "Oasis del Pacifico / Casa52026"
+            ],
+            [
+              "Dirección",
+              "Casas Oasis del Pacifico, Villa Verde, Quebrada Ganado, Puntarenas"
+            ],
+            [
+              "Nombre Airbnb",
+              "Apartamento cerca de Jacó | Espacio y privacidad"
+            ]
+          ],
+          "rooms": [
+            "Habitación 1: Cama Matrimonial",
+            "Habitación 2: Cama Matrimonial",
+            "Sala: Sofá cama"
+          ],
+          "checkin": [
+            {
+              "id": "oasis4-ingreso",
+              "title": "Check In Oasis Casa #4 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso al lote 5, apartamento #4.\n\n📍 Dirección: https://maps.app.goo.gl/Wdw1psaxEmzwKfsy6\n\n🚪 Código del lockbox: 0504\n\n📶 Wi-Fi: Oasis del Pacifico / Clave: Casa52026\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400041270",
+            "beds": 3,
+            "title": "Oasis 4 Jaco Area Spacious Home Quiet Location",
+            "guests": 5,
+            "images": [
+              "https://img.hostify.com/400000158/property/83fdffe2f08e6ed2218649c44397c9cc-lg.jpg",
+              "https://img.hostify.com/400000158/property/d881c06404ce45034d27da28f2c66d10-lg.jpg",
+              "https://img.hostify.com/400000158/property/7e3cb536d19a6ca8a3d39867d303a095-lg.jpg",
+              "https://img.hostify.com/400000158/property/25cf910fec42502ddda343d8c6680d3e-lg.jpg",
+              "https://img.hostify.com/400000158/property/d5ced698591c778d557ed282f1fc6a42-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1641712883986018378",
+            "bathrooms": 1,
+            "airbnbTitle": "Apartamento cerca de Jacó | Espacio y privacidad",
+            "description": "Unidad en Villa Verde, Quebrada Ganado, a pocos minutos de Playa Jacó. Áreas amplias, cocina funcional y ambiente privado; buena relación espacio/precio fuera del bullicio de Jacó. Cerca de Jacó (15 min), Herradura (8 min) y Punta Leona (5 min)."
+          },
+          "accessCode": "Lockbox cerca de la puerta: código 0504. Deslizar la tapa negra hacia abajo para ver los discos del código, ingresarlo, y jalar el panel frontal para abrir. Adentro está la llave. Al salir: volver a poner la llave, cerrar firme, y revolver los números para bloquearla.",
+          "comoLlegar": "https://maps.app.goo.gl/KPJS8oMQr49c2tqB6",
+          "guiaDigital": {
+            "url": "https://guia.zafiropm.com/g/d14552fe-9160-4087-960f-124e0b483423",
+            "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+          },
+          "destacadosMarketing": "Casas Oasis del Pacífico (Villa Verde) es un moderno complejo residencial privado de apartamentos de 2 habitaciones (capacidad para 5 personas cada uno) construidos en 2026. Ubicados en Quebrada Ganado, ofrecen una opción amplia, segura y de excelente relación valor-precio, equipados con cocina completa, aire acondicionado, internet y acceso a piscina comunitaria. Su ubicación es estratégicamente conveniente: se sitúa en un entorno residencial sereno alejado de las zonas congestionadas, pero a tan solo 5 minutos en auto de Playa Mantas (Punta Leona), 8 minutos de Herradura (Auto Mercado) y 15 minutos del centro de Jacó."
+        }
+      ],
+      "messages": [],
+      "quickInfo": [
+        [
+          "Casa",
+          "Casa Oasis (# casa 1-2-3-4) en el Lote 5 de Condominio Oasis"
+        ],
+        [
+          "Parqueo",
+          "2 parqueos o dejar afuera todo bien"
+        ],
+        [
+          "Formulario",
+          "NO"
+        ],
+        [
+          "WhatsApp caseta",
+          "SI"
+        ],
+        [
+          "Ingreso app",
+          "SI (ADITUM)"
+        ],
+        [
+          "Complejo",
+          "4 apartamentos independientes, construidos en febrero 2026, cerca de la piscina"
+        ],
+        [
+          "Lote del condominio",
+          "Lote 5 de Condominio Oasis es donde estan las 4 casas"
+        ],
+        [
+          "Google maps link",
+          "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+        ],
+        [
+          "La basura",
+          "Deben de dejarla en el basurero principal de la entrada, cerca de la caseta de salida"
+        ],
+        [
+          "Horario de la piscina ",
+          "De 6 am a 10 pm"
+        ]
+      ],
+      "publicInfo": {
+        "rules": [
+          "No fumar dentro de la propiedad.",
+          "No se permiten fiestas ni eventos.",
+          "Silencio después de las 10:00 pm.",
+          "Cerrar puertas y ventanas al salir; apagar el A/C cuando no se use.",
+          "Mascotas no permitidas.",
+          "Parquear correctamente sin bloquear las aceras.",
+          "Botar la basura en los contenedores de la entrada del condominio.",
+          "No colgar ropa en la terraza.",
+          "No se permiten visitas por política del condominio.",
+          "No objetos de vidrio en el área de piscina.",
+          "No mover el mobiliario.",
+          "Todos los huéspedes deben estar identificados y respetar el máximo de ocupación; no se permiten personas adicionales a la reserva.",
+          "Prohibido el uso de drogas ilegales."
+        ],
+        "nearby": [
+          {
+            "url": "https://maps.google.com/?cid=7653150027407056972",
+            "text": "Auto Mercado - Plaza Herradura — Supermercado ★4.6 (2661 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=4446705884878298959",
+            "text": "Starbucks Herradura — Café ★4.4 (206 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=944886647740401927",
+            "text": "Vista Mar — Restaurante ★4.5 (865 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=5561051188339974401",
+            "text": "Burger King Herradura — Comida rápida ★4.1 (224 reseñas)"
+          },
+          {
+            "url": "https://maps.google.com/?cid=16224617731805690279",
+            "text": "La Ostra — Restaurante de mariscos ★4.4 (1432 reseñas)"
+          }
+        ],
+        "amenities": [
+          "WiFi",
+          "A/C",
+          "Piscina",
+          "Jacuzzi",
+          "Cocina equipada",
+          "Parqueo gratis",
+          "TV",
+          "Cafetera",
+          "Agua caliente",
+          "Comunidad con cancha de tenis"
+        ]
+      },
+      "guiaDigital": {
+        "url": "",
+        "nota": "",
+        "comoLlegar": "https://maps.app.goo.gl/5SjSuBcZVEVeswWJ8"
+      },
+      "localExperiences": {
+        "url": "https://p.localbird.io/zafiro-jaco/browse",
+        "resumen": "Catálogo de 121 experiencias y tours cerca de Jacó (Localbird), con chat de concierge (Luna) para armar itinerarios o resolver dudas.",
+        "categorias": [
+          "Tours de aventura",
+          "Tours aéreos y traslados",
+          "ATV",
+          "Avistamiento de aves",
+          "Paseos en bote/yate",
+          "Canopy",
+          "Alquiler de auto/ATV",
+          "Tours de cocodrilos y manglares",
+          "Pesca",
+          "Cabalgatas",
+          "Tours por la ciudad de Jacó",
+          "Kayak y SUP",
+          "Tours de naturaleza",
+          "Chef privado",
+          "Spa y masajes",
+          "Clases de surf",
+          "Cascadas",
+          "Rafting",
+          "Yoga y bienestar"
+        ],
+        "destacados": [
+          {
+            "nombre": "Isla Tortuga One Day Cruise",
+            "precio": "Desde $150"
+          },
+          {
+            "nombre": "Massage by Isaura",
+            "precio": "Desde $80"
+          },
+          {
+            "nombre": "10 Waterfalls Hike",
+            "precio": "Desde $72"
+          },
+          {
+            "nombre": "Extreme Full-day Adventure Park in Jaco",
+            "precio": "Desde $210"
+          },
+          {
+            "nombre": "Private Lunch Chef in Jaco",
+            "precio": "Desde $280"
+          },
+          {
+            "nombre": "Paragliding Experience in Jaco",
+            "precio": "Desde $160"
+          },
+          {
+            "nombre": "Surf Lesson with Personal Instructor",
+            "precio": "Desde $70"
+          },
+          {
+            "nombre": "Thrilling Horseback Riding, Waterfall & ATV Adventure",
+            "precio": "Desde $131"
+          }
+        ]
+      },
+      "requisitosCheckIn": {
+        "detalle": "Confirmar también el ingreso en la app ADITUM para que la caseta lo tenga habilitado.",
+        "resumen": "Enviar los datos del huésped por WhatsApp a la caseta de seguridad, y crear el ingreso en la app ADITUM."
+      },
+      "camposPersonalizados": {}
+    }
+  ]
+}

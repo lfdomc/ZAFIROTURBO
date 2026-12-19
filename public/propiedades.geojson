@@ -1,0 +1,158 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.6353114,
+          9.6645545
+        ]
+      },
+      "properties": {
+        "property_id": "arenas",
+        "name": "Arenas - Casa Celeste",
+        "zone": "Herradura",
+        "fuente": "propiedades.json (comoLlegar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.576035575269,
+          9.5627822318555
+        ]
+      },
+      "properties": {
+        "property_id": "casa-mistica",
+        "name": "Casa Mística",
+        "zone": "Playa Hermosa",
+        "fuente": "propiedades.json (comoLlegar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.839389,
+          10.250222
+        ]
+      },
+      "properties": {
+        "property_id": "casa-providencia",
+        "name": "Casa Providencia 97",
+        "zone": "Hacienda Pinilla",
+        "fuente": "propiedades.json (comoLlegar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.850157275922,
+          10.252623753755
+        ]
+      },
+      "properties": {
+        "property_id": "del-roble",
+        "name": "Lagos de Palma Real",
+        "zone": "Hacienda Pinilla",
+        "fuente": "propiedades.json (comoLlegar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.582859615869,
+          9.5620728020015
+        ]
+      },
+      "properties": {
+        "property_id": "hermosa-palms",
+        "name": "Hermosa Palms",
+        "zone": "Playa Hermosa",
+        "fuente": "propiedades.json (unidad 23A)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.833212037249,
+          10.258694448142
+        ]
+      },
+      "properties": {
+        "property_id": "malinches",
+        "name": "Malinches - Hacienda Pinilla",
+        "zone": "Hacienda Pinilla",
+        "fuente": "propiedades.json (comoLlegar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -85.624069,
+          9.949683
+        ]
+      },
+      "properties": {
+        "property_id": "nosara-estates",
+        "name": "Casa Levita - Nosara Estates",
+        "zone": "Nosara",
+        "fuente": "propiedades.json (comoLlegar)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.620826888391,
+          9.6045936308635
+        ]
+      },
+      "properties": {
+        "property_id": "praia",
+        "name": "Casa Praia",
+        "zone": "Jacó",
+        "fuente": "propiedades.json (unidad praia43; praia40/38 difieren ~500 m)",
+        "verificado": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.636516,
+          9.622088
+        ]
+      },
+      "properties": {
+        "property_id": "ocean-nest-live-jaco",
+        "name": "Ocean Nest · Live Jaco",
+        "zone": "Jacó",
+        "fuente": "link de Google Maps que pasó Luis (19-dic-2026)",
+        "verificado": true
+      }
+    }
+  ]
+}
