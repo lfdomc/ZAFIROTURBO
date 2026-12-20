@@ -747,8 +747,6 @@ function PropertyView({ property }) {
         </div>
       )}
 
-      {property.mercadeo && <MercadeoCard texto={property.mercadeo} />}
-
       {property.localExperiences && (
         <div className="space-y-2">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Experiencias y actividades cercanas · Localbird</p>
@@ -762,6 +760,8 @@ function PropertyView({ property }) {
           <GuiaDigitalCard guia={property.guiaDigital} />
         </div>
       )}
+
+      {property.mercadeo && <MercadeoCard texto={property.mercadeo} />}
     </div>
   );
 }
