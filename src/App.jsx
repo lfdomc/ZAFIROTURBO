@@ -747,6 +747,8 @@ function PropertyView({ property }) {
         </div>
       )}
 
+      {property.mercadeo && <MercadeoCard texto={property.mercadeo} />}
+
       {property.localExperiences && (
         <div className="space-y-2">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Experiencias y actividades cercanas · Localbird</p>
@@ -1854,6 +1856,27 @@ function UnitsEditor({ unidades, onChange, camposUnidad }) {
   );
 }
 
+function MercadeoCard({ texto }) {
+  const [copiado, setCopiado] = useState(false);
+  const copiar = async () => {
+    await copiarTexto(texto);
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 1800);
+  };
+  return (
+    <div className="space-y-2">
+      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Mensaje de mercadeo · consultas antes de reservar</p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        <p className="text-sm text-slate-700 whitespace-pre-line">{texto}</p>
+        <button type="button" onClick={copiar}
+          className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700">
+          {copiado ? "¡Copiado!" : "Copiar mensaje"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuardar, onCancelar, guardando, error, adminKey }) {
   const base = propiedadInicial || PROPERTY_VACIA;
   const [form, setForm] = useState({
@@ -1862,6 +1885,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
     requisitosCheckIn: base.requisitosCheckIn || { resumen: "", detalle: "", link: "", linkLabel: "" },
     quickInfo: base.quickInfo || [], rules: base.rules || [],
     camposPersonalizados: base.camposPersonalizados || {},
+    mercadeo: base.mercadeo || "",
   });
   const [units, setUnits] = useState(base.units || []);
   const [messages, setMessages] = useState(base.messages || []);
@@ -1893,6 +1917,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
 
     onGuardar({
       ...form, units, messages,
+      mercadeo: form.mercadeo.trim() || undefined,
       publicInfo,
       localExperiences: tieneLocalExp ? localExperiences : undefined,
       correoTemplate: tieneCorreo ? correoTemplate : undefined,
@@ -1932,6 +1957,13 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </label>
         </div>
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Mensaje de mercadeo (consultas antes de reservar)</p>
+        <p className="text-xs text-slate-500">Texto genérico de la propiedad, sin cuartos ni capacidades (varían por unidad). Sofía lo envía tal cual cuando el mensaje de Telegram incluye la palabra "mercadeo".</p>
+        <textarea value={form.mercadeo} onChange={(e) => set("mercadeo", e.target.value)}
+          rows={10} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">

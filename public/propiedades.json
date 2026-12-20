@@ -2094,7 +2094,7 @@
             "airbnbUrl": "https://www.airbnb.mx/rooms/1548075920626225332",
             "bathrooms": 3,
             "airbnbTitle": "Villa con piscina privada a minutos de la playa de Jacó",
-            "description": "Villa de 3 habitaciones y 3 baños completos en Casa Praia, Jacó. Piscina privada, zona de BBQ y espacios abiertos que combinan diseño moderno con confort tropical. Acceso al beach club de Casa Praia con jardines, restaurante y acceso directo al mar."
+            "description": "Villa de 3 habitaciones y 3 baños completos en Casa Praia, Jacó. Piscina privada, zona de BBQ y espacios abiertos que combinan diseño moderno con confort tropical."
           },
           "parqueo": "1 parqueo y visitas",
           "whatsapp": "SI",
@@ -2160,7 +2160,7 @@
             "airbnbUrl": "https://www.airbnb.mx/rooms/1548069108301621074",
             "bathrooms": 2.5,
             "airbnbTitle": "Villa con piscina privada cerca de los lugares de surf de Jacó",
-            "description": "Casa de playa de 2 habitaciones con piscina privada, zona de BBQ y living abierto hacia el exterior. Cocina completamente equipada y acceso al beach club exclusivo de Casa Praia."
+            "description": "Casa de playa de 2 habitaciones con piscina privada, zona de BBQ y living abierto hacia el exterior. Cocina completamente equipada."
           },
           "parqueo": "1 parqueo y visitas",
           "whatsapp": "SI",
@@ -2226,7 +2226,7 @@
             "airbnbUrl": "https://www.airbnb.mx/rooms/1548069535822513327",
             "bathrooms": 2.5,
             "airbnbTitle": "Villa en Jacó con piscina y Beach Club",
-            "description": "Villa tropical moderna en Casa Praia, Jacó. Piscina privada, BBQ exterior y acceso al beach club exclusivo. Cerca de restaurantes, playas de surf y parques naturales."
+            "description": "Villa tropical moderna en Casa Praia, Jacó. Piscina privada y BBQ exterior. Cerca de restaurantes, playas de surf y parques naturales."
           },
           "parqueo": "1 parqueo y visitas",
           "whatsapp": "SI",
@@ -2603,7 +2603,8 @@
         "detalle": "Por WhatsApp: datos de los huéspedes, fechas de la reserva, y número de casa.",
         "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Praia, en Jacó. Son villas de diseño tropical moderno dentro de un condominio cerrado con seguridad 24/7, pensadas para descansar con privacidad: cada villa cuenta con piscina privada, zona de BBQ, espacios abiertos, aire acondicionado y cocina equipada.\n\nEstás a unos 12 minutos de la playa y a unos 16 minutos del centro de Jacó, con sus restaurantes, escuelas de surf y vida nocturna.\n\nNos encantaría recibirte. Si me compartís tus fechas y cuántas personas viajan, con gusto te ayudo con cualquier duda sobre la villa.\n\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "qbo",
