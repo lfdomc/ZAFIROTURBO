@@ -1961,7 +1961,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Mensaje de mercadeo (consultas antes de reservar)</p>
-        <p className="text-xs text-slate-500">Texto genérico de la propiedad, sin cuartos ni capacidades (varían por unidad). Sofía lo envía tal cual cuando el mensaje de Telegram incluye la palabra "mercadeo".</p>
+        <p className="text-xs text-slate-500">Texto genérico de la propiedad, sin cuartos ni capacidades (varían por unidad). Cuando el mensaje de Telegram incluye la palabra "mercadeo", Sofía responde la pregunta y agrega este texto como extra al final.</p>
         <textarea value={form.mercadeo} onChange={(e) => set("mercadeo", e.target.value)}
           rows={10} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
       </div>
