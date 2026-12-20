@@ -627,7 +627,8 @@
         "detalle": "Confirmar también el ingreso en la app TREA.",
         "resumen": "Llenar el formulario correspondiente antes de la llegada del huésped."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Celeste, en el Condominio Arenas, en Herradura.\n\nEs una casa familiar dentro de una comunidad cerrada con servicios de resort: tres piscinas, casa club, gimnasio, canchas deportivas, juegos infantiles, ping pong, billar y zona de coworking. La casa tiene cocina totalmente equipada, aire acondicionado en las habitaciones, terraza privada y wifi rápido, ideal para descansar en familia o trabajar con tranquilidad.\n\nAdemás, la ubicación es muy práctica: estás a unos 2 minutos de Plaza Herradura (Auto Mercado) y cerca de Los Sueños Marina y de Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "casa-mistica",
@@ -837,7 +838,8 @@
         "detalle": "Por WhatsApp: datos de los huéspedes, fechas de la reserva, y número de casa. Además, hay que registrar el ingreso en la app ADITUM para que la caseta lo tenga habilitado.",
         "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM, y crear el ingreso del huésped en la app ADITUM."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Mística, en Playa Hermosa.\n\nEs una villa dentro del residencial Místico, frente a un lago, con piscina privada y una vista muy tranquila hacia el agua. Cuenta con tres habitaciones, cocina completamente equipada, aire acondicionado y wifi, perfecta para desconectarte en una zona ideal para el surf y los atardeceres del Pacífico Central.\n\nAdemás, estás a unos 10 minutos en carro de la oferta de restaurantes y comercios de Jacó, y cerca de Herradura.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "casa-providencia",
@@ -1014,7 +1016,8 @@
         "detalle": "Mismo procedimiento que Del Roble Refuge y Malinches, por estar dentro de la misma comunidad (Hacienda Pinilla). Códigos de acceso y wifi específicos de la casa: pendientes de documentar.",
         "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Providencia, en Hacienda Pinilla, Guanacaste.\n\nEs una villa nueva de 2026, de 940 m², pensada para grupos grandes y reuniones familiares: siete habitaciones, piscina privada, terraza con asador, cocina completa, aire acondicionado en toda la casa y parqueo para seis vehículos. Está dentro de una comunidad cerrada y tranquila, con campo de golf, canchas de tenis y senderos para bicicleta, y con opción de acceso al Beach Club.\n\nAdemás, la vida nocturna y los restaurantes de Tamarindo quedan a unos 15 minutos, y contamos con servicio de concierge para ayudarte a reservar tours y restaurantes.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "del-roble",
@@ -1210,7 +1213,8 @@
       "requisitosCheckIn": {
         "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre nuestra villa en Lagos de Palma Real, dentro de Hacienda Pinilla, en Guanacaste.\n\nEs una villa de estilo español con tres habitaciones amplias, cada una con su baño privado, jardines, piscina, jacuzzi, área de parrilla y un concepto indoor-outdoor para vivir al aire libre. Está dentro de una comunidad cerrada, rodeada de más de 4,500 acres de terreno preservado, con campo de golf, canchas de tenis, senderos para bicicleta y opción de acceso al Beach Club frente al mar.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "farmstay",
@@ -1300,7 +1304,8 @@
       "requisitosCheckIn": {
         "detalle": "Propiedad nueva — completar este dato apenas se defina el procedimiento interno de check-in.",
         "resumen": "Sin requisito de formulario, correo o WhatsApp registrado para esta propiedad."
-      }
+      },
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Heavenly Highlands, nuestra finca familiar en las montañas cerca de Santa Ana.\n\nEs un lugar para desconectar en familia en medio de la naturaleza: huerta, árboles frutales, cabras, un burrito y gallinas, terrazas panorámicas con vistas espectaculares, horno de pizza, chimenea y fogata, además de senderos privados. La arquitectura es moderna, con cocina completa, aire acondicionado y wifi.\n\nUn dato importante: el último tramo del camino es lastreado y muy empinado, por lo que recomendamos llegar en un vehículo SUV.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "hermosa-palms",
@@ -1618,7 +1623,8 @@
         "detalle": "Por WhatsApp: datos de los huéspedes, fechas de la reserva, y número de casa.",
         "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Hermosa Palms, en Playa Hermosa.\n\nEs una comunidad cerrada frente al mar, dentro del Refugio Nacional de Vida Silvestre Playa Hermosa, donde podés despertar escuchando el océano y ver lapas rojas en su hábitat natural. Las casas tienen terrazas con brisa tropical, cocina equipada, aire acondicionado en los dormitorios, wifi y piscina, y están pensadas para descansar con comodidad.\n\nAdemás, estás a unos 15 minutos en carro de la animada oferta de restaurantes y comercios de Playa Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "malinches",
@@ -1778,7 +1784,8 @@
       "requisitosCheckIn": {
         "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Malinches, en Hacienda Pinilla, Guanacaste.\n\nEs una villa de lujo con cuatro habitaciones amplias, cada una con su propio baño, y una terraza cubierta para disfrutar del estilo indoor-outdoor rodeado de vegetación tropical. Cuenta con piscina, cocina equipada, aire acondicionado y wifi, y está dentro de una comunidad cerrada y segura con campo de golf, canchas de tenis, gimnasio, senderos para bicicleta y opción de acceso al Beach Club.\n\nAdemás, las playas de Avellanas y Tamarindo quedan muy cerca.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "nosara-estates",
@@ -2034,7 +2041,8 @@
         "detalle": "El ingreso al condominio y a las áreas comunes es con un código QR generado desde la app HAC — se le envía al huésped junto con las instrucciones de llegada.",
         "resumen": "Generar y enviar el código QR de acceso al condominio a través de la app HAC."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Ocean Nest, en la torre Live Jacó.\n\nEs un apartamento moderno en uno de los pisos más altos, con vistas panorámicas al mar y a la montaña, ideal para parejas, familias pequeñas o para quien quiere trabajar con vista. La torre ofrece amenidades estilo resort urbano, como piscinas, gimnasio y área de coworking, y el apartamento incluye parqueo privado.\n\nAdemás, estás sobre la Avenida Pastor Díaz, a un corto paseo caminando de la playa, supermercados, restaurantes y vida nocturna.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "praia",
@@ -2715,7 +2723,8 @@
         "detalle": "Datos a incluir: nombres y apellidos, número de documento de identidad o pasaporte, dirección de correo electrónico del huésped principal, y si ocupa espacio de parqueo.",
         "resumen": "Enviar correo a recepcion@condominioqbo.com antes de la llegada del huésped."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Qbo Skyhomes, en Rohrmoser, San José.\n\nEs un apartamento de diseño en un condominio ejecutivo frente al Parque del Café, con vistas a las montañas del Valle Central. La torre tiene amenidades de primer nivel: piscina semi-olímpica, jacuzzis, gimnasio, saunas, coworking y un jacuzzi panorámico en la azotea.\n\nAdemás, la ubicación es muy conveniente: estás a unos 15 minutos del Aeropuerto Juan Santamaría y cerca de La Sabana y Escazú, ideal para viajes de trabajo o para conocer la ciudad.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "urban-escalante",
@@ -2942,7 +2951,8 @@
         "resumen": "Llenar el formulario antes de las 11am de las reservas que ingresan ese día, y mandar por WhatsApp los datos del huésped junto con una foto de que el formulario ya fue enviado.",
         "linkLabel": "Formulario Urban Escalante"
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Urban Escalante, en Barrio Escalante, San José.\n\nSon apartamentos de estilo urbano moderno, con acabados industriales, balcones con vistas a la ciudad y a las montañas, e internet de alta velocidad. La torre cuenta con conserje y seguridad 24/7, piscina de agua templada, gimnasio, sala de yoga, cine, coworking y una azotea tipo lounge con vistas al Valle Central.\n\nAdemás, estás a unos 200 metros del Parque Francia, en el corazón gastronómico de San José: podés llegar caminando a cafés de especialidad, restaurantes y cervecerías artesanales.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "villa-verde",
@@ -3355,7 +3365,8 @@
         "detalle": "Confirmar también el ingreso en la app ADITUM para que la caseta lo tenga habilitado.",
         "resumen": "Enviar los datos del huésped por WhatsApp a la caseta de seguridad, y crear el ingreso en la app ADITUM."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Villa Verde - Oasis, en Quebrada Ganado.\n\nEs un complejo residencial privado de apartamentos independientes, construidos en 2026, en un entorno sereno y alejado del bullicio. Cada uno cuenta con cocina completa, aire acondicionado, internet y acceso a la piscina del condominio, con mucho espacio y excelente relación valor-precio.\n\nAdemás, la ubicación es muy conveniente: estás a unos 5 minutos en carro de Playa Mantas (Punta Leona), a unos 8 minutos de Herradura y a unos 15 minutos del centro de Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "mar-a-mar-caletas",
@@ -3474,7 +3485,8 @@
           "Llegada autónoma con cerradura con teclado"
         ]
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Mar a Mar Caletas, en Tárcoles.\n\nEs un apartamento de dos habitaciones con vista al Pacífico dentro de un condominio cerrado con piscina tipo resort, jacuzzis, gimnasio y rancho de hamacas. Tiene aire acondicionado, cocina equipada, lavadora y secadora, wifi y un escritorio para los días de trabajo, además de parqueo gratis y llegada autónoma con cerradura de teclado.\n\nAdemás, estás en una base tranquila de la costa del Pacífico central, con Jacó y Herradura (restaurantes, supermercados y tiendas) a pocos minutos.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     },
     {
       "id": "casa-armonia",
@@ -3618,7 +3630,8 @@
         "resumen": "Hacienda Pinilla pide códigos QR para entrar: tenerlos listos y enviarlos al huésped antes de su llegada, cubriendo todos los días de la estadía.",
         "detalle": "Hacienda Pinilla es un condominio cerrado con entrada controlada y la seguridad pide códigos QR."
       },
-      "camposPersonalizados": {}
+      "camposPersonalizados": {},
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Armonía, en Hacienda Pinilla, Guanacaste.\n\nEs una casa de cuatro dormitorios, cada uno con su propio baño, pensada para familias y grupos de amigos que quieren espacio. Afuera tiene piscina privada, rancho techado con parrilla y mesa para ocho, y ducha al aire libre. Cuenta con aire acondicionado en los dormitorios, wifi, zona de trabajo, cocina equipada y garaje para dos carros. Las mascotas son bienvenidas.\n\nAdemás, está dentro de una comunidad cerrada con entrada controlada, y las playas de Pinilla quedan a pocos minutos en carro.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
     }
   ]
 }
