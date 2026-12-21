@@ -647,7 +647,7 @@ function UnitCard({ unit }) {
   const [open, setOpen] = useState(true);
   const hasDetail = (unit.rooms && unit.rooms.length) || (unit.extra && unit.extra.length) || unit.checkin || unit.listing || unit.guiaDigital;
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 min-w-0">
+    <div id={`unidad-${unit.id}`} className="rounded-2xl border border-slate-200 bg-white p-4 min-w-0 scroll-mt-24">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="font-semibold text-slate-800 text-sm break-words"><Highlight text={unit.name} />{unit.num ? ` · ${unit.num}` : ""}</p>
@@ -773,6 +773,25 @@ function PropertyView({ property }) {
             <MiniMapa key={property.id} propertyId={property.id} />
           </div>
         </div>
+      )}
+
+      {property.units && property.units.length > 1 && (
+        <nav aria-label="Ir a una unidad" className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide mr-1">Ir a la unidad</span>
+          {property.units.map((u) => (
+            <button
+              key={u.id}
+              type="button"
+              onClick={() => {
+                const el = document.getElementById(`unidad-${u.id}`);
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="rounded-full border border-blue-300 bg-white px-3 py-1.5 text-sm font-semibold text-blue-900 hover:bg-blue-50 active:bg-blue-100"
+            >
+              {u.name}{u.num ? ` · ${u.num}` : ""}
+            </button>
+          ))}
+        </nav>
       )}
 
       {property.quickInfo && property.quickInfo.length > 0 && (
