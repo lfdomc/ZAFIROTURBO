@@ -2803,6 +2803,67 @@ function ImportarJsonPanel({ adminKey }) {
   );
 }
 
+const ETIQUETAS_VACIO = { reglas: "reglas de la casa y seguridad", como_llegar: "cómo llegar" };
+
+function CompletarDesdeAirbnbPanel({ adminKey }) {
+  const [cargando, setCargando] = useState(false);
+  const [resultado, setResultado] = useState(null); // {aplicado, guardadas, propiedades:[{id,nombre,faltan,agregaria,error}]}
+  const [error, setError] = useState("");
+
+  const correr = async (aplicar) => {
+    setCargando(true); setError("");
+    try {
+      setResultado(await adminFetch("/admin/airbnb/completar-vacios", adminKey, { method: "POST", body: JSON.stringify({ aplicar }) }));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setCargando(false);
+    }
+  };
+
+  const filas = resultado?.propiedades || [];
+  const porAplicar = filas.filter((f) => (f.agregaria || []).length > 0).length;
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Completar datos vacíos desde Airbnb</p>
+      <p className="text-xs text-slate-400">
+        Lee el anuncio de Airbnb y agrega reglas de la casa, seguridad y cómo llegar solo en las propiedades donde ese dato está vacío.
+        Nunca pisa lo que ya está cargado. Primero mostrá qué agregaría y después aplicá.
+      </p>
+      {error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
+      {resultado && (
+        <div className="text-sm space-y-1">
+          {resultado.aplicado
+            ? <p className="text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">Listo: {resultado.guardadas} propiedades actualizadas. El sitio se actualiza solo en unos minutos.</p>
+            : <p className="text-slate-600">{porAplicar > 0 ? `Se completarían ${porAplicar} propiedades:` : "No hay nada para completar desde Airbnb."}</p>}
+          {filas.map((f) => (
+            <p key={f.id} className={f.error ? "text-amber-700" : "text-slate-700"}>
+              <span className="font-medium">{f.nombre}</span>
+              {f.error
+                ? `: ${f.error}`
+                : (f.agregaria || []).length > 0
+                  ? ` — ${resultado.aplicado ? "se agregó" : "agregaría"} ${(f.agregaria || []).map((c) => ETIQUETAS_VACIO[c] || c).join(" y ")}`
+                  : " — Airbnb no trae ese dato"}
+            </p>
+          ))}
+        </div>
+      )}
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" disabled={cargando} onClick={() => correr(false)}
+          className="text-sm rounded-lg border border-slate-300 px-3 py-2 text-slate-600 disabled:opacity-40">
+          {cargando ? "Leyendo Airbnb…" : "Ver qué agregaría"}
+        </button>
+        {resultado && !resultado.aplicado && porAplicar > 0 && (
+          <button type="button" disabled={cargando} onClick={() => correr(true)}
+            className="text-sm rounded-lg bg-blue-900 text-white px-3 py-2 disabled:opacity-40">
+            Aplicar a {porAplicar} propiedades
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function ImportarCercaniasPanel({ adminKey }) {
   const [estado, setEstado] = useState(null); // {corriendo, mensaje, resumen, error, lugares, pines, fecha}
   const [error, setError] = useState("");
@@ -4721,6 +4782,7 @@ function AdminView() {
             <InformeMensualPanel adminKey={adminKey} />
             <ImportarJsonPanel adminKey={adminKey} />
             <ImportarCercaniasPanel adminKey={adminKey} />
+            <CompletarDesdeAirbnbPanel adminKey={adminKey} />
             <CamposPersonalizadosPanel campos={camposPersonalizados} adminKey={adminKey} onCambio={cargarListas} />
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Propiedades ({propiedades.length})</p>
