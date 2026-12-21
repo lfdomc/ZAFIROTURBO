@@ -1591,6 +1591,11 @@ async function adminFetch(path, adminKey, options = {}) {
     try {
       const data = await resp.json();
       detalle = data.detail || detalle;
+      // El backend a veces responde detail = {mensaje, errores: [...]} (ej. catálogo de cercanías inválido).
+      if (detalle && typeof detalle === "object") {
+        const lista = Array.isArray(detalle.errores) ? ` — ${detalle.errores.slice(0, 5).join("; ")}` : "";
+        detalle = `${detalle.mensaje || "Solicitud inválida"}${lista}`;
+      }
     } catch {}
     throw new Error(`${resp.status}: ${detalle}`);
   }
@@ -2785,6 +2790,94 @@ function ImportarJsonPanel({ adminKey }) {
             className="text-sm" />
         </div>
       )}
+    </div>
+  );
+}
+
+function ImportarCercaniasPanel({ adminKey }) {
+  const [estado, setEstado] = useState(null); // {corriendo, mensaje, resumen, error, lugares, pines, fecha}
+  const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
+
+  const cargarEstado = async () => {
+    try { setEstado(await adminFetch("/admin/lugares/estado", adminKey)); } catch {}
+  };
+  useEffect(() => { cargarEstado(); }, [adminKey]);
+  useEffect(() => {
+    if (!estado?.corriendo) return;
+    const t = setInterval(cargarEstado, 2500);
+    return () => clearInterval(t);
+  }, [estado?.corriendo, adminKey]);
+
+  const onFile = async (file) => {
+    setError(""); setAviso("");
+    let datos;
+    try {
+      datos = JSON.parse(await file.text());
+    } catch (e) {
+      setError(`El archivo no es un JSON válido: ${e.message}`);
+      return;
+    }
+    // Acepta el catálogo solo ({lugares, pines, rutas}) o el JSON completo que trae `lugaresCercanos`.
+    const catalogo = datos && datos.lugaresCercanos ? datos.lugaresCercanos : datos;
+    if (!catalogo || !Array.isArray(catalogo.lugares)) {
+      setError("El archivo no trae un catálogo de lugares (falta la lista 'lugares').");
+      return;
+    }
+    try {
+      const r = await adminFetch("/admin/lugares/importar", adminKey, { method: "POST", body: JSON.stringify(catalogo) });
+      setAviso(`Catálogo guardado: ${r.lugares} lugares, ${r.pines} pines. Recalculando cercanías en segundo plano…`);
+      await cargarEstado();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  const recalcular = async () => {
+    setError(""); setAviso("");
+    try {
+      await adminFetch("/admin/lugares/recalcular", adminKey, { method: "POST" });
+      setAviso("Recalculando cercanías en segundo plano…");
+      await cargarEstado();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  const r = estado?.resumen;
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Lugares cercanos (aeropuertos, playas, hospitales, restaurantes)</p>
+      <p className="text-xs text-slate-400">
+        Sube el archivo con el catálogo, los pines y las rutas en carro (minutos y km por carretera). Se valida antes de guardar:
+        si algo está mal no se guarda nada. No toca el resto de la información de las propiedades.
+        {estado && (estado.lugares || 0) > 0 ? ` Guardado ahora: ${estado.lugares} lugares, ${estado.pines} pines${estado.fecha ? `, rutas del ${estado.fecha}` : ""}.` : " Todavía no hay catálogo guardado."}
+      </p>
+
+      {estado?.corriendo && <p className="text-sm text-blue-900 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">{estado.mensaje || "Procesando…"}</p>}
+      {!estado?.corriendo && estado?.error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">Falló: {estado.error}</p>}
+      {!estado?.corriendo && !estado?.error && r && (
+        <div className="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 space-y-0.5">
+          <p>Listo: {r.propiedades} propiedades actualizadas, {r.chunks} fragmentos de búsqueda.</p>
+          {(r.sin_pin || []).length > 0 && <p className="text-amber-700">Sin pin: {r.sin_pin.join(", ")}</p>}
+          {(r.sin_rutas || []).length > 0 && <p className="text-amber-700">Sin rutas calculadas: {r.sin_rutas.join(", ")}</p>}
+          {(r.fallidas || []).length > 0 && <p className="text-red-600">No se pudieron guardar: {r.fallidas.join(", ")}</p>}
+        </div>
+      )}
+      {aviso && !estado?.corriendo && !r && <p className="text-xs text-slate-500">{aviso}</p>}
+      {error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
+
+      <div className="flex flex-wrap items-center gap-2">
+        <label className={`text-sm rounded-lg border border-slate-300 px-3 py-2 text-slate-600 cursor-pointer ${estado?.corriendo ? "opacity-40 pointer-events-none" : ""}`}>
+          Elegir archivo de cercanías…
+          <input type="file" accept="application/json" className="hidden"
+            onChange={(e) => { const f = e.target.files[0]; e.target.value = ""; if (f) onFile(f); }} />
+        </label>
+        <button onClick={recalcular} disabled={estado?.corriendo || !(estado?.lugares > 0)}
+          className="text-sm rounded-lg border border-slate-300 px-3 py-2 text-slate-600 disabled:opacity-40">
+          Recalcular con lo guardado
+        </button>
+      </div>
     </div>
   );
 }
@@ -4618,6 +4711,7 @@ function AdminView() {
             <FaqsPanel adminKey={adminKey} />
             <InformeMensualPanel adminKey={adminKey} />
             <ImportarJsonPanel adminKey={adminKey} />
+            <ImportarCercaniasPanel adminKey={adminKey} />
             <CamposPersonalizadosPanel campos={camposPersonalizados} adminKey={adminKey} onCambio={cargarListas} />
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Propiedades ({propiedades.length})</p>
