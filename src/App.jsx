@@ -1817,7 +1817,37 @@ function GrupoUnidad({ tono, titulo, children }) {
   );
 }
 
-function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] }) {
+function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [], adminKey }) {
+  const [leyendo, setLeyendo] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const completarDesdeAirbnb = async () => {
+    const url = (unidad.listing?.airbnbUrl || "").trim();
+    if (!url) { setAviso("Primero pegá el link de Airbnb de esta unidad."); return; }
+    setLeyendo(true);
+    setAviso("");
+    try {
+      const d = await adminFetch("/admin/revision/leer-anuncio", adminKey, { method: "POST", body: JSON.stringify({ url }) });
+      const l = unidad.listing || {};
+      const vacio = (v) => v === undefined || v === null || v === "";
+      const nuevo = { ...l };
+      const llenados = [];
+      const poner = (campo, valor, etiqueta) => { if (!vacio(valor) && vacio(l[campo])) { nuevo[campo] = valor; llenados.push(etiqueta); } };
+      poner("title", d.titulo, "título");
+      poner("guests", d.capacidad, "huéspedes");
+      poner("bedrooms", d.habitaciones, "habitaciones");
+      poner("beds", d.camas, "camas");
+      poner("bathrooms", d.banos, "baños");
+      if ((l.images || []).length < 5 && (d.fotos_urls || []).length) { nuevo.images = d.fotos_urls.slice(0, 5); llenados.push("fotos"); }
+      const cambios = { ...unidad, listing: nuevo };
+      if (vacio(unidad.pax) && !vacio(d.capacidad)) { cambios.pax = String(d.capacidad); llenados.push("capacidad"); }
+      onChange(cambios);
+      setAviso(llenados.length ? `Se completó desde Airbnb: ${llenados.join(", ")}. Revisalo y guardá.` : "No había nada vacío que completar.");
+    } catch (e) {
+      setAviso(`No se pudo leer el anuncio (${e.message}).`);
+    } finally {
+      setLeyendo(false);
+    }
+  };
   const set = (campo, v) => onChange({ ...unidad, [campo]: v });
   const setListing = (campo, v) => onChange({ ...unidad, listing: { ...(unidad.listing || {}), [campo]: v } });
   const setEnlace = (campo, v) => onChange({ ...unidad, enlaces: { ...(unidad.enlaces || {}), [campo]: v } });
@@ -1891,6 +1921,13 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] 
                 className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
             </label>
           ))}
+        </div>
+              <div className="mt-2 flex items-center gap-2 flex-wrap">
+          <button type="button" onClick={completarDesdeAirbnb} disabled={leyendo}
+            className="flex items-center gap-1.5 rounded-lg border border-slate-300 text-xs font-medium text-blue-900 px-2.5 py-1.5 disabled:opacity-50">
+            <RefreshCw size={12} className={leyendo ? "animate-spin" : ""} /> {leyendo ? "Leyendo anuncio…" : "Completar desde Airbnb"}
+          </button>
+          {aviso && <span className="text-[11px] text-slate-500">{aviso}</span>}
         </div>
       </details>
 
@@ -2004,7 +2041,7 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] 
   );
 }
 
-function UnitsEditor({ unidades, onChange, camposUnidad, avisos = [] }) {
+function UnitsEditor({ unidades, onChange, camposUnidad, avisos = [], adminKey }) {
   const actualizar = (i, nueva) => onChange(unidades.map((u, j) => (j === i ? nueva : u)));
   const eliminar = (i) => {
     if (!confirm("¿Eliminar esta unidad del formulario?")) return;
@@ -2015,7 +2052,7 @@ function UnitsEditor({ unidades, onChange, camposUnidad, avisos = [] }) {
   return (
     <div className="space-y-3">
       {unidades.map((u, i) => (
-        <UnitEditCard key={u.id || i} unidad={u} onChange={(n) => actualizar(i, n)} onEliminar={() => eliminar(i)} camposUnidad={camposUnidad} avisos={avisos.filter((a) => a.unidad === u.id).map((a) => a.texto)} />
+        <UnitEditCard key={u.id || i} unidad={u} onChange={(n) => actualizar(i, n)} onEliminar={() => eliminar(i)} camposUnidad={camposUnidad} adminKey={adminKey} avisos={avisos.filter((a) => a.unidad === u.id).map((a) => a.texto)} />
       ))}
       <button onClick={agregar} className="w-full rounded-xl border border-dashed border-slate-300 py-2.5 text-sm text-slate-500 hover:border-blue-800 hover:text-blue-900 flex items-center justify-center gap-1.5">
         <Plus size={15} /> Agregar unidad (casa/apartamento)
@@ -2211,7 +2248,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Unidades (casas / apartamentos)</p>
         <p className="text-xs text-slate-400">Cada unidad es una casa o apartamento real dentro de esta propiedad/condominio.</p>
-        <UnitsEditor unidades={units} onChange={setUnits} camposUnidad={camposUnidad} avisos={faltantes} />
+        <UnitsEditor unidades={units} onChange={setUnits} camposUnidad={camposUnidad} avisos={faltantes} adminKey={adminKey} />
       </div>
 
       </SeccionAdmin>
