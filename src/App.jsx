@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useContext, createContext } from "react";
 import { createPortal } from "react-dom";
-import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck, BookOpen } from "lucide-react";
+import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck, BookOpen, FileText } from "lucide-react";
 import DATA from "./propiedades.json";
 import REFERENCIA from "./referenciaExterna.json";
 import MapaView, { MiniMapa } from "./MapaView.jsx";
@@ -3202,12 +3202,19 @@ function _rMascotasHoja(prop) {
   return null;
 }
 
-function compararFuentes(prop) {
-  const mapa = new Map(); // clave -> { nivel, texto, unidades:Set }
+const _DEST_TXT = {
+  airbnb: "Anuncio de Airbnb",
+  guia: "Guía Huésped Zafiro",
+  interno: "Interno (Información Sofía)",
+};
+const _D = (dest, dato, sofia, airbnb, guia, solicitud) => ({ dest, dato, sofia, airbnb, guia, solicitud });
+
+function compararFuentes(prop, REF = REFERENCIA) {
+  const mapa = new Map(); // clave -> { nivel, texto, det, unidades:Set }
   const unidades = prop.units || [];
-  const add = (nivel, texto, unidadLabel) => {
+  const add = (nivel, texto, unidadLabel, det) => {
     const k = nivel + "|" + texto;
-    if (!mapa.has(k)) mapa.set(k, { nivel, texto, unidades: new Set() });
+    if (!mapa.has(k)) mapa.set(k, { nivel, texto, det: det || null, unidades: new Set() });
     if (unidadLabel) mapa.get(k).unidades.add(unidadLabel);
   };
   const quick = prop.quickInfo || [];
@@ -3216,55 +3223,79 @@ function compararFuentes(prop) {
   const mascotasHoja = _rMascotasHoja(prop);
   const num = (v) => (v === null || v === undefined || v === "" ? null : Number(v));
   const hh = (h) => `${h}:00`;
+  const txtSofiaMasc = (m) => (m === "servicio" ? "Solo mascotas de servicio / a discreción del anfitrión" : m === "si" ? "Sí se aceptan" : m === "no" ? "No se permiten" : "No lo dice");
 
   unidades.forEach((u) => {
     const etiqueta = u.name || u.num || u.id;
     const l = u.listing || {};
-    const ref = (REFERENCIA.unidades || {})[u.id] || {};
+    const ref = (REF.unidades || {})[u.id] || {};
     const ab = ref.airbnb, gu = ref.guia;
+    const txtAirMasc = ab ? (ab.mascotas ? "Se admiten mascotas" : "No se admiten mascotas") : "No se pudo leer";
+    const txtGuiaMasc = gu && gu.mascotas !== null && gu.mascotas !== undefined ? (gu.mascotas ? "Se permiten mascotas" : "No se permiten mascotas") : "No menciona mascotas";
 
-    if (!l.airbnbUrl) add("faltante", "Sin link de Airbnb en la hoja: no se pudo revisar.", etiqueta);
-    if (!(((u.guiaDigital || {}).url) || ((prop.guiaDigital || {}).url))) add("faltante", "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe su guía automática.", etiqueta);
+    if (!l.airbnbUrl) add("faltante", "Sin link de Airbnb en Información Sofía: no se pudo revisar el anuncio.", etiqueta,
+      _D("interno", "Enlace del anuncio de Airbnb", "No registrado", "—", "—", "Registrar el enlace del anuncio en Admin para poder revisarlo."));
+    if (!(((u.guiaDigital || {}).url) || ((prop.guiaDigital || {}).url))) add("faltante", "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe su guía automática.", etiqueta,
+      _D("guia", "Guía de huéspedes de la unidad", "—", "—", "No existe", "Crear la guía de esta unidad en auditoria.zafiropm.com para que el huésped la reciba en el mensaje automático."));
 
     if (ab) {
       const cmp = (nombre, hoja, air) => {
         if (air === null || air === undefined) return;
         const h = num(hoja);
-        if (h === null) add("faltante", `${nombre}: la hoja está vacía; Airbnb dice ${air}.`, etiqueta);
-        else if (h !== Number(air)) add("diferencia", `${nombre}: la hoja dice ${h}, Airbnb dice ${air}.`, etiqueta);
+        if (h === null) add("faltante", `${nombre}: Información Sofía está vacía; el Anuncio de Airbnb dice ${air}.`, etiqueta,
+          _D("interno", nombre, "Vacío", String(air), "—", `Completar en Información Sofía con el dato del anuncio (${air}).`));
+        else if (h !== Number(air)) add("diferencia", `${nombre}: Información Sofía dice ${h}, el Anuncio de Airbnb dice ${air}.`, etiqueta,
+          _D("airbnb", nombre, String(h), String(air), "No indica", "Confirmar la cifra real. Si el anuncio está desactualizado, corregirlo en Airbnb; si es correcto, Zafiro corrige su información."));
       };
-      cmp("Capacidad", l.guests ?? u.pax, ab.capacidad);
+      cmp("Capacidad máxima de huéspedes", l.guests ?? u.pax, ab.capacidad);
       cmp("Habitaciones", l.bedrooms, ab.habitaciones);
       cmp("Camas", l.beds, ab.camas);
       cmp("Baños", l.bathrooms, ab.banos);
-      if (ab.checkout && hojaOut !== null && ab.checkout !== hojaOut) add("diferencia", `Check-out: la hoja dice ${hh(hojaOut)}, Airbnb dice ${hh(ab.checkout)}.`, etiqueta);
+      if (ab.checkout && hojaOut !== null && ab.checkout !== hojaOut) {
+        const coincide = gu && gu.checkout === hojaOut;
+        add("diferencia", `Check-out: Información Sofía dice ${hh(hojaOut)}, el Anuncio de Airbnb dice ${hh(ab.checkout)}.`, etiqueta,
+          _D("airbnb", "Hora de check-out", hh(hojaOut), hh(ab.checkout), gu && gu.checkout ? hh(gu.checkout) : "No indica",
+            coincide ? `Propuesta: cambiar el check-out del anuncio a ${hh(hojaOut)} (coinciden Información Sofía y la Guía).` : "Confirmar el horario real y alinear el anuncio."));
+      }
       const nImg = (l.images || []).length;
-      if (nImg < 5 && ab.fotos >= 5) add("faltante", `Solo tiene ${nImg} foto${nImg === 1 ? "" : "s"} en la hoja; el anuncio de Airbnb tiene más.`, etiqueta);
-      if (mascotasHoja === null) add("faltante", `Mascotas: la hoja no lo dice. Airbnb: ${ab.mascotas ? "se admiten" : "NO se admiten"}.`, etiqueta);
-      else if (ab.mascotas && (mascotasHoja === "no" || mascotasHoja === "servicio")) add("diferencia", `Mascotas: la hoja dice ${mascotasHoja === "servicio" ? "solo de servicio" : "que no"}, pero Airbnb dice que se admiten.`, etiqueta);
-      else if (!ab.mascotas && mascotasHoja === "si") add("diferencia", "Mascotas: la hoja dice que sí se aceptan, pero Airbnb dice que NO.", etiqueta);
+      if (nImg < 5 && ab.fotos >= 5) add("faltante", `Solo tiene ${nImg} foto${nImg === 1 ? "" : "s"} en Información Sofía; el Anuncio de Airbnb tiene más.`, etiqueta,
+        _D("interno", "Fotos de la unidad", `${nImg} foto${nImg === 1 ? "" : "s"}`, "5 o más", "—", "Cargar fotos del anuncio en Información Sofía."));
+      const solMasc = "Confirmar la política real de mascotas. Si el anuncio no la refleja, corregirlo en Airbnb; si es correcto, Zafiro corrige su información.";
+      if (mascotasHoja === null) add("faltante", `Mascotas: Información Sofía no lo dice. Anuncio de Airbnb: ${ab.mascotas ? "se admiten" : "NO se admiten"}.`, etiqueta,
+        _D("interno", "Política de mascotas", "No lo dice", txtAirMasc, txtGuiaMasc, "Agregar la regla de mascotas (y el cargo, si aplica) en Información Sofía."));
+      else if (ab.mascotas && (mascotasHoja === "no" || mascotasHoja === "servicio")) add("diferencia", `Mascotas: Información Sofía dice ${mascotasHoja === "servicio" ? "solo de servicio" : "que no"}, pero el Anuncio de Airbnb dice que se admiten.`, etiqueta,
+        _D("airbnb", "Política de mascotas", txtSofiaMasc(mascotasHoja), txtAirMasc, txtGuiaMasc, solMasc));
+      else if (!ab.mascotas && mascotasHoja === "si") add("diferencia", "Mascotas: Información Sofía dice que sí se aceptan, pero el Anuncio de Airbnb dice que NO.", etiqueta,
+        _D("airbnb", "Política de mascotas", txtSofiaMasc(mascotasHoja), txtAirMasc, txtGuiaMasc, solMasc));
     }
 
     if (gu) {
-      if (gu.checkout && hojaOut !== null && gu.checkout !== hojaOut) add("guia", `Check-out: la hoja dice ${hh(hojaOut)}, la guía dice ${hh(gu.checkout)}.`, etiqueta);
-      if (gu.checkin && hojaIn !== null && gu.checkin !== hojaIn) add("guia", `Check-in: la hoja dice ${hh(hojaIn)}, la guía dice ${hh(gu.checkin)}.`, etiqueta);
+      if (gu.checkout && hojaOut !== null && gu.checkout !== hojaOut) add("guia", `Check-out: Información Sofía dice ${hh(hojaOut)}, la Guía Huésped Zafiro dice ${hh(gu.checkout)}.`, etiqueta,
+        _D("guia", "Hora de check-out", hh(hojaOut), ab && ab.checkout ? hh(ab.checkout) : "No indica", hh(gu.checkout), "Corregir la hora en la guía, o confirmar si Información Sofía es la desactualizada."));
+      if (gu.checkin && hojaIn !== null && gu.checkin !== hojaIn) add("guia", `Check-in: Información Sofía dice ${hh(hojaIn)}, la Guía Huésped Zafiro dice ${hh(gu.checkin)}.`, etiqueta,
+        _D("guia", "Hora de check-in", hh(hojaIn), "No indica", hh(gu.checkin), "Corregir la hora en la guía, o confirmar si Información Sofía es la desactualizada."));
       const extra = u.extra || [];
       const wifiHoja = extra.filter((p) => Array.isArray(p) && /wifi|wi-fi|internet/i.test(String(p[0]))).map((p) => p[1]).join(" ");
-      if (gu.red && !_rNorm(wifiHoja).includes(_rNorm(gu.red))) add("guia", `WiFi: la guía muestra la red "${gu.red}" y la hoja dice "${wifiHoja || "nada"}".`, etiqueta);
-      if (gu.clave && !_rNorm(wifiHoja).includes(_rNorm(gu.clave))) add("guia", `WiFi: la clave de la guía ("${gu.clave}") no coincide con la hoja.`, etiqueta);
+      if (gu.red && !_rNorm(wifiHoja).includes(_rNorm(gu.red))) add("guia", `WiFi: la Guía Huésped Zafiro muestra la red "${gu.red}" y Información Sofía dice "${wifiHoja || "nada"}".`, etiqueta,
+        _D("guia", "Nombre de la red WiFi", wifiHoja ? "Distinto al de la guía" : "Vacío", "—", `Red "${gu.red}"`, "Verificar cuál es la red real (si la guía muestra una sola y hay más, agregarlas)."));
+      if (gu.clave && !_rNorm(wifiHoja).includes(_rNorm(gu.clave))) add("guia", `WiFi: la clave de la Guía Huésped Zafiro ("${gu.clave}") no coincide con Información Sofía.`, etiqueta,
+        _D("guia", "Clave del WiFi", "Distinta a la de la guía", "—", "Distinta a la de Información Sofía", "Verificar la clave real y corregir la fuente equivocada. (La clave no se incluye en este reporte por seguridad.)"));
       if (gu.codigo) {
         const codHoja = _rNorm([u.accessCode, ...extra.filter((p) => Array.isArray(p) && /codigo|código|llave|keypad|touch|acceso|lock|caja/i.test(String(p[0]))).map((p) => p[1])].join(" "));
-        if (!codHoja.includes(_rNorm(gu.codigo))) add("diferencia", `Código de acceso: la guía dice ${gu.codigo} y la hoja dice otro (${String(u.accessCode || "sin código").slice(0, 70)}). Revisar urgente: es lo que recibe el huésped.`, etiqueta);
+        if (!codHoja.includes(_rNorm(gu.codigo))) add("diferencia", `Código de acceso: la Guía Huésped Zafiro dice ${gu.codigo} e Información Sofía dice otro (${String(u.accessCode || "sin código").slice(0, 70)}). Revisar urgente: es lo que recibe el huésped.`, etiqueta,
+          _D("guia", "Código de la puerta", "Distinto al de la guía", "—", "Distinto al de Información Sofía", "URGENTE: verificar el código real y corregir la fuente equivocada. Es el dato que el huésped usa para entrar. (El código no se incluye en este reporte por seguridad.)"));
       }
       if (gu.mascotas !== null && gu.mascotas !== undefined && mascotasHoja !== null) {
         const hojaSi = mascotasHoja === "si";
-        if (gu.mascotas !== hojaSi) add("guia", `Mascotas: la guía dice que ${gu.mascotas ? "sí se permiten" : "no se permiten"}, la hoja dice ${mascotasHoja === "servicio" ? "solo de servicio" : hojaSi ? "que sí" : "que no"}.`, etiqueta);
+        if (gu.mascotas !== hojaSi) add("guia", `Mascotas: la Guía Huésped Zafiro dice que ${gu.mascotas ? "sí se permiten" : "no se permiten"}, Información Sofía dice ${mascotasHoja === "servicio" ? "solo de servicio" : hojaSi ? "que sí" : "que no"}.`, etiqueta,
+          _D("guia", "Política de mascotas", txtSofiaMasc(mascotasHoja), txtAirMasc, txtGuiaMasc, "Alinear la guía con la política confirmada (ver también lo que se pide al anuncio de Airbnb)."));
       }
       const w = String(((u.enlaces || {}).waze) || "").match(/ll=([-\d.]+),([-\d.]+)/);
       if (gu.coords && w) {
         const g = gu.coords.split(",").map(Number);
         const d = _rDistM(g, [Number(w[1]), Number(w[2])]);
-        if (d > 500) add("info", `Pin de ubicación: el de la guía queda a unos ${Math.round(d / 10) * 10} m del de la hoja. Confirmar cuál es el correcto.`, etiqueta);
+        if (d > 500) add("info", `Pin de ubicación: el de la Guía Huésped Zafiro queda a unos ${Math.round(d / 10) * 10} m del de Información Sofía. Confirmar cuál es el correcto.`, etiqueta,
+          _D("guia", "Pin de ubicación en el mapa", "Pin de la propiedad", "—", `Pin a unos ${Math.round(d / 10) * 10} m de distancia`, "Verificar la ubicación exacta y corregir el pin de la guía."));
       }
     }
   });
@@ -3272,9 +3303,12 @@ function compararFuentes(prop) {
   const total = unidades.length;
   const items = [...mapa.values()].map((it) => {
     const n = it.unidades.size;
-    return { nivel: it.nivel, texto: it.texto, unidad: total > 1 && n === total ? "Todas las unidades" : [...it.unidades].join(", ") };
+    return { nivel: it.nivel, texto: it.texto, det: it.det, unidad: total > 1 && n === total ? "Todas las unidades" : [...it.unidades].join(", ") };
   });
-  ((REFERENCIA.notas || {})[prop.id] || []).forEach((t) => items.push({ nivel: "info", unidad: "", texto: t }));
+  ((REF.notas || {})[prop.id] || []).forEach((t) => {
+    if (typeof t === "string") items.push({ nivel: "info", unidad: "", texto: t, det: null });
+    else items.push({ nivel: "info", unidad: t.unidad || "", texto: t.texto, det: t.det || null });
+  });
   const orden = { diferencia: 0, guia: 1, faltante: 2, info: 3 };
   return items.sort((a, b) => orden[a.nivel] - orden[b.nivel]);
 }
@@ -3288,15 +3322,148 @@ function RevisionAnunciosView({ onOpenProperty }) {
   );
 }
 
+function _unirReferencia(base, guardada) {
+  const unidades = JSON.parse(JSON.stringify(base.unidades || {}));
+  const fechas = { airbnb: base.fecha || "", guia: base.fecha || "", ...(base.fechas || {}) };
+  Object.entries((guardada && guardada.unidades) || {}).forEach(([id, fuentes]) => {
+    unidades[id] = { ...(unidades[id] || {}) };
+    Object.entries(fuentes || {}).forEach(([f, v]) => { unidades[id][f] = { ...(unidades[id][f] || {}), ...v }; });
+  });
+  return { unidades, notas: base.notas || {}, fechas: { ...fechas, ...((guardada && guardada.fechas) || {}) } };
+}
+function _fechaCorta(iso) {
+  if (!iso) return "sin lectura";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString("es-CR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+const _PROPS_FUERA_REPORTE = ["farmstay"]; // Heavenly Highlands: la administra otra persona por ahora
+
+function ReporteInconsistencias({ resultados, propiedades }) {
+  const [dest, setDest] = useState("airbnb");
+  const [fuera, setFuera] = useState(_PROPS_FUERA_REPORTE);
+  const fecha = new Date().toLocaleDateString("es-CR", { day: "numeric", month: "long", year: "numeric" });
+  const guiaUrl = (u, p) => String(((u.guiaDigital || {}).url) || ((p.guiaDigital || {}).url) || "").replace("guia.zafiropm.com", "auditoria.zafiropm.com");
+  const secciones = resultados
+    .filter((r) => !fuera.includes(r.id))
+    .map((r) => {
+      const prop = propiedades.find((p) => p.id === r.id) || {};
+      const filas = r.items.filter((it) => it.det && it.det.dest === dest);
+      const unidadesProp = prop.units || [];
+      const enlaces = (it) => {
+        const etiquetas = it.unidad === "Todas las unidades" ? unidadesProp.map((u) => u.name || u.num || u.id) : String(it.unidad || "").split(", ").filter(Boolean);
+        return unidadesProp
+          .filter((u) => etiquetas.includes(u.name || u.num || u.id))
+          .map((u) => ({ etiqueta: u.name || u.num || u.id, url: dest === "airbnb" ? (u.listing || {}).airbnbUrl : guiaUrl(u, prop) }))
+          .filter((x) => x.url);
+      };
+      return { id: r.id, nombre: r.nombre, filas: filas.map((it) => ({ ...it, enlaces: enlaces(it) })) };
+    })
+    .filter((s) => s.filas.length > 0);
+  const total = secciones.reduce((a, s) => a + s.filas.length, 0);
+  const titulos = {
+    airbnb: ["Solicitudes para el administrador del anuncio de Airbnb", "Datos que no coinciden entre el anuncio de Airbnb y la información que usa Zafiro."],
+    guia: ["Solicitudes para el administrador de la Guía Huésped Zafiro", "Datos de la guía (la que el huésped recibe por mensaje automático) que no coinciden con las otras fuentes, y guías que aún no existen."],
+    interno: ["Anexo interno: datos por completar en Información Sofía", "Uso interno de Zafiro. No requiere acción de Airbnb ni de la guía."],
+  };
+
+  const imprimir = () => {
+    const estilo = document.createElement("style");
+    estilo.id = "sofia-reporte-page";
+    estilo.textContent = "@page { size: A4 landscape; margin: 12mm; }";
+    document.head.appendChild(estilo);
+    document.body.classList.add("imprimiendo-reporte");
+    const limpiar = () => {
+      document.body.classList.remove("imprimiendo-reporte");
+      estilo.remove();
+      window.removeEventListener("afterprint", limpiar);
+    };
+    window.addEventListener("afterprint", limpiar);
+    window.print();
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="no-imprimir rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="text-sm font-semibold text-slate-800">Reporte de inconsistencias para enviar</p>
+        <p className="text-xs text-slate-500 mt-1">Elegí a quién va dirigido. En la ventana de impresión escogé "Guardar como PDF". El reporte no incluye claves de WiFi ni códigos de acceso.</p>
+        <div className="flex flex-wrap gap-2 mt-3">
+          {[["airbnb", "Anuncio de Airbnb"], ["guia", "Guía Huésped Zafiro"], ["interno", "Interno (Información Sofía)"]].map(([id, label]) => (
+            <button key={id} onClick={() => setDest(id)} className={`px-3 py-1.5 rounded-full text-xs font-medium ${dest === id ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}>{label}</button>
+          ))}
+          <button onClick={imprimir} disabled={total === 0} className="ml-auto flex items-center gap-1.5 rounded-lg bg-blue-900 text-white text-sm font-medium px-3 py-1.5 disabled:opacity-50">
+            <FileText size={14} /> Generar PDF
+          </button>
+        </div>
+        <p className="text-xs font-medium text-slate-600 mt-3">Propiedades incluidas</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+          {resultados.map((r) => (
+            <label key={r.id} className="text-xs text-slate-600 flex items-center gap-1.5">
+              <input type="checkbox" checked={!fuera.includes(r.id)} onChange={(e) => setFuera((f) => (e.target.checked ? f.filter((x) => x !== r.id) : [...f, r.id]))} />
+              {r.nombre}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div id="sofia-reporte-print" className="rounded-2xl border border-slate-200 bg-white p-5" style={{ color: "#000" }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: "#1e3a8a" }}>{titulos[dest][0]}</h2>
+        <p style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>Zafiro Property Management · {fecha}</p>
+        <p style={{ fontSize: 12, marginTop: 8 }}>{titulos[dest][1]}</p>
+        <p style={{ fontSize: 11, color: "#334155", marginTop: 6 }}>
+          Se compararon tres fuentes de cada unidad: <b>Información Sofía</b> (la información interna de Zafiro), el <b>Anuncio de Airbnb</b> y la <b>Guía Huésped Zafiro</b>. En cada fila se muestra lo que dice cada fuente y qué se solicita. Toda propuesta debe ser validada por Zafiro antes de aplicarla.
+          {total > 0 ? ` En total: ${total} ${total === 1 ? "punto" : "puntos"} en ${secciones.length} ${secciones.length === 1 ? "propiedad" : "propiedades"}.` : ""}
+        </p>
+        {total === 0 && <p style={{ fontSize: 12, marginTop: 12, color: "#047857" }}>✓ No hay inconsistencias para este destinatario con las propiedades seleccionadas.</p>}
+        {secciones.map((s) => (
+          <div key={s.id} style={{ marginTop: 14 }}>
+            <p style={{ fontSize: 13, fontWeight: 700, color: "#1e3a8a", marginBottom: 4 }}>{s.nombre}</p>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10.5, tableLayout: "fixed" }}>
+                <thead>
+                  <tr style={{ background: "#1e3a8a", color: "#fff" }}>
+                    {[["Unidad", "13%"], ["Qué se revisó", "12%"], ["Información Sofía", "17%"], ["Anuncio de Airbnb", "17%"], ["Guía Huésped Zafiro", "17%"], ["Qué se solicita", "24%"]].map(([h, w]) => (
+                      <th key={h} style={{ width: w, textAlign: "left", padding: "4px 6px", border: "1px solid #cbd5e1", color: "#fff" }}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.filas.map((it, i) => (
+                    <tr key={i} style={{ pageBreakInside: "avoid", breakInside: "avoid", background: i % 2 ? "#f1f5f9" : "#fff", verticalAlign: "top" }}>
+                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1", fontWeight: 600, wordBreak: "break-word" }}>
+                        {it.unidad || "Toda la propiedad"}
+                        {it.enlaces.slice(0, 6).map((e) => (
+                          <div key={e.etiqueta} style={{ fontWeight: 400, fontSize: 8.5, color: "#475569", wordBreak: "break-all" }}>{e.url}</div>
+                        ))}
+                      </td>
+                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.dato}</td>
+                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.sofia}</td>
+                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.airbnb}</td>
+                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.guia}</td>
+                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.solicitud}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
   const [filtro, setFiltro] = useState("pendientes");
   const [propiedades, setPropiedades] = useState(DATA.properties);
-  const [cargando, setCargando] = useState(false);
+  const [referencia, setReferencia] = useState(() => _unirReferencia(REFERENCIA, null));
+  const [cargando, setCargando] = useState("");
   const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
   const [hora, setHora] = useState("");
 
-  const actualizar = async () => {
-    setCargando(true);
+  const actualizarSofia = async () => {
+    setCargando("sofia");
     setError("");
     try {
       const datos = await adminFetch("/export/propiedades.json", adminKey);
@@ -3304,16 +3471,37 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
       setPropiedades(datos.properties);
       setHora(new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" }));
     } catch (e) {
-      setError(`No se pudo traer lo último del bot (${e.message}). Se muestran los datos del último despliegue.`);
+      setError(`No se pudo traer lo último de Información Sofía (${e.message}). Se muestran los datos del último despliegue.`);
     } finally {
-      setCargando(false);
+      setCargando("");
     }
   };
-  useEffect(() => { actualizar(); }, [adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cargarReferencia = async () => {
+    try {
+      const g = await adminFetch("/admin/revision/referencia", adminKey);
+      if (g && g.unidades) setReferencia(_unirReferencia(REFERENCIA, g));
+    } catch (e) { /* si no existe todavía, se usa la lectura del despliegue */ }
+  };
+  const actualizarExterna = async (fuente) => {
+    setCargando(fuente);
+    setError("");
+    setAviso("");
+    try {
+      const r = await adminFetch(`/admin/revision/actualizar/${fuente}`, adminKey, { method: "POST" });
+      setReferencia(_unirReferencia(REFERENCIA, r.referencia));
+      const nombre = fuente === "airbnb" ? "Anuncio de Airbnb" : "Guía Huésped Zafiro";
+      setAviso(`${nombre}: se leyeron ${r.leidos} de ${r.total} unidades.${r.errores && r.errores.length ? ` No se pudieron leer ${r.errores.length} (se conserva la lectura anterior): ${r.errores.slice(0, 3).join("; ")}${r.errores.length > 3 ? "…" : ""}` : ""}`);
+    } catch (e) {
+      setError(`No se pudo leer ${fuente === "airbnb" ? "el Anuncio de Airbnb" : "la Guía Huésped Zafiro"} (${e.message}). Se conserva la lectura anterior.`);
+    } finally {
+      setCargando("");
+    }
+  };
+  useEffect(() => { actualizarSofia(); cargarReferencia(); }, [adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const resultados = useMemo(
-    () => propiedades.map((p) => ({ id: p.id, nombre: p.name, items: compararFuentes(p), unidades: p.units || [] })),
-    [propiedades]
+    () => propiedades.map((p) => ({ id: p.id, nombre: p.name, items: compararFuentes(p, referencia), unidades: p.units || [] })),
+    [propiedades, referencia]
   );
   const contar = (r, n) => r.items.filter((i) => i.nivel === n).length;
   const conPendientes = resultados.filter((r) => contar(r, "diferencia") + contar(r, "faltante") + contar(r, "guia") > 0);
@@ -3324,26 +3512,29 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
   const todasUnidades = propiedades.flatMap((p) => (p.units || []).map((u) => ({ u, p })));
   const sinGuia = todasUnidades.filter(({ u, p }) => !(((u.guiaDigital || {}).url) || ((p.guiaDigital || {}).url))).length;
   const pill = { color: "#000" };
+  const botones = [
+    ["sofia", "Información Sofía", hora ? `actualizada a las ${hora}` : "sin traer", () => actualizarSofia(), "Trae lo último de la app (lo que se edita en Admin)."],
+    ["airbnb", "Anuncio de Airbnb", _fechaCorta(referencia.fechas.airbnb), () => actualizarExterna("airbnb"), "Vuelve a leer los anuncios publicados en Airbnb."],
+    ["guia", "Guía Huésped Zafiro", _fechaCorta(referencia.fechas.guia), () => actualizarExterna("guia"), "Vuelve a leer las guías de auditoria.zafiropm.com."],
+  ];
 
   return (
     <div className="space-y-4 pb-10">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4">
-        <div className="flex items-start justify-between gap-3 flex-wrap">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-800">Revisión de anuncios: app Sofía · Airbnb · guía de huéspedes</p>
-            <p className="text-xs text-slate-400 mt-1">
-              Lo de la app se trae en vivo del bot{hora ? ` (actualizado a las ${hora})` : ""}. Lo de Airbnb y la guía es la lectura del {REFERENCIA.fecha}: si cambia el anuncio o la guía, hay que volver a leerlos.
-            </p>
-          </div>
-          <button
-            onClick={actualizar}
-            disabled={cargando}
-            className="shrink-0 flex items-center gap-1.5 rounded-lg bg-blue-900 text-white text-sm font-medium px-3 py-2 disabled:opacity-50"
-          >
-            <RefreshCw size={14} className={cargando ? "animate-spin" : ""} />
-            {cargando ? "Actualizando…" : "Actualizar"}
-          </button>
+      <div className="no-imprimir rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="text-sm font-semibold text-slate-800">Revisión de anuncios: Información Sofía · Anuncio de Airbnb · Guía Huésped Zafiro</p>
+        <p className="text-xs text-slate-400 mt-1">Cada fuente se actualiza por separado: tocá el botón de la que cambiaste.</p>
+        <div className="grid gap-2 mt-3 sm:grid-cols-3">
+          {botones.map(([id, nombre, estado, onClick, ayuda]) => (
+            <button key={id} onClick={onClick} disabled={!!cargando} title={ayuda} className="text-left rounded-xl border border-slate-200 px-3 py-2 disabled:opacity-60 hover:bg-slate-50">
+              <span className="flex items-center gap-1.5 text-sm font-medium text-blue-900">
+                <RefreshCw size={14} className={cargando === id ? "animate-spin" : ""} />
+                {cargando === id ? "Actualizando…" : `Actualizar ${nombre}`}
+              </span>
+              <span className="block text-[11px] text-slate-500 mt-0.5">Última lectura: {estado}</span>
+            </button>
+          ))}
         </div>
+        {aviso && <p className="text-xs text-emerald-700 mt-2">{aviso}</p>}
         {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
         <div className="flex flex-wrap gap-2 mt-3">
           <span style={pill} className="text-xs rounded-full bg-red-100 px-2.5 py-1">{totalDif} diferencias</span>
@@ -3353,13 +3544,14 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
           <span style={pill} className="text-xs rounded-full bg-emerald-100 px-2.5 py-1">{resultados.length - conPendientes.length} propiedades sin pendientes</span>
         </div>
         <div className="flex gap-2 mt-3">
-          {[["pendientes", "Con pendientes"], ["todas", "Todas"]].map(([id, label]) => (
+          {[["pendientes", "Con pendientes"], ["todas", "Todas"], ["reporte", "Reporte para enviar"]].map(([id, label]) => (
             <button key={id} onClick={() => setFiltro(id)} className={`px-3 py-1.5 rounded-full text-xs font-medium ${filtro === id ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}>{label}</button>
           ))}
         </div>
       </div>
-      {visibles.map((r) => (
-        <div key={r.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+      {filtro === "reporte" && <ReporteInconsistencias resultados={resultados} propiedades={propiedades} />}
+      {filtro !== "reporte" && visibles.map((r) => (
+        <div key={r.id} className="no-imprimir rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-sm font-semibold text-slate-800">{r.nombre}</p>
             <button onClick={() => onOpenProperty(r.id)} className="text-xs text-blue-900 underline shrink-0">Abrir ficha</button>

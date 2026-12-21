@@ -410,23 +410,88 @@
  },
  "notas": {
   "arenas": [
-   "La guía ubica la casa en \"Playa Hermosa\" pero es Herradura (el resto de la guía sí dice Herradura)."
+   {
+    "texto": "La guía ubica la casa en \"Playa Hermosa\" pero es Herradura (el resto de la guía sí dice Herradura).",
+    "unidad": "",
+    "det": {
+     "dest": "guia",
+     "dato": "Ubicación escrita en 'Cómo llegar'",
+     "sofia": "Herradura",
+     "airbnb": "Herradura",
+     "guia": "Aparece \"Playa Hermosa\"",
+     "solicitud": "Corregir el texto de la guía a Herradura."
+    }
+   }
   ],
   "casa-providencia": [
-   "La guía solo trae 3 reglas (sin horario de silencio ni capacidad)."
+   {
+    "texto": "La guía solo trae 3 reglas (sin horario de silencio ni capacidad).",
+    "det": {
+     "dest": "guia",
+     "dato": "Reglas de la casa",
+     "sofia": "Incluye horario de silencio y capacidad máxima",
+     "airbnb": "Reglas completas",
+     "guia": "Solo 3 reglas, sin horario de silencio ni capacidad",
+     "solicitud": "Completar las reglas de la guía con las de Información Sofía."
+    }
+   }
   ],
   "villa-verde": [
-   "La guía muestra solo \"Reglas rápidas\" (sin mascotas, silencio ni capacidad máxima).",
-   "Airbnb no muestra habitaciones/camas/baños en Oasis 1 y 2: no se pudo comparar."
+   {
+    "texto": "La guía muestra solo \"Reglas rápidas\" (sin mascotas, silencio ni capacidad máxima).",
+    "det": {
+     "dest": "guia",
+     "dato": "Reglas de la casa",
+     "sofia": "Incluye mascotas, silencio y capacidad",
+     "airbnb": "Reglas completas",
+     "guia": "Solo \"Reglas rápidas\" (sin mascotas, silencio ni capacidad)",
+     "solicitud": "Completar las reglas de la guía."
+    }
+   },
+   {
+    "texto": "Airbnb no muestra habitaciones/camas/baños en Oasis 1 y 2: no se pudo comparar.",
+    "det": null
+   }
   ],
   "nosara-estates": [
-   "El título de la guía (\"Two-House Estate w/ 2 Pools\") no coincide con el del anuncio de Airbnb (4 habitaciones, piscina privada)."
+   {
+    "texto": "El título de la guía (\"Two-House Estate w/ 2 Pools\") no coincide con el del anuncio de Airbnb (4 habitaciones, piscina privada).",
+    "det": {
+     "dest": "guia",
+     "dato": "Título de la guía",
+     "sofia": "4 habitaciones, piscina privada",
+     "airbnb": "Vista al mar · 4 habitaciones · piscina privada",
+     "guia": "\"Two-House Estate w/ 2 Pools\" (dos casas, dos piscinas)",
+     "solicitud": "Confirmar si la guía describe la misma propiedad y corregir el título si corresponde."
+    }
+   }
   ],
   "hermosa-palms": [
-   "Unidad 23A: la guía muestra una sola red WiFi (ITALMEX); la hoja tiene dos (1er y 2do piso)."
+   {
+    "texto": "Unidad 23A: la guía muestra una sola red WiFi (ITALMEX); la hoja tiene dos (1er y 2do piso).",
+    "unidad": "Casa 23A",
+    "det": {
+     "dest": "guia",
+     "dato": "Redes WiFi",
+     "sofia": "Dos redes (1.er y 2.º piso)",
+     "airbnb": "—",
+     "guia": "Muestra una sola red",
+     "solicitud": "Confirmar que el huésped vea las dos redes."
+    }
+   }
   ],
   "praia": [
-   "La guía de las villas no menciona mascotas ni horario de silencio."
+   {
+    "texto": "La guía de las villas no menciona mascotas ni horario de silencio.",
+    "det": {
+     "dest": "guia",
+     "dato": "Reglas de la casa",
+     "sofia": "Incluye mascotas y horario de silencio",
+     "airbnb": "Reglas completas",
+     "guia": "No menciona mascotas ni horario de silencio",
+     "solicitud": "Completar las reglas de la guía (una vez confirmada la política de mascotas)."
+    }
+   }
   ]
  }
 }

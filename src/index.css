@@ -221,3 +221,18 @@ a.underline:hover { background-size: 100% 1.5px; }
     box-shadow: none !important;
   }
 }
+
+
+/* Reporte de inconsistencias (pestaña Revisión de anuncios): se imprime en
+   blanco y negro, solo el bloque #sofia-reporte-print. */
+@media print {
+  body.imprimiendo-reporte { background: #fff !important; }
+  html:has(body.imprimiendo-reporte) { background: #fff !important; }
+  body.imprimiendo-reporte #sofia-reporte-print, body.imprimiendo-reporte #sofia-reporte-print * { visibility: visible; }
+  body.imprimiendo-reporte #sofia-reporte-print {
+    position: absolute; left: 0; top: 0; width: 100%;
+    background: #fff; border: 0 !important; border-radius: 0 !important;
+  }
+  body.imprimiendo-reporte .no-imprimir { display: none !important; }
+  body.imprimiendo-reporte #sofia-reporte-print * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
+}
