@@ -448,10 +448,19 @@ function InfoRow({ k, v }) {
 // soloExtras (fichas de unidad): "Cómo llegar" y "Abrir guía digital" ya salen como
 // botones (Google Maps / Guía huésped) arriba de la ficha, así que acá solo se
 // muestra lo adicional (nota propia, concierge, reseña, reserva directa).
-function GuiaDigitalCard({ guia, soloExtras = false }) {
-  const notaEtiqueta = /^\s*gu[ií]a digital de esta unidad\.?\s*$/i.test(guia.nota || "");
+// En modo soloExtras los links "Cómo llegar" y "Abrir guía digital" no se repiten: ya están
+// como botones en cada unidad. Solo quedan la nota (si dice algo útil) y los links extra.
+function guiaExtras(guia, soloExtras) {
+  // Notas que solo describen la guía ("Guía digital de esta unidad.", "Guía digital que recibe el
+  // huésped al llegar (...)") no aportan nada una vez que el botón de la guía está arriba.
+  const notaEtiqueta = /^\s*gu[ií]a digital (de esta unidad|que recibe el hu[eé]sped)/i.test(guia.nota || "");
   const nota = soloExtras && notaEtiqueta ? "" : guia.nota;
-  if (soloExtras && !(nota || guia.whatsappConcierge || guia.linkReview || guia.linkReservaDirecta)) return null;
+  return { nota, hay: !!(nota || guia.whatsappConcierge || guia.linkReview || guia.linkReservaDirecta) };
+}
+
+function GuiaDigitalCard({ guia, soloExtras = false }) {
+  const { nota, hay } = guiaExtras(guia, soloExtras);
+  if (soloExtras && !hay) return null;
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
       {nota && <p className="text-sm text-slate-600 mb-1">{nota}</p>}
@@ -905,10 +914,10 @@ function PropertyView({ property }) {
         </div>
       )}
 
-      {property.guiaDigital && (
+      {property.guiaDigital && guiaExtras(property.guiaDigital, true).hay && (
         <div className="space-y-2">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Guía digital del huésped</p>
-          <GuiaDigitalCard guia={property.guiaDigital} />
+          <GuiaDigitalCard guia={property.guiaDigital} soloExtras />
         </div>
       )}
 
