@@ -788,21 +788,29 @@ function PropertyView({ property }) {
       )}
 
       {property.units && property.units.length > 1 && (
-        <nav aria-label="Ir a una unidad" className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide mr-1">Ir a la unidad</span>
-          {property.units.map((u) => (
-            <button
-              key={u.id}
-              type="button"
-              onClick={() => {
-                const el = document.getElementById(`unidad-${u.id}`);
-                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-              className="rounded-full bg-blue-50 px-3.5 py-1.5 text-sm font-semibold text-blue-900"
-            >
-              {u.name}{u.num ? ` · ${u.num}` : ""}
-            </button>
-          ))}
+        <nav aria-label="Ir a una unidad" className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2.5 px-0.5">Ir a la unidad</p>
+          <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(6.1rem, 1fr))" }}>
+            {property.units.map((u) => {
+              const nombre = String(u.name || "").replace(/\s+/g, " ").trim();
+              const num = u.num ? String(u.num) : "";
+              const mostrarNum = num && !nombre.toLowerCase().includes(num.toLowerCase());
+              return (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById(`unidad-${u.id}`);
+                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  className="flex min-h-[3rem] flex-col items-center justify-center rounded-xl bg-blue-50 px-2 py-2 text-center text-blue-900 transition-colors hover:bg-blue-100"
+                >
+                  <span className="text-sm font-semibold leading-tight">{nombre}</span>
+                  {mostrarNum && <span className="mt-0.5 text-[11px] font-medium leading-none opacity-70">{num}</span>}
+                </button>
+              );
+            })}
+          </div>
         </nav>
       )}
 
