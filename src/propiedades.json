@@ -6109,7 +6109,9 @@
         ]
       ],
       "publicInfo": {
-        "rules": [],
+        "rules": [
+          "Reglas de la casa (según el anuncio de Airbnb)\n· Hasta 6 huéspedes.\n· No se admiten mascotas.\n· Prohibido fumar, incluido el vapeo y los cigarrillos electrónicos.\n· Está prohibido hacer fiestas o eventos.\n· Por favor, respetá las normas del condominio."
+        ],
         "nearby": [],
         "amenities": [
           "Cocina equipada",
