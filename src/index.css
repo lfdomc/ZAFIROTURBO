@@ -236,3 +236,7 @@ a.underline:hover { background-size: 100% 1.5px; }
   body.imprimiendo-reporte .no-imprimir { display: none !important; }
   body.imprimiendo-reporte #sofia-reporte-print * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
 }
+
+
+/* Secciones de Admin: cada ficha lleva el tono de azul de su sección. */
+.seccion-admin > .rounded-2xl.border { border-left: 4px solid var(--tono) !important; }

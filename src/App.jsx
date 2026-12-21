@@ -1794,6 +1794,29 @@ function CuadroFaltantes({ avisos }) {
   );
 }
 
+// Secciones del formulario de Admin: agrupan por tipo de información y cada
+// una lleva su propio tono de azul (borde de la sección y de sus fichas).
+function SeccionAdmin({ tono, titulo, descripcion, children }) {
+  return (
+    <section className="seccion-admin space-y-3 rounded-3xl p-3" style={{ "--tono": tono, background: `${tono}14`, border: `1px solid ${tono}55` }}>
+      <div className="px-1 pt-1">
+        <p className="text-sm font-bold" style={{ color: tono }}>{titulo}</p>
+        {descripcion && <p className="text-[11px] text-slate-400 mt-0.5">{descripcion}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function GrupoUnidad({ tono, titulo, children }) {
+  return (
+    <div className="space-y-3 pt-3 border-t border-slate-100 pl-3" style={{ borderLeft: `3px solid ${tono}` }}>
+      <p className="text-xs font-bold uppercase tracking-wide" style={{ color: tono }}>{titulo}</p>
+      {children}
+    </div>
+  );
+}
+
 function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] }) {
   const set = (campo, v) => onChange({ ...unidad, [campo]: v });
   const setListing = (campo, v) => onChange({ ...unidad, listing: { ...(unidad.listing || {}), [campo]: v } });
@@ -1817,6 +1840,7 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] 
         </ul>
       )}
 
+      <GrupoUnidad tono="#3b82f6" titulo="Datos y acceso">
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="text-xs text-slate-500">Número / identificador
           <input value={unidad.num || ""} onChange={(e) => set("num", e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
@@ -1838,6 +1862,98 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] 
         </label>
       </div>
 
+      <details className="pt-2 border-t border-slate-100">
+        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">WiFi y otros datos</summary>
+        <div className="mt-2"><PairListEditor pares={unidad.extra || []} onChange={(v) => set("extra", v)} placeholderA="ej. WiFi" placeholderB="ej. red / contraseña" /></div>
+      </details>
+
+      <details className="pt-2 border-t border-slate-100">
+        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Habitaciones</summary>
+        <div className="mt-2"><StringListEditor items={unidad.rooms || []} onChange={(v) => set("rooms", v)} placeholder="ej. Habitación 1: cama king" /></div>
+      </details>
+
+      </GrupoUnidad>
+      <GrupoUnidad tono="#0ea5e9" titulo="Enlaces y guía">
+      <details open className="pt-2 border-t border-slate-100">
+        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Enlaces de la unidad (botones)</summary>
+        <div className="mt-2 grid gap-2">
+          {[
+            ["Link de Airbnb", unidad.listing?.airbnbUrl, (v) => setListing("airbnbUrl", v)],
+            ["Link de Zafiro PM", unidad.listing?.url, (v) => setListing("url", v)],
+            ["Link de la Guía Huésped Zafiro", unidad.guiaDigital?.url, (v) => setGuia("url", v)],
+            ["Link de Google Maps", unidad.enlaces?.googleMaps, (v) => setEnlace("googleMaps", v)],
+            ["Link de Waze", unidad.enlaces?.waze, (v) => setEnlace("waze", v)],
+            ["Link de Localbird", unidad.enlaces?.localbird, (v) => setEnlace("localbird", v)],
+          ].map(([etiqueta, valor, guardar]) => (
+            <label key={etiqueta} className="block text-xs text-slate-500">
+              {etiqueta}
+              <input value={valor || ""} onChange={(e) => guardar(e.target.value)} placeholder="https://..."
+                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+            </label>
+          ))}
+        </div>
+      </details>
+
+      <details className="pt-2 border-t border-slate-100">
+        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Guía Huésped Zafiro: cómo llegar y nota</summary>
+        <div className="mt-2 space-y-1.5">
+          <input value={unidad.guiaDigital?.comoLlegar || ""} onChange={(e) => setGuia("comoLlegar", e.target.value)} placeholder="Cómo llegar"
+            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <textarea value={unidad.guiaDigital?.nota || ""} onChange={(e) => setGuia("nota", e.target.value)} placeholder="Nota sobre esta guía" rows={2}
+            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+        </div>
+      </details>
+
+      </GrupoUnidad>
+      <GrupoUnidad tono="#06b6d4" titulo="Anuncio público">
+      <details className="pt-2 border-t border-slate-100">
+        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Ficha pública (listing)</summary>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <input value={unidad.listing?.title || ""} onChange={(e) => setListing("title", e.target.value)} placeholder="Título del listing"
+            className="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <input value={unidad.listing?.guests ?? ""} onChange={(e) => setListing("guests", e.target.value)} placeholder="Huéspedes"
+            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <input value={unidad.listing?.bedrooms ?? ""} onChange={(e) => setListing("bedrooms", e.target.value)} placeholder="Habitaciones"
+            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <input value={unidad.listing?.beds ?? ""} onChange={(e) => setListing("beds", e.target.value)} placeholder="Camas"
+            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <input value={unidad.listing?.bathrooms ?? ""} onChange={(e) => setListing("bathrooms", e.target.value)} placeholder="Baños"
+            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <textarea value={unidad.listing?.description || ""} onChange={(e) => setListing("description", e.target.value)} placeholder="Descripción" rows={3}
+            className="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <div className="sm:col-span-2">
+            <p className="text-xs text-slate-500 mb-1">Fotos (URLs)</p>
+            <StringListEditor items={unidad.listing?.images || []} onChange={(v) => setListing("images", v)} placeholder="https://..." />
+          </div>
+        </div>
+      </details>
+
+      <label className="block text-xs text-slate-500 pt-2 border-t border-slate-100">
+        Destacados de marketing de esta unidad (Sofía los usa para sonar más cálida y vender la unidad)
+        <textarea
+          value={unidad.destacadosMarketing || ""}
+          onChange={(e) => set("destacadosMarketing", e.target.value)}
+          placeholder="ej. Vista despejada a la ciudad desde el piso 14, a pasos del Parque Francia y de los mejores restaurantes de Barrio Escalante."
+          rows={3}
+          className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+        />
+        <p className="text-[11px] text-slate-400 mt-1">
+          Solo datos reales (vista, ambiente, cercanías, acabados) — Sofía nunca inventa lo que no esté acá.
+        </p>
+      </label>
+
+      </GrupoUnidad>
+      <GrupoUnidad tono="#a5b4fc" titulo="Mensajes y conocimiento de Sofía">
+      <details className="pt-2 border-t border-slate-100">
+        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Mensajes de check-in de esta unidad</summary>
+        <div className="mt-2"><MessageListEditor items={unidad.checkin || []} onChange={(v) => set("checkin", v)} /></div>
+      </details>
+
+      <InventarioEditor value={unidad.inventario} onChange={(v) => set("inventario", v)} />
+      <VaciosResueltosEditor value={unidad.vaciosResueltos} onChange={(v) => set("vaciosResueltos", v)} titulo="Preguntas de huéspedes ya resueltas de esta unidad (Sofía las usa para responder)" />
+
+      </GrupoUnidad>
+      <GrupoUnidad tono="#94a3b8" titulo="Interno">
       <div className="space-y-2 pt-2 border-t border-slate-100">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Chats de Telegram para reportes automáticos</p>
         <p className="text-[11px] text-slate-400">
@@ -1877,96 +1993,13 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] 
         </div>
       )}
 
-      <details open className="pt-2 border-t border-slate-100">
-        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Enlaces de la unidad (botones)</summary>
-        <div className="mt-2 grid gap-2">
-          {[
-            ["Link de Airbnb", unidad.listing?.airbnbUrl, (v) => setListing("airbnbUrl", v)],
-            ["Link de Zafiro PM", unidad.listing?.url, (v) => setListing("url", v)],
-            ["Link de Google Maps", unidad.enlaces?.googleMaps, (v) => setEnlace("googleMaps", v)],
-            ["Link de Waze", unidad.enlaces?.waze, (v) => setEnlace("waze", v)],
-            ["Link de Localbird", unidad.enlaces?.localbird, (v) => setEnlace("localbird", v)],
-          ].map(([etiqueta, valor, guardar]) => (
-            <label key={etiqueta} className="block text-xs text-slate-500">
-              {etiqueta}
-              <input value={valor || ""} onChange={(e) => guardar(e.target.value)} placeholder="https://..."
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-            </label>
-          ))}
-        </div>
-      </details>
-
-      <details className="pt-2 border-t border-slate-100">
-        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">WiFi y otros datos</summary>
-        <div className="mt-2"><PairListEditor pares={unidad.extra || []} onChange={(v) => set("extra", v)} placeholderA="ej. WiFi" placeholderB="ej. red / contraseña" /></div>
-      </details>
-
-      <details className="pt-2 border-t border-slate-100">
-        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Habitaciones</summary>
-        <div className="mt-2"><StringListEditor items={unidad.rooms || []} onChange={(v) => set("rooms", v)} placeholder="ej. Habitación 1: cama king" /></div>
-      </details>
-
-      <details className="pt-2 border-t border-slate-100">
-        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Mensajes de check-in de esta unidad</summary>
-        <div className="mt-2"><MessageListEditor items={unidad.checkin || []} onChange={(v) => set("checkin", v)} /></div>
-      </details>
-
-      <details className="pt-2 border-t border-slate-100">
-        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Ficha pública (listing)</summary>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          <input value={unidad.listing?.title || ""} onChange={(e) => setListing("title", e.target.value)} placeholder="Título del listing"
-            className="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <input value={unidad.listing?.guests ?? ""} onChange={(e) => setListing("guests", e.target.value)} placeholder="Huéspedes"
-            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <input value={unidad.listing?.bedrooms ?? ""} onChange={(e) => setListing("bedrooms", e.target.value)} placeholder="Habitaciones"
-            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <input value={unidad.listing?.beds ?? ""} onChange={(e) => setListing("beds", e.target.value)} placeholder="Camas"
-            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <input value={unidad.listing?.bathrooms ?? ""} onChange={(e) => setListing("bathrooms", e.target.value)} placeholder="Baños"
-            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <textarea value={unidad.listing?.description || ""} onChange={(e) => setListing("description", e.target.value)} placeholder="Descripción" rows={3}
-            className="sm:col-span-2 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <div className="sm:col-span-2">
-            <p className="text-xs text-slate-500 mb-1">Fotos (URLs)</p>
-            <StringListEditor items={unidad.listing?.images || []} onChange={(v) => setListing("images", v)} placeholder="https://..." />
-          </div>
-        </div>
-      </details>
-
-      <details className="pt-2 border-t border-slate-100">
-        <summary className="text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer">Guía digital de esta unidad</summary>
-        <div className="mt-2 space-y-1.5">
-          <input value={unidad.guiaDigital?.url || ""} onChange={(e) => setGuia("url", e.target.value)} placeholder="URL de la guía"
-            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <input value={unidad.guiaDigital?.comoLlegar || ""} onChange={(e) => setGuia("comoLlegar", e.target.value)} placeholder="Cómo llegar"
-            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-          <textarea value={unidad.guiaDigital?.nota || ""} onChange={(e) => setGuia("nota", e.target.value)} placeholder="Nota sobre esta guía" rows={2}
-            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
-        </div>
-      </details>
-
-      <label className="block text-xs text-slate-500 pt-2 border-t border-slate-100">
-        Destacados de marketing de esta unidad (Sofía los usa para sonar más cálida y vender la unidad)
-        <textarea
-          value={unidad.destacadosMarketing || ""}
-          onChange={(e) => set("destacadosMarketing", e.target.value)}
-          placeholder="ej. Vista despejada a la ciudad desde el piso 14, a pasos del Parque Francia y de los mejores restaurantes de Barrio Escalante."
-          rows={3}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
-        />
-        <p className="text-[11px] text-slate-400 mt-1">
-          Solo datos reales (vista, ambiente, cercanías, acabados) — Sofía nunca inventa lo que no esté acá.
-        </p>
-      </label>
-
-      <InventarioEditor value={unidad.inventario} onChange={(v) => set("inventario", v)} />
-      <VaciosResueltosEditor value={unidad.vaciosResueltos} onChange={(v) => set("vaciosResueltos", v)} titulo="Preguntas de huéspedes ya resueltas de esta unidad (Sofía las usa para responder)" />
-
       <label className="block text-xs text-slate-500 pt-2 border-t border-slate-100">
         Nota interna de esta unidad (nunca se le muestra al huésped)
         <textarea value={unidad.note || ""} onChange={(e) => set("note", e.target.value)} rows={2}
           className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
       </label>
+
+      </GrupoUnidad>
     </div>
   );
 }
@@ -2115,6 +2148,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
   return (
     <div className="space-y-4">
       <CuadroFaltantes avisos={faltantes} />
+      <SeccionAdmin tono="#3b82f6" titulo="1 · Datos de la propiedad" descripcion="Identificación y ubicación general.">
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Datos básicos</p>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -2146,18 +2180,8 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
-        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Mensaje de mercadeo (consultas antes de reservar)</p>
-        <p className="text-xs text-slate-500">Texto genérico de la propiedad, sin cuartos ni capacidades (varían por unidad). Cuando el mensaje de Telegram incluye la palabra "mercadeo", Sofía responde la pregunta y agrega este texto como extra al final.</p>
-        <textarea value={form.mercadeo} onChange={(e) => set("mercadeo", e.target.value)}
-          rows={10} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-      </div>
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-4">
-        <VaciosResueltosEditor value={form.vaciosResueltos} onChange={(v) => set("vaciosResueltos", v)}
-          titulo="Preguntas resueltas de toda la propiedad (las de una unidad se editan en la unidad)" />
-      </div>
-
+      </SeccionAdmin>
+      <SeccionAdmin tono="#0ea5e9" titulo="2 · Llegada, acceso y reglas" descripcion="Lo que el huésped necesita para entrar y convivir.">
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Requisitos de check-in</p>
         <textarea value={form.requisitosCheckIn.resumen} onChange={(e) => set("requisitosCheckIn", { ...form.requisitosCheckIn, resumen: e.target.value })}
@@ -2182,60 +2206,60 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
         <StringListEditor items={form.rules} onChange={(v) => set("rules", v)} placeholder="Regla" />
       </div>
 
-      {!esNueva && form.camposPersonalizados.link_guia_publica && (
-        <RevisarGuiaPanel propertyId={form.id} adminKey={adminKey} urlGuia={form.camposPersonalizados.link_guia_publica} />
-      )}
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Chats de Telegram para reportes automáticos</p>
-        <p className="text-[11px] text-slate-400 -mt-2">
-          Se usa como respaldo cuando una unidad puntual no tiene su propio chat configurado. Si queda vacío,
-          ese tipo de reporte sigue el camino normal por WhatsApp.
-        </p>
-        {[
-          ["telegram_chat_mantenimiento", "Mantenimiento"],
-          ["telegram_chat_limpieza", "Limpieza"],
-          ["telegram_chat_administrativo", "Administrativo"],
-        ].map(([clave, etiqueta]) => (
-          <label key={clave} className="block text-xs text-slate-500">
-            {etiqueta}
-            <input
-              value={form.camposPersonalizados[clave] || ""}
-              onChange={(e) => set("camposPersonalizados", { ...form.camposPersonalizados, [clave]: e.target.value })}
-              placeholder="ej. -1001234567890"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </label>
-        ))}
-      </div>
-
-      {camposPropiedad.length > 0 && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Campos personalizados</p>
-          {camposPropiedad.map((c) => (
-            <label key={c.id} className="block text-xs text-slate-500">
-              {c.etiqueta}
-              <input
-                value={form.camposPersonalizados[c.id] || ""}
-                onChange={(e) => set("camposPersonalizados", { ...form.camposPersonalizados, [c.id]: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
-            </label>
-          ))}
-        </div>
-      )}
-
+      </SeccionAdmin>
+      <SeccionAdmin tono="#6366f1" titulo="3 · Unidades" descripcion="Cada casa o apartamento real, con su acceso, enlaces, anuncio y mensajes.">
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Unidades (casas / apartamentos)</p>
         <p className="text-xs text-slate-400">Cada unidad es una casa o apartamento real dentro de esta propiedad/condominio.</p>
         <UnitsEditor unidades={units} onChange={setUnits} camposUnidad={camposUnidad} avisos={faltantes} />
       </div>
 
+      </SeccionAdmin>
+      <SeccionAdmin tono="#06b6d4" titulo="4 · Mensajes a huéspedes" descripcion="Textos que se envían a los huéspedes.">
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Mensajes de la propiedad</p>
         <p className="text-xs text-slate-400">Bienvenida, check-out, y otros mensajes generales de toda la propiedad (no de una unidad puntual).</p>
         <MessageListEditor items={messages} onChange={setMessages} />
       </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Plantilla de correo a recepción (interno)</p>
+        <input value={correoTemplate.title || ""} onChange={(e) => setCorreoField("title", e.target.value)} placeholder="Asunto"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <textarea value={correoTemplate.body || ""} onChange={(e) => setCorreoField("body", e.target.value)} placeholder="Cuerpo del correo" rows={4}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      </SeccionAdmin>
+      <SeccionAdmin tono="#a5b4fc" titulo="5 · Sofía (asistente)" descripcion="Lo que Sofía usa para responder y vender.">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Mensaje de mercadeo (consultas antes de reservar)</p>
+        <p className="text-xs text-slate-500">Texto genérico de la propiedad, sin cuartos ni capacidades (varían por unidad). Cuando el mensaje de Telegram incluye la palabra "mercadeo", Sofía responde la pregunta y agrega este texto como extra al final.</p>
+        <textarea value={form.mercadeo} onChange={(e) => set("mercadeo", e.target.value)}
+          rows={10} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <VaciosResueltosEditor value={form.vaciosResueltos} onChange={(v) => set("vaciosResueltos", v)}
+          titulo="Preguntas resueltas de toda la propiedad (las de una unidad se editan en la unidad)" />
+      </div>
+
+      </SeccionAdmin>
+      <SeccionAdmin tono="#7dd3fc" titulo="6 · Guías y contenido público" descripcion="Guía Huésped Zafiro, ficha pública y experiencias.">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Guía digital de la propiedad</p>
+        <p className="text-xs text-slate-400">Solo si aplica a toda la propiedad y no a una unidad puntual (esas se cargan dentro de cada unidad).</p>
+        <input value={guiaDigitalProp.url || ""} onChange={(e) => setGuiaPropField("url", e.target.value)} placeholder="URL de la guía"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <input value={guiaDigitalProp.comoLlegar || ""} onChange={(e) => setGuiaPropField("comoLlegar", e.target.value)} placeholder="Cómo llegar"
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <textarea value={guiaDigitalProp.nota || ""} onChange={(e) => setGuiaPropField("nota", e.target.value)} placeholder="Nota" rows={2}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      {!esNueva && form.camposPersonalizados.link_guia_publica && (
+        <RevisarGuiaPanel propertyId={form.id} adminKey={adminKey} urlGuia={form.camposPersonalizados.link_guia_publica} />
+      )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Ficha pública</p>
@@ -2277,24 +2301,46 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
-        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Guía digital de la propiedad</p>
-        <p className="text-xs text-slate-400">Solo si aplica a toda la propiedad y no a una unidad puntual (esas se cargan dentro de cada unidad).</p>
-        <input value={guiaDigitalProp.url || ""} onChange={(e) => setGuiaPropField("url", e.target.value)} placeholder="URL de la guía"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <input value={guiaDigitalProp.comoLlegar || ""} onChange={(e) => setGuiaPropField("comoLlegar", e.target.value)} placeholder="Cómo llegar"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <textarea value={guiaDigitalProp.nota || ""} onChange={(e) => setGuiaPropField("nota", e.target.value)} placeholder="Nota" rows={2}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </SeccionAdmin>
+      <SeccionAdmin tono="#94a3b8" titulo="7 · Interno" descripcion="Chats de reportes, campos personalizados y notas. Nunca se muestran al huésped.">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Chats de Telegram para reportes automáticos</p>
+        <p className="text-[11px] text-slate-400 -mt-2">
+          Se usa como respaldo cuando una unidad puntual no tiene su propio chat configurado. Si queda vacío,
+          ese tipo de reporte sigue el camino normal por WhatsApp.
+        </p>
+        {[
+          ["telegram_chat_mantenimiento", "Mantenimiento"],
+          ["telegram_chat_limpieza", "Limpieza"],
+          ["telegram_chat_administrativo", "Administrativo"],
+        ].map(([clave, etiqueta]) => (
+          <label key={clave} className="block text-xs text-slate-500">
+            {etiqueta}
+            <input
+              value={form.camposPersonalizados[clave] || ""}
+              onChange={(e) => set("camposPersonalizados", { ...form.camposPersonalizados, [clave]: e.target.value })}
+              placeholder="ej. -1001234567890"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+        ))}
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
-        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Plantilla de correo a recepción (interno)</p>
-        <input value={correoTemplate.title || ""} onChange={(e) => setCorreoField("title", e.target.value)} placeholder="Asunto"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <textarea value={correoTemplate.body || ""} onChange={(e) => setCorreoField("body", e.target.value)} placeholder="Cuerpo del correo" rows={4}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-      </div>
+      {camposPropiedad.length > 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Campos personalizados</p>
+          {camposPropiedad.map((c) => (
+            <label key={c.id} className="block text-xs text-slate-500">
+              {c.etiqueta}
+              <input
+                value={form.camposPersonalizados[c.id] || ""}
+                onChange={(e) => set("camposPersonalizados", { ...form.camposPersonalizados, [c.id]: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              />
+            </label>
+          ))}
+        </div>
+      )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Nota interna de la propiedad</p>
@@ -2303,6 +2349,8 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
       </div>
 
+
+      </SeccionAdmin>
       {(jsonError || error) && (
         <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{jsonError || error}</p>
       )}
