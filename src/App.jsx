@@ -4167,56 +4167,6 @@ export default function App() {
           {menuOpen && (
             <div className="px-4 sm:px-6 lg:px-8 pb-3 max-h-[60vh] overflow-y-auto sofia-menu-desplegable">
               <div className="flex flex-col gap-1 border-t border-slate-100 pt-2">
-                <button
-                  onClick={() => goToProperty("home")}
-                  style={{ animationDelay: "0ms" }}
-                  className={`sofia-menu-item text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
-                    selected === "home" ? "bg-blue-900 text-white" : "text-slate-600 active:bg-slate-100"
-                  }`}
-                >
-                  <Home size={14} />
-                  Inicio
-                </button>
-                <button
-                  onClick={() => goToProperty("mapa")}
-                  style={{ animationDelay: "30ms" }}
-                  className={`sofia-menu-item text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
-                    selected === "mapa" ? "bg-blue-900 text-white" : "text-slate-600 active:bg-slate-100"
-                  }`}
-                >
-                  <MapPin size={14} />
-                  Mapa
-                </button>
-                <button
-                  onClick={() => goToProperty("dashboard")}
-                  style={{ animationDelay: "60ms" }}
-                  className={`sofia-menu-item text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
-                    selected === "dashboard" ? "bg-blue-900 text-white" : "text-slate-600 active:bg-slate-100"
-                  }`}
-                >
-                  <LayoutDashboard size={14} />
-                  Dashboard
-                </button>
-                <button
-                  onClick={() => goToProperty("admin")}
-                  style={{ animationDelay: "90ms" }}
-                  className={`sofia-menu-item text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
-                    selected === "admin" ? "bg-blue-900 text-white" : "text-slate-600 active:bg-slate-100"
-                  }`}
-                >
-                  <Settings size={14} />
-                  Admin
-                </button>
-                <button
-                  onClick={() => goToProperty("correcciones")}
-                  style={{ animationDelay: "105ms" }}
-                  className={`sofia-menu-item text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
-                    selected === "correcciones" ? "bg-blue-900 text-white" : "text-slate-600 active:bg-slate-100"
-                  }`}
-                >
-                  <Wand2 size={14} />
-                  Correcciones
-                </button>
                 {["sanjose", "jaco", "guanacaste"].map((groupId, gi) => {
                   const items = navItems.filter((i) => i.group === groupId);
                   if (items.length === 0) return null;
@@ -4244,6 +4194,28 @@ export default function App() {
                     </div>
                   );
                 })}
+                {/* Accesos administrativos: debajo de las propiedades (lo que más se busca), en fila horizontal */}
+                <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                  {[
+                    { id: "home", label: "Inicio", Icono: Home },
+                    { id: "mapa", label: "Mapa", Icono: MapPin },
+                    { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard },
+                    { id: "admin", label: "Admin", Icono: Settings },
+                    { id: "correcciones", label: "Correcciones", Icono: Wand2 },
+                  ].map(({ id, label, Icono }, k) => (
+                    <button
+                      key={id}
+                      onClick={() => goToProperty(id)}
+                      style={{ animationDelay: `${200 + k * 20}ms` }}
+                      className={`sofia-menu-item px-3 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-1.5 ${
+                        selected === id ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600 active:bg-slate-200"
+                      }`}
+                    >
+                      <Icono size={14} />
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           )}
