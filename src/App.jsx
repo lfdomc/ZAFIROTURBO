@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect, useContext, createContext } from "
 import { createPortal } from "react-dom";
 import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck, BookOpen } from "lucide-react";
 import DATA from "./propiedades.json";
-import AUDITORIA from "./auditoriaAirbnb.json";
+import REFERENCIA from "./referenciaExterna.json";
 import MapaView, { MiniMapa } from "./MapaView.jsx";
 import logoSofia from "./assets/logo-sofia.png";
 
@@ -3154,35 +3154,203 @@ function InformeCorreccionesPanel({ adminKey }) {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Revisión de anuncios: cruza la app Sofía (datos EN VIVO desde el bot) con lo
+// que dicen el anuncio de Airbnb y la guía de huéspedes. Lo de Airbnb y la guía
+// es una lectura guardada en referenciaExterna.json (fecha en el propio
+// archivo); lo de la app se vuelve a traer con el botón "Actualizar", así un
+// cambio hecho en Admin deja de aparecer como inconsistencia sin esperar deploy.
+// ---------------------------------------------------------------------------
 const NIVEL_REVISION = {
-  diferencia: { texto: "Diferencia", clase: "bg-red-100 text-red-700" },
-  faltante: { texto: "Falta en la hoja", clase: "bg-amber-100 text-amber-700" },
-  corregido: { texto: "Ya completado", clase: "bg-emerald-100 text-emerald-700" },
-  guia: { texto: "Guía de huéspedes", clase: "bg-violet-100 text-violet-700" },
-  info: { texto: "Nota", clase: "bg-slate-100 text-slate-600" },
+  diferencia: { texto: "Diferencia", clase: "bg-red-100" },
+  faltante: { texto: "Falta", clase: "bg-amber-100" },
+  guia: { texto: "Guía de huéspedes", clase: "bg-violet-100" },
+  info: { texto: "Nota", clase: "bg-slate-100" },
 };
 
-// Resultado de comparar cada anuncio de Airbnb contra la hoja (no se
-// sobrescribe nada solo: cada diferencia se decide a mano). Los datos salen de
-// src/auditoriaAirbnb.json; se vuelve a generar cuando se hace una nueva revisión.
+function _rNorm(s) { return String(s ?? "").toLowerCase().replace(/\s+/g, ""); }
+function _rHora(txt) {
+  const m = String(txt || "").toLowerCase().match(/(\d{1,2})(?::\d\d)?\s*(a\.?\s?m|p\.?\s?m)/);
+  if (!m) return null;
+  let h = +m[1];
+  const pm = m[2].startsWith("p");
+  if (pm && h < 12) h += 12;
+  if (!pm && h === 12) h = 0;
+  return h;
+}
+function _rDistM(a, b) {
+  const R = 6371000, rad = (x) => (x * Math.PI) / 180;
+  const x = rad(b[1] - a[1]) * Math.cos(rad((a[0] + b[0]) / 2));
+  const y = rad(b[0] - a[0]);
+  return R * Math.hypot(x, y);
+}
+function _rMascotasHoja(prop) {
+  const clasif = (t, exigirPalabra) => {
+    const s = String(t || "").toLowerCase();
+    if (exigirPalabra && !s.includes("mascota")) return null;
+    if (/solo de servicio|solo mascotas de servicio/.test(s)) return "servicio";
+    if (/no se (permiten|admiten|aceptan)|no permitidas|mascotas no|no mascotas|sin mascotas/.test(s)) return "no";
+    if (/se aceptan|bienvenidas|permitidas|aprobaci|discreci|se permiten|se admiten/.test(s)) return "si";
+    return null;
+  };
+  const qi = (prop.quickInfo || []).find((p) => Array.isArray(p) && String(p[0]).toLowerCase().includes("mascota"));
+  if (qi) { const r = clasif(qi[1], false); if (r) return r; }
+  for (const t of [...((prop.publicInfo || {}).rules || []), ...(prop.rules || [])]) {
+    const r = clasif(t, true);
+    if (r) return r;
+  }
+  return null;
+}
+
+function compararFuentes(prop) {
+  const mapa = new Map(); // clave -> { nivel, texto, unidades:Set }
+  const unidades = prop.units || [];
+  const add = (nivel, texto, unidadLabel) => {
+    const k = nivel + "|" + texto;
+    if (!mapa.has(k)) mapa.set(k, { nivel, texto, unidades: new Set() });
+    if (unidadLabel) mapa.get(k).unidades.add(unidadLabel);
+  };
+  const quick = prop.quickInfo || [];
+  const qv = (...pal) => { const f = quick.find((p) => Array.isArray(p) && pal.every((w) => String(p[0]).toLowerCase().includes(w))); return f ? f[1] : ""; };
+  const hojaIn = _rHora(qv("check", "in")), hojaOut = _rHora(qv("check", "out"));
+  const mascotasHoja = _rMascotasHoja(prop);
+  const num = (v) => (v === null || v === undefined || v === "" ? null : Number(v));
+  const hh = (h) => `${h}:00`;
+
+  unidades.forEach((u) => {
+    const etiqueta = u.name || u.num || u.id;
+    const l = u.listing || {};
+    const ref = (REFERENCIA.unidades || {})[u.id] || {};
+    const ab = ref.airbnb, gu = ref.guia;
+
+    if (!l.airbnbUrl) add("faltante", "Sin link de Airbnb en la hoja: no se pudo revisar.", etiqueta);
+    if (!(((u.guiaDigital || {}).url) || ((prop.guiaDigital || {}).url))) add("faltante", "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe su guía automática.", etiqueta);
+
+    if (ab) {
+      const cmp = (nombre, hoja, air) => {
+        if (air === null || air === undefined) return;
+        const h = num(hoja);
+        if (h === null) add("faltante", `${nombre}: la hoja está vacía; Airbnb dice ${air}.`, etiqueta);
+        else if (h !== Number(air)) add("diferencia", `${nombre}: la hoja dice ${h}, Airbnb dice ${air}.`, etiqueta);
+      };
+      cmp("Capacidad", l.guests ?? u.pax, ab.capacidad);
+      cmp("Habitaciones", l.bedrooms, ab.habitaciones);
+      cmp("Camas", l.beds, ab.camas);
+      cmp("Baños", l.bathrooms, ab.banos);
+      if (ab.checkout && hojaOut !== null && ab.checkout !== hojaOut) add("diferencia", `Check-out: la hoja dice ${hh(hojaOut)}, Airbnb dice ${hh(ab.checkout)}.`, etiqueta);
+      const nImg = (l.images || []).length;
+      if (nImg < 5 && ab.fotos >= 5) add("faltante", `Solo tiene ${nImg} foto${nImg === 1 ? "" : "s"} en la hoja; el anuncio de Airbnb tiene más.`, etiqueta);
+      if (mascotasHoja === null) add("faltante", `Mascotas: la hoja no lo dice. Airbnb: ${ab.mascotas ? "se admiten" : "NO se admiten"}.`, etiqueta);
+      else if (ab.mascotas && (mascotasHoja === "no" || mascotasHoja === "servicio")) add("diferencia", `Mascotas: la hoja dice ${mascotasHoja === "servicio" ? "solo de servicio" : "que no"}, pero Airbnb dice que se admiten.`, etiqueta);
+      else if (!ab.mascotas && mascotasHoja === "si") add("diferencia", "Mascotas: la hoja dice que sí se aceptan, pero Airbnb dice que NO.", etiqueta);
+    }
+
+    if (gu) {
+      if (gu.checkout && hojaOut !== null && gu.checkout !== hojaOut) add("guia", `Check-out: la hoja dice ${hh(hojaOut)}, la guía dice ${hh(gu.checkout)}.`, etiqueta);
+      if (gu.checkin && hojaIn !== null && gu.checkin !== hojaIn) add("guia", `Check-in: la hoja dice ${hh(hojaIn)}, la guía dice ${hh(gu.checkin)}.`, etiqueta);
+      const extra = u.extra || [];
+      const wifiHoja = extra.filter((p) => Array.isArray(p) && /wifi|wi-fi|internet/i.test(String(p[0]))).map((p) => p[1]).join(" ");
+      if (gu.red && !_rNorm(wifiHoja).includes(_rNorm(gu.red))) add("guia", `WiFi: la guía muestra la red "${gu.red}" y la hoja dice "${wifiHoja || "nada"}".`, etiqueta);
+      if (gu.clave && !_rNorm(wifiHoja).includes(_rNorm(gu.clave))) add("guia", `WiFi: la clave de la guía ("${gu.clave}") no coincide con la hoja.`, etiqueta);
+      if (gu.codigo) {
+        const codHoja = _rNorm([u.accessCode, ...extra.filter((p) => Array.isArray(p) && /codigo|código|llave|keypad|touch|acceso|lock|caja/i.test(String(p[0]))).map((p) => p[1])].join(" "));
+        if (!codHoja.includes(_rNorm(gu.codigo))) add("diferencia", `Código de acceso: la guía dice ${gu.codigo} y la hoja dice otro (${String(u.accessCode || "sin código").slice(0, 70)}). Revisar urgente: es lo que recibe el huésped.`, etiqueta);
+      }
+      if (gu.mascotas !== null && gu.mascotas !== undefined && mascotasHoja !== null) {
+        const hojaSi = mascotasHoja === "si";
+        if (gu.mascotas !== hojaSi) add("guia", `Mascotas: la guía dice que ${gu.mascotas ? "sí se permiten" : "no se permiten"}, la hoja dice ${mascotasHoja === "servicio" ? "solo de servicio" : hojaSi ? "que sí" : "que no"}.`, etiqueta);
+      }
+      const w = String(((u.enlaces || {}).waze) || "").match(/ll=([-\d.]+),([-\d.]+)/);
+      if (gu.coords && w) {
+        const g = gu.coords.split(",").map(Number);
+        const d = _rDistM(g, [Number(w[1]), Number(w[2])]);
+        if (d > 500) add("info", `Pin de ubicación: el de la guía queda a unos ${Math.round(d / 10) * 10} m del de la hoja. Confirmar cuál es el correcto.`, etiqueta);
+      }
+    }
+  });
+
+  const total = unidades.length;
+  const items = [...mapa.values()].map((it) => {
+    const n = it.unidades.size;
+    return { nivel: it.nivel, texto: it.texto, unidad: total > 1 && n === total ? "Todas las unidades" : [...it.unidades].join(", ") };
+  });
+  ((REFERENCIA.notas || {})[prop.id] || []).forEach((t) => items.push({ nivel: "info", unidad: "", texto: t }));
+  const orden = { diferencia: 0, guia: 1, faltante: 2, info: 3 };
+  return items.sort((a, b) => orden[a.nivel] - orden[b.nivel]);
+}
+
 function RevisionAnunciosView({ onOpenProperty }) {
+  const [adminKey, setAdminKey] = useAdminKey();
+  return (
+    <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
+      <RevisionAnunciosContenido adminKey={adminKey} onOpenProperty={onOpenProperty} />
+    </AdminKeyGate>
+  );
+}
+
+function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
   const [filtro, setFiltro] = useState("pendientes");
-  const props = AUDITORIA.propiedades;
-  const contar = (p, n) => p.items.filter((i) => i.nivel === n).length;
-  const conPendientes = props.filter((p) => contar(p, "diferencia") + contar(p, "faltante") + contar(p, "guia") > 0);
-  const visibles = filtro === "pendientes" ? conPendientes : props;
-  const totalDif = props.reduce((a, p) => a + contar(p, "diferencia"), 0);
-  const totalFalt = props.reduce((a, p) => a + contar(p, "faltante"), 0);
+  const [propiedades, setPropiedades] = useState(DATA.properties);
+  const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState("");
+  const [hora, setHora] = useState("");
+
+  const actualizar = async () => {
+    setCargando(true);
+    setError("");
+    try {
+      const datos = await adminFetch("/export/propiedades.json", adminKey);
+      if (!Array.isArray(datos.properties)) throw new Error("La respuesta del bot no trae propiedades.");
+      setPropiedades(datos.properties);
+      setHora(new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" }));
+    } catch (e) {
+      setError(`No se pudo traer lo último del bot (${e.message}). Se muestran los datos del último despliegue.`);
+    } finally {
+      setCargando(false);
+    }
+  };
+  useEffect(() => { actualizar(); }, [adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const resultados = useMemo(
+    () => propiedades.map((p) => ({ id: p.id, nombre: p.name, items: compararFuentes(p), unidades: p.units || [] })),
+    [propiedades]
+  );
+  const contar = (r, n) => r.items.filter((i) => i.nivel === n).length;
+  const conPendientes = resultados.filter((r) => contar(r, "diferencia") + contar(r, "faltante") + contar(r, "guia") > 0);
+  const visibles = filtro === "pendientes" ? conPendientes : resultados;
+  const totalDif = resultados.reduce((a, r) => a + contar(r, "diferencia"), 0);
+  const totalGuia = resultados.reduce((a, r) => a + contar(r, "guia"), 0);
+  const totalFalt = resultados.reduce((a, r) => a + contar(r, "faltante"), 0);
+  const todasUnidades = propiedades.flatMap((p) => (p.units || []).map((u) => ({ u, p })));
+  const sinGuia = todasUnidades.filter(({ u, p }) => !(((u.guiaDigital || {}).url) || ((p.guiaDigital || {}).url))).length;
+  const pill = { color: "#000" };
+
   return (
     <div className="space-y-4 pb-10">
       <div className="rounded-2xl border border-slate-200 bg-white p-4">
-        <p className="text-sm font-semibold text-slate-800">Revisión de anuncios: app Sofía · Airbnb · guía de huéspedes</p>
-        <p className="text-xs text-slate-400 mt-1">{AUDITORIA.fuente} Revisado el {AUDITORIA.fecha}.</p>
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-slate-800">Revisión de anuncios: app Sofía · Airbnb · guía de huéspedes</p>
+            <p className="text-xs text-slate-400 mt-1">
+              Lo de la app se trae en vivo del bot{hora ? ` (actualizado a las ${hora})` : ""}. Lo de Airbnb y la guía es la lectura del {REFERENCIA.fecha}: si cambia el anuncio o la guía, hay que volver a leerlos.
+            </p>
+          </div>
+          <button
+            onClick={actualizar}
+            disabled={cargando}
+            className="shrink-0 flex items-center gap-1.5 rounded-lg bg-blue-900 text-white text-sm font-medium px-3 py-2 disabled:opacity-50"
+          >
+            <RefreshCw size={14} className={cargando ? "animate-spin" : ""} />
+            {cargando ? "Actualizando…" : "Actualizar"}
+          </button>
+        </div>
+        {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
         <div className="flex flex-wrap gap-2 mt-3">
-          <span style={{ color: "#000" }} className="text-xs rounded-full bg-red-100 px-2.5 py-1">{totalDif} diferencias</span>
-          <span style={{ color: "#000" }} className="text-xs rounded-full bg-amber-100 px-2.5 py-1">{totalFalt} datos que faltan en la hoja</span>
-          <span style={{ color: "#000" }} className="text-xs rounded-full bg-violet-100 px-2.5 py-1">Guías: {AUDITORIA.guias.con} con guía · {AUDITORIA.guias.sin} sin guía</span>
-          <span style={{ color: "#000" }} className="text-xs rounded-full bg-emerald-100 px-2.5 py-1">{props.length - conPendientes.length} propiedades sin pendientes</span>
+          <span style={pill} className="text-xs rounded-full bg-red-100 px-2.5 py-1">{totalDif} diferencias</span>
+          <span style={pill} className="text-xs rounded-full bg-violet-100 px-2.5 py-1">{totalGuia} de la guía</span>
+          <span style={pill} className="text-xs rounded-full bg-amber-100 px-2.5 py-1">{totalFalt} datos que faltan</span>
+          <span style={pill} className="text-xs rounded-full bg-sky-100 px-2.5 py-1">Guías: {todasUnidades.length - sinGuia} con guía · {sinGuia} sin guía</span>
+          <span style={pill} className="text-xs rounded-full bg-emerald-100 px-2.5 py-1">{resultados.length - conPendientes.length} propiedades sin pendientes</span>
         </div>
         <div className="flex gap-2 mt-3">
           {[["pendientes", "Con pendientes"], ["todas", "Todas"]].map(([id, label]) => (
@@ -3190,17 +3358,17 @@ function RevisionAnunciosView({ onOpenProperty }) {
           ))}
         </div>
       </div>
-      {visibles.map((p) => (
-        <div key={p.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+      {visibles.map((r) => (
+        <div key={r.id} className="rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-semibold text-slate-800">{p.nombre}</p>
-            <button onClick={() => onOpenProperty(p.id)} className="text-xs text-blue-900 underline shrink-0">Abrir ficha</button>
+            <p className="text-sm font-semibold text-slate-800">{r.nombre}</p>
+            <button onClick={() => onOpenProperty(r.id)} className="text-xs text-blue-900 underline shrink-0">Abrir ficha</button>
           </div>
-          {p.items.length === 0 ? (
-            <p className="text-xs text-emerald-700 mt-2">✓ Todo coincide con Airbnb.</p>
+          {r.items.length === 0 ? (
+            <p className="text-xs text-emerald-700 mt-2">✓ Todo coincide.</p>
           ) : (
             <ul className="mt-2 space-y-2">
-              {p.items.map((it, i) => {
+              {r.items.map((it, i) => {
                 const n = NIVEL_REVISION[it.nivel] || NIVEL_REVISION.info;
                 return (
                   <li key={i} className="text-xs text-slate-700 flex gap-2 items-start">

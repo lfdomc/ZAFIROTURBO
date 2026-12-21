@@ -1,0 +1,432 @@
+{
+ "fecha": "2026-12-21",
+ "unidades": {
+  "arenas-celeste": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 2,
+    "camas": 4,
+    "banos": 2,
+    "mascotas": true,
+    "checkout": 11,
+    "fotos": 83
+   },
+   "guia": {
+    "red": "Maki playa",
+    "clave": "Perrofoca2024",
+    "codigo": "3287",
+    "coords": null,
+    "mascotas": true,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "barca5": {
+   "airbnb": {
+    "capacidad": 8,
+    "habitaciones": 3,
+    "camas": 3,
+    "banos": 2.5,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 44
+   },
+   "guia": {
+    "red": "TicoPassCasa5ONU",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.563206,-84.568441",
+    "mascotas": true,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "providencia-main": {
+   "airbnb": {
+    "capacidad": 16,
+    "habitaciones": 7,
+    "camas": 13,
+    "banos": 7,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 108
+   },
+   "guia": {
+    "red": "Reserva97",
+    "clave": null,
+    "codigo": null,
+    "coords": "10.250222,-85.839389",
+    "mascotas": false,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "roble-241": {
+   "airbnb": {
+    "capacidad": 10,
+    "habitaciones": 3,
+    "camas": 5,
+    "banos": 4.5,
+    "mascotas": true,
+    "checkout": 11,
+    "fotos": 46
+   },
+   "guia": {
+    "red": "LPR 241",
+    "clave": "PinillaLagos241",
+    "codigo": "4102",
+    "coords": "10.251088,-85.845211",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "u23a": {
+   "airbnb": {
+    "capacidad": 8,
+    "habitaciones": 3,
+    "camas": 5,
+    "banos": 2,
+    "mascotas": true,
+    "checkout": 10,
+    "fotos": 37
+   },
+   "guia": {
+    "red": "ITALMEX",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.562198,-84.582857",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "u23b": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 3,
+    "camas": 4,
+    "banos": 2,
+    "mascotas": true,
+    "checkout": 11,
+    "fotos": 44
+   },
+   "guia": {
+    "red": "CASA 23",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.562196,-84.58281",
+    "mascotas": true,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "malinches-26a": {
+   "airbnb": {
+    "capacidad": 8,
+    "habitaciones": 4,
+    "camas": 4,
+    "banos": 4.5,
+    "mascotas": true,
+    "checkout": 11,
+    "fotos": 47
+   },
+   "guia": {
+    "red": "Mnet26A",
+    "clave": null,
+    "codigo": null,
+    "coords": "10.258818,-85.829644",
+    "mascotas": true,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "levita": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 4,
+    "camas": 4,
+    "banos": 3,
+    "mascotas": false,
+    "checkout": null,
+    "fotos": 99
+   },
+   "guia": {
+    "red": "Bazinga",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.949683,-85.624069",
+    "mascotas": false,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "ocean-nest-1801": {
+   "guia": {
+    "red": "Ocean Nest",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.622088,-84.636516",
+    "mascotas": false,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "praia43": {
+   "airbnb": {
+    "capacidad": 8,
+    "habitaciones": 3,
+    "camas": 4,
+    "banos": 3,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 98
+   },
+   "guia": {
+    "red": "Praia 43",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.605907,-84.616004",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "praia40": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 2,
+    "camas": 3,
+    "banos": 2.5,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 104
+   },
+   "guia": {
+    "red": "Praia 40",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.605907,-84.616004",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "praia38": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 2,
+    "camas": 3,
+    "banos": 2.5,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 97
+   },
+   "guia": {
+    "red": "Praia 38",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.605907,-84.616004",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "praia37": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 2,
+    "camas": 3,
+    "banos": 2.5,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 126
+   },
+   "guia": {
+    "red": "Praia 37",
+    "clave": "tortugabaula",
+    "codigo": "841323",
+    "coords": "9.605907,-84.616004",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "praia42": {
+   "guia": {
+    "red": "Praia 42",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.605907,-84.616004",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "praia41": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 2,
+    "camas": 3,
+    "banos": 2.5,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 136
+   },
+   "guia": {
+    "red": "Praia 41",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.605907,-84.616004",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "u1422": {
+   "airbnb": {
+    "capacidad": 4,
+    "habitaciones": 2,
+    "camas": 2,
+    "banos": 2,
+    "mascotas": false,
+    "checkout": null,
+    "fotos": 46
+   }
+  },
+  "u2307": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 2,
+    "camas": 2,
+    "banos": 2,
+    "mascotas": true,
+    "checkout": null,
+    "fotos": 61
+   }
+  },
+  "oasis1": {
+   "airbnb": {
+    "capacidad": 5,
+    "habitaciones": null,
+    "camas": null,
+    "banos": null,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 30
+   },
+   "guia": {
+    "red": "Oasis del Pacifico",
+    "clave": "Casa52026",
+    "codigo": "0501",
+    "coords": "9.714207,-84.638063",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "oasis2": {
+   "airbnb": {
+    "capacidad": 5,
+    "habitaciones": null,
+    "camas": null,
+    "banos": null,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 29
+   },
+   "guia": {
+    "red": "Oasis del Pacifico",
+    "clave": "Casa52026",
+    "codigo": "0502",
+    "coords": "9.714207,-84.638063",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "oasis3": {
+   "airbnb": {
+    "capacidad": 5,
+    "habitaciones": 2,
+    "camas": 3,
+    "banos": 1,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 30
+   },
+   "guia": {
+    "red": "Oasis del Pacifico",
+    "clave": "Casa52026",
+    "codigo": "0503",
+    "coords": "9.714207,-84.638063",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "oasis4": {
+   "airbnb": {
+    "capacidad": 5,
+    "habitaciones": 2,
+    "camas": 3,
+    "banos": 1,
+    "mascotas": false,
+    "checkout": 11,
+    "fotos": 31
+   },
+   "guia": {
+    "red": "Oasis del Pacifico",
+    "clave": null,
+    "codigo": null,
+    "coords": "9.714207,-84.638063",
+    "mascotas": null,
+    "checkin": 15,
+    "checkout": 11
+   }
+  },
+  "mar-a-mar-703b": {
+   "airbnb": {
+    "capacidad": 6,
+    "habitaciones": 2,
+    "camas": 3,
+    "banos": 2,
+    "mascotas": false,
+    "checkout": null,
+    "fotos": 69
+   }
+  },
+  "armonia": {
+   "airbnb": {
+    "capacidad": 8,
+    "habitaciones": 4,
+    "camas": 6,
+    "banos": 5.5,
+    "mascotas": true,
+    "checkout": 11,
+    "fotos": 70
+   }
+  }
+ },
+ "notas": {
+  "arenas": [
+   "La guía ubica la casa en \"Playa Hermosa\" pero es Herradura (el resto de la guía sí dice Herradura)."
+  ],
+  "casa-providencia": [
+   "La guía solo trae 3 reglas (sin horario de silencio ni capacidad)."
+  ],
+  "villa-verde": [
+   "La guía muestra solo \"Reglas rápidas\" (sin mascotas, silencio ni capacidad máxima).",
+   "Airbnb no muestra habitaciones/camas/baños en Oasis 1 y 2: no se pudo comparar."
+  ],
+  "nosara-estates": [
+   "El título de la guía (\"Two-House Estate w/ 2 Pools\") no coincide con el del anuncio de Airbnb (4 habitaciones, piscina privada)."
+  ],
+  "hermosa-palms": [
+   "Unidad 23A: la guía muestra una sola red WiFi (ITALMEX); la hoja tiene dos (1er y 2do piso)."
+  ],
+  "praia": [
+   "La guía de las villas no menciona mascotas ni horario de silencio."
+  ]
+ }
+}
