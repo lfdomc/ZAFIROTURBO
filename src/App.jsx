@@ -1838,7 +1838,7 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [],
       poner("bedrooms", d.habitaciones, "habitaciones");
       poner("beds", d.camas, "camas");
       poner("bathrooms", d.banos, "baños");
-      if ((l.images || []).length < 5 && (d.fotos_urls || []).length) { nuevo.images = d.fotos_urls.slice(0, 5); llenados.push("fotos"); }
+      if ((d.fotos_urls || []).length > (l.images || []).length) { nuevo.images = d.fotos_urls; llenados.push(`${d.fotos_urls.length} fotos`); }
       const cambios = { ...unidad, listing: nuevo };
       if (vacio(unidad.pax) && !vacio(d.capacidad)) { cambios.pax = String(d.capacidad); llenados.push("capacidad"); }
       onChange(cambios);
@@ -3344,8 +3344,8 @@ function compararFuentes(prop, REF = REFERENCIA) {
             coincide ? `Propuesta: cambiar el check-out del anuncio a ${hh(hojaOut)} (coinciden Información Sofía y la Guía).` : "Confirmar el horario real y alinear el anuncio."));
       }
       const nImg = (l.images || []).length;
-      if (nImg < 5 && ab.fotos >= 5) add("faltante", `Solo tiene ${nImg} foto${nImg === 1 ? "" : "s"} en Información Sofía; el Anuncio de Airbnb tiene más.`, etiqueta,
-        _D("interno", "Fotos de la unidad", `${nImg} foto${nImg === 1 ? "" : "s"}`, "5 o más", "—", "Cargar fotos del anuncio en Información Sofía."));
+      if (ab.fotos > nImg) add("faltante", `Información Sofía tiene ${nImg} foto${nImg === 1 ? "" : "s"}; el Anuncio de Airbnb tiene ${ab.fotos}. Usá "Completar desde Airbnb" en la unidad.`, etiqueta,
+        _D("interno", "Fotos de la unidad", `${nImg} foto${nImg === 1 ? "" : "s"}`, `${ab.fotos} fotos`, "—", "Traer todas las fotos del anuncio con el botón \"Completar desde Airbnb\" de la unidad en Admin."));
       const solMasc = "Confirmar la política real de mascotas. Si el anuncio no la refleja, corregirlo en Airbnb; si es correcto, Zafiro corrige su información.";
       if (mascotasHoja === null) add("faltante", `Mascotas: Información Sofía no lo dice. Anuncio de Airbnb: ${ab.mascotas ? "se admiten" : "NO se admiten"}.`, etiqueta,
         _D("interno", "Política de mascotas", "No lo dice", txtAirMasc, txtGuiaMasc, "Agregar la regla de mascotas (y el cargo, si aplica) en Información Sofía."));
