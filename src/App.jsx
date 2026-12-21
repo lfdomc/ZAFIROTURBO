@@ -564,6 +564,81 @@ function EnlacesAnuncio({ listing, enlaces }) {
   );
 }
 
+function inventarioATexto(inv) {
+  return (inv || []).map((c) => `## ${c.categoria}\n${(c.items || []).join("\n")}`).join("\n\n");
+}
+
+function textoAInventario(texto) {
+  const res = [];
+  let actual = null;
+  for (const crudo of String(texto || "").split("\n")) {
+    const linea = crudo.trim();
+    if (!linea) continue;
+    if (linea.startsWith("##")) {
+      actual = { categoria: linea.replace(/^#+\s*/, "") || "General", items: [] };
+      res.push(actual);
+    } else {
+      if (!actual) { actual = { categoria: "General", items: [] }; res.push(actual); }
+      actual.items.push(linea);
+    }
+  }
+  return res.filter((c) => c.items.length > 0);
+}
+
+function InventarioCard({ inventario }) {
+  const [copiado, setCopiado] = useState(false);
+  const total = (inventario || []).reduce((n, c) => n + (c.items || []).length, 0);
+  if (!total) {
+    return (
+      <p className="text-xs text-slate-400 italic">Inventario de la casa: todavía no está cargado (se completa en Admin).</p>
+    );
+  }
+  const copiar = async () => {
+    await copiarTexto(inventarioATexto(inventario).replace(/^## /gm, ""));
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 1800);
+  };
+  return (
+    <details className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+      <summary className="text-xs font-semibold text-slate-600 uppercase tracking-wide cursor-pointer">
+        Inventario de la casa · {total} artículos
+      </summary>
+      <div className="mt-2 space-y-3">
+        {inventario.map((c, i) => (
+          <div key={i}>
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">{c.categoria}</p>
+            <ul className="space-y-0.5">
+              {c.items.map((it, j) => (
+                <li key={j} className="text-sm text-slate-700 flex gap-2"><span className="text-blue-800">•</span><Highlight text={it} /></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <button type="button" onClick={copiar}
+          className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700">
+          {copiado ? "¡Copiado!" : "Copiar inventario"}
+        </button>
+      </div>
+    </details>
+  );
+}
+
+function InventarioEditor({ value, onChange }) {
+  const [texto, setTexto] = useState(inventarioATexto(value));
+  return (
+    <label className="block text-xs text-slate-500 pt-2 border-t border-slate-100">
+      Inventario de la casa (una línea por artículo; una línea que empieza con ## abre una categoría, ej. ## Cocina)
+      <textarea
+        value={texto}
+        onChange={(e) => { setTexto(e.target.value); onChange(textoAInventario(e.target.value)); }}
+        rows={8}
+        placeholder={"## Cocina\n10 tenedores\n1 tetera\n\n## Ropa de cama y baños\n10 almohadas"}
+        className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-mono"
+      />
+    </label>
+  );
+}
+
 function UnitCard({ unit }) {
   const [open, setOpen] = useState(true);
   const hasDetail = (unit.rooms && unit.rooms.length) || (unit.extra && unit.extra.length) || unit.checkin || unit.listing || unit.guiaDigital;
@@ -616,6 +691,7 @@ function UnitCard({ unit }) {
               </ul>
             </div>
           )}
+          <InventarioCard inventario={unit.inventario} />
           {unit.listing && <ListingGallery listing={unit.listing} />}
           {unit.guiaDigital && <GuiaDigitalCard guia={unit.guiaDigital} />}
           {!unit.guiaDigital && unit.comoLlegar && (
@@ -1826,6 +1902,8 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
           Solo datos reales (vista, ambiente, cercanías, acabados) — Sofía nunca inventa lo que no esté acá.
         </p>
       </label>
+
+      <InventarioEditor value={unidad.inventario} onChange={(v) => set("inventario", v)} />
 
       <label className="block text-xs text-slate-500 pt-2 border-t border-slate-100">
         Nota interna de esta unidad (nunca se le muestra al huésped)
@@ -3660,6 +3738,12 @@ export default function App() {
 
         (u.rooms || []).forEach((r) => {
           push(r, `${p.name} · ${u.name} · Habitaciones`, p.id, `${p.name} ${u.name} ${r}`);
+        });
+
+        (u.inventario || []).forEach((cat) => {
+          (cat.items || []).forEach((it) => {
+            push(it, `${p.name} · ${u.name} · Inventario · ${cat.categoria}`, p.id, `${p.name} ${u.name} inventario ${cat.categoria} ${it}`);
+          });
         });
 
         if (u.checkin) {
