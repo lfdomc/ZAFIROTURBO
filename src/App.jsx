@@ -2248,9 +2248,28 @@ function CamposPersonalizadosPanel({ campos, adminKey, onCambio }) {
       </p>
       {campos.map((c) => (
         <div key={c.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 px-3 py-2">
-          <span className="text-sm text-slate-700">
-            {c.etiqueta} <span className="text-slate-400">({c.id})</span>
-          </span>
+          <div className="min-w-0 text-sm text-slate-700">
+            {c.descripcion ? (
+              <>
+                <p className="font-semibold">
+                  {c.descripcion.propiedad || "Propiedad"}{c.descripcion.unidad ? ` · ${c.descripcion.unidad}` : ""}
+                  <span className="font-normal text-slate-400"> ({c.id})</span>
+                </p>
+                {c.descripcion.pregunta && (
+                  <p className="text-xs text-slate-500 mt-0.5 break-words">
+                    <span className="font-semibold">Pregunta del huésped:</span> {c.descripcion.pregunta}
+                  </p>
+                )}
+                {c.descripcion.respuesta && (
+                  <p className="text-xs text-slate-600 mt-0.5 break-words">
+                    <span className="font-semibold">Respuesta guardada:</span> {c.descripcion.respuesta}
+                  </p>
+                )}
+              </>
+            ) : (
+              <>{c.etiqueta} <span className="text-slate-400">({c.id})</span></>
+            )}
+          </div>
           <div className="flex items-center gap-2 shrink-0">
             <span className={`text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded ${c.nivel === "unidad" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700"}`}>
               {c.nivel === "unidad" ? "Unidad" : "Propiedad"}
