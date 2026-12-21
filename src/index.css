@@ -23,6 +23,7 @@
   --orange: #b25000; --orange-fill: #ff9500; --orange-bg: rgba(255, 149, 0, 0.16);
   --indigo: #5856d6; --indigo-bg: rgba(88, 86, 214, 0.12);
   --blur-bg: rgba(255, 255, 255, 0.78);
+  --sombra: rgba(0, 0, 0, 0.10); --aro: rgba(0, 0, 0, 0.07);
 }
 :root[data-tema="oscuro"] {
   color-scheme: dark;
@@ -34,6 +35,7 @@
   --orange: #ff9f0a; --orange-fill: #ff9f0a; --orange-bg: rgba(255, 159, 10, 0.16);
   --indigo: #5e5ce6; --indigo-bg: rgba(94, 92, 230, 0.2);
   --blur-bg: rgba(28, 28, 30, 0.72);
+  --sombra: rgba(0, 0, 0, 0.65); --aro: rgba(255, 255, 255, 0.09);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
@@ -46,6 +48,7 @@
     --orange: #ff9f0a; --orange-fill: #ff9f0a; --orange-bg: rgba(255, 159, 10, 0.16);
     --indigo: #5e5ce6; --indigo-bg: rgba(94, 92, 230, 0.2);
     --blur-bg: rgba(28, 28, 30, 0.72);
+    --sombra: rgba(0, 0, 0, 0.65); --aro: rgba(255, 255, 255, 0.09);
   }
 }
 
@@ -77,6 +80,12 @@ h1, h2, h3 { letter-spacing: -0.022em; }
 /* Listas agrupadas: tarjetas redondeadas y sin borde marcado */
 .rounded-2xl { border-radius: 14px; }
 .rounded-2xl.border.border-slate-200 { border-color: transparent !important; }
+
+/* Sombra suave + aro fino para que las tarjetas se separen del fondo
+   (también cuando las dos quedan blancas o las dos oscuras) */
+.bg-white.rounded-2xl, .bg-white.rounded-3xl, .bg-white.rounded-\[14px\], .sofia-hoja .bg-white {
+  box-shadow: 0 0 0 0.5px var(--aro), 0 1px 3px var(--sombra), 0 8px 24px -10px var(--sombra);
+}
 
 /* Color de acción: azul de sistema */
 .bg-blue-900 { background-color: var(--tint) !important; color: #fff !important; }
@@ -120,6 +129,22 @@ h1, h2, h3 { letter-spacing: -0.022em; }
   box-shadow: none !important;
 }
 
+/* Barra de pestañas inferior (iOS) */
+.sofia-tabbar {
+  background-color: var(--blur-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  border-top: 0.5px solid var(--sep);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hoja inferior (iOS) */
+@keyframes sofia-hoja-sube { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes sofia-hoja-fondo { from { opacity: 0; } to { opacity: 1; } }
+.sofia-hoja { animation: sofia-hoja-sube 0.32s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.sofia-hoja-fondo { animation: sofia-hoja-fondo 0.25s ease both; }
+@media (prefers-reduced-motion: reduce) { .sofia-hoja, .sofia-hoja-fondo { animation: none; } }
+
 /* Campos */
 input, textarea, select {
   background-color: var(--fill) !important;
@@ -141,11 +166,10 @@ input:focus, textarea:focus, select:focus {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--fill2); border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
 
-/* Botones: respuesta al tocar, como en iOS (se hunden un poquito) */
+/* Al tocar: sin efecto de hundimiento ni parpadeo en pantalla. Solo los
+   controles pequeños (píldoras, filas de lista) cambian de tono. */
 button, a { -webkit-tap-highlight-color: transparent; }
-button { transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease; }
-button:active:not(:disabled) { transform: scale(0.97); }
-.rounded-2xl.border.border-slate-200.bg-white:active { transform: scale(0.992); transition: transform 0.1s ease; }
+button { transition: background-color 0.15s ease, opacity 0.15s ease; }
 
 /* Enlaces de texto: azul, sin subrayado */
 a.underline { text-decoration: none !important; }
@@ -154,6 +178,7 @@ a.underline:active { opacity: 0.6; }
 /* Zonas seguras del teléfono (notch arriba, barra de gestos abajo) */
 .sticky.top-0 { padding-top: env(safe-area-inset-top, 0px); }
 #sofia-telegram-float { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 1023px) { #sofia-telegram-float { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); } }
 
 /* Menú desplegable (hamburguesa): entra con fade y deslizamiento suave */
 @keyframes sofia-menu-in {
@@ -165,7 +190,6 @@ a.underline:active { opacity: 0.6; }
 .sofia-menu-item:hover:not(.bg-blue-900) { background: var(--fill); }
 @media (prefers-reduced-motion: reduce) {
   .sofia-menu-desplegable, .sofia-menu-item { animation: none !important; }
-  button { transition: none; }
 }
 
 /* ============================================================================

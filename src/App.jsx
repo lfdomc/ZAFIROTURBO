@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useContext, createContext } from "react";
 import { createPortal } from "react-dom";
-import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck, BookOpen, FileText } from "lucide-react";
+import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck, BookOpen, FileText, Building2, Ellipsis, Sun, Moon } from "lucide-react";
 import DATA from "./propiedades.json";
 import REFERENCIA from "./referenciaExterna.json";
 import MapaView, { MiniMapa } from "./MapaView.jsx";
@@ -134,7 +134,7 @@ function TelegramFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat en Telegram"
-      className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-105 active:scale-95"
+      className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-105"
       style={{ boxShadow: "0 8px 24px rgba(0,0,0,0.35)" }}
     >
       <svg viewBox="0 0 240 240" width="56" height="56">
@@ -168,7 +168,7 @@ function CopyButton({ text, small }) {
   return (
     <button
       onClick={onCopy}
-      className={`flex items-center gap-1.5 rounded-full font-medium transition-all active:scale-95 ${
+      className={`flex items-center gap-1.5 rounded-full font-medium transition-all ${
         copied ? "bg-emerald-600 text-white" : "bg-blue-900 text-white active:bg-blue-950"
       } ${small ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"}`}
     >
@@ -515,7 +515,7 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente, copiar = false }) {
           type="button"
           onClick={onCopiar}
           aria-label={`Copiar link de ${etiqueta}`}
-          className="flex flex-1 items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:pl-4 sm:pr-3 transition active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="flex flex-1 items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-2.5 sm:pl-4 sm:pr-3 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >
           {copiado ? <Check size={16} className="shrink-0" /> : <Icono size={16} className="shrink-0" />}
           <span className="leading-tight text-center sm:text-left">{copiado ? "¡Copiado!" : etiqueta}</span>
@@ -539,7 +539,7 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente, copiar = false }) {
       href={url}
       target="_blank"
       rel="noreferrer"
-      className={`group flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-4 rounded-xl sm:rounded-full text-white text-[13px] sm:text-sm font-semibold transition duration-150 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
+      className={`group flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-4 rounded-xl sm:rounded-full text-white text-[13px] sm:text-sm font-semibold transition duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
     >
       <Icono size={16} className="shrink-0" />
       <span className="leading-tight text-center sm:text-left">{etiqueta}</span>
@@ -723,7 +723,7 @@ function PropertyView({ property }) {
       <div className="flex flex-col lg:flex-row lg:items-start gap-3 lg:gap-5">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-xl font-bold text-slate-900"><Highlight text={property.name} /></h2>
+            <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900"><Highlight text={property.name} /></h2>
             {gm && (
               <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full ${gm.badgeBg} ${gm.badgeText}`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${gm.dot}`} />
@@ -1383,7 +1383,7 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold text-slate-900">Inicio</h2>
+        <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900">Inicio</h2>
         <p className="text-sm text-slate-500">Información general y acceso rápido a cada propiedad</p>
       </div>
 
@@ -1858,15 +1858,32 @@ function _rellenarDesdeAnuncio(unidad, d) {
 // Secciones del formulario de Admin: agrupan por tipo de información y cada
 // una lleva su propio tono de azul (borde de la sección y de sus fichas).
 // Apariencia (estilo iOS): automática según el dispositivo, o fija clara/oscura.
-function SelectorApariencia() {
+// El modo se guarda en localStorage y se avisa por evento a todos los controles.
+function useTema() {
   const leer = () => { try { return localStorage.getItem("sofia-tema") || "auto"; } catch { return "auto"; } };
-  const [modo, setModo] = useState(leer);
-  const elegir = (m) => {
-    setModo(m);
+  const sistemaOscuro = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const [modo, setModoEstado] = useState(leer);
+  const [oscuroSistema, setOscuroSistema] = useState(sistemaOscuro);
+  useEffect(() => {
+    const alCambiar = () => setModoEstado(leer());
+    window.addEventListener("sofia-tema", alCambiar);
+    const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    const alSistema = () => setOscuroSistema(!!(mq && mq.matches));
+    if (mq) mq.addEventListener("change", alSistema);
+    return () => { window.removeEventListener("sofia-tema", alCambiar); if (mq) mq.removeEventListener("change", alSistema); };
+  }, []);
+  const setModo = (m) => {
     try { m === "auto" ? localStorage.removeItem("sofia-tema") : localStorage.setItem("sofia-tema", m); } catch { /* sin storage */ }
     if (m === "auto") document.documentElement.removeAttribute("data-tema");
     else document.documentElement.setAttribute("data-tema", m);
+    window.dispatchEvent(new Event("sofia-tema"));
   };
+  const oscuro = modo === "oscuro" || (modo === "auto" && oscuroSistema);
+  return { modo, oscuro, setModo };
+}
+
+function SelectorApariencia() {
+  const { modo, setModo } = useTema();
   const opciones = [["auto", "Automático"], ["claro", "Claro"], ["oscuro", "Oscuro"]];
   return (
     <div className="px-3 pb-2 pt-1">
@@ -1877,7 +1894,7 @@ function SelectorApariencia() {
             key={id}
             type="button"
             aria-pressed={modo === id}
-            onClick={() => elegir(id)}
+            onClick={() => setModo(id)}
             className={`flex-1 rounded-[8px] py-1.5 text-[13px] font-medium ${modo === id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
           >
             {label}
@@ -1885,6 +1902,23 @@ function SelectorApariencia() {
         ))}
       </div>
     </div>
+  );
+}
+
+// Botón sol/luna de la barra superior: muestra la luna en modo oscuro y el sol
+// en modo claro; al tocarlo cambia al otro tono.
+function BotonTema() {
+  const { oscuro, setModo } = useTema();
+  return (
+    <button
+      type="button"
+      onClick={() => setModo(oscuro ? "claro" : "oscuro")}
+      aria-label={oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+      title={oscuro ? "Modo oscuro (tocar para claro)" : "Modo claro (tocar para oscuro)"}
+      className="shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-blue-900 bg-slate-100 active:bg-slate-200 lg:ml-auto"
+    >
+      {oscuro ? <Moon size={18} /> : <Sun size={18} />}
+    </button>
   );
 }
 
@@ -3927,7 +3961,7 @@ function CorreccionesView() {
     <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2"><Wand2 size={18} /> Correcciones</h2>
+          <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Wand2 size={18} /> Correcciones</h2>
           <p className="text-sm text-slate-500">
             Vacíos de información que Sofía no supo responder, y autoaprendizaje de tono a partir de tus correcciones por reply en Telegram.
           </p>
@@ -4064,7 +4098,7 @@ function DashboardLive({ adminKey }) {
     <div className="space-y-4" id="sofia-dashboard-print">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2"><LayoutDashboard size={18} /> Dashboard</h2>
+          <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><LayoutDashboard size={18} /> Dashboard</h2>
           <p className="text-sm text-slate-500">
             {informe?.periodo_etiqueta || `${nombresMes[ahora.getMonth()]} ${ahora.getFullYear()}`} · datos guardados en este navegador hasta 5 min, para no golpear la base de datos en cada visita.
           </p>
@@ -4463,7 +4497,7 @@ function AdminView() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2"><Settings size={18} /> Admin</h2>
+            <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Settings size={18} /> Admin</h2>
             <p className="text-sm text-slate-500">Agregar, editar y eliminar propiedades — se guarda en Supabase y el sitio se actualiza solo.</p>
           </div>
           {vista !== "lista" && (
@@ -4539,10 +4573,61 @@ function AdminView() {
   );
 }
 
+// Hoja inferior (bottom sheet) estilo iOS: sube desde abajo con fondo atenuado.
+function HojaInferior({ abierta, onCerrar, titulo, children }) {
+  useEffect(() => {
+    if (!abierta) return undefined;
+    const alTecla = (e) => { if (e.key === "Escape") onCerrar(); };
+    document.addEventListener("keydown", alTecla);
+    return () => document.removeEventListener("keydown", alTecla);
+  }, [abierta, onCerrar]);
+  if (!abierta) return null;
+  return (
+    <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label={titulo}>
+      <button type="button" aria-label="Cerrar" onClick={onCerrar} className="sofia-hoja-fondo absolute inset-0 w-full h-full cursor-default" style={{ background: "rgba(0,0,0,0.4)" }} />
+      <div className="sofia-hoja absolute bottom-0 left-0 right-0 max-h-[88vh] overflow-y-auto bg-slate-50 rounded-t-[20px]" style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
+        <div className="sticky top-0 z-10 bg-slate-50 pt-2 pb-2 px-4">
+          <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-slate-200" />
+          <div className="flex items-center justify-between">
+            <span className="w-16" />
+            <p className="text-[17px] font-semibold text-slate-900">{titulo}</p>
+            <button type="button" onClick={onCerrar} className="w-16 text-right text-[17px] text-blue-900 font-medium">Listo</button>
+          </div>
+        </div>
+        <div className="px-4 pb-6 space-y-5">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+// Lista agrupada estilo iOS: filas dentro de una tarjeta, con flecha ›.
+function ListaIOS({ titulo, filas }) {
+  return (
+    <div>
+      {titulo && <p className="px-4 pb-1.5 text-[13px] uppercase tracking-wide text-slate-500">{titulo}</p>}
+      <div className="rounded-[14px] bg-white overflow-hidden">
+        {filas.map((f, i) => (
+          <button
+            key={f.id}
+            type="button"
+            onClick={f.onClick}
+            className={`w-full flex items-center gap-3 px-4 py-3 text-left active:bg-slate-200 ${i < filas.length - 1 ? "border-b border-slate-200" : ""}`}
+          >
+            {f.Icono && <f.Icono size={20} className="text-blue-900 shrink-0" />}
+            <span className={`flex-1 text-[17px] ${f.activo ? "text-blue-900 font-semibold" : "text-slate-900"}`}>{f.nombre}</span>
+            {f.activo ? <Check size={18} className="text-blue-900" /> : <ChevronRight size={18} className="text-slate-400" />}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [selected, setSelected] = useState("home");
   const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoja, setHoja] = useState(null); // hoja inferior (móvil): "props" | "mas" | null
   const [highlightTerm, setHighlightTerm] = useState("");
 
   // Spotlight que sigue el cursor: en cada movimiento, si el mouse está
@@ -4709,12 +4794,13 @@ export default function App() {
     setSelected(id);
     setSearch("");
     setMenuOpen(false);
+    setHoja(null);
     setHighlightTerm(term || "");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <div className="sofia-fondo min-h-screen w-full max-w-full bg-slate-50 pb-10">
+    <div className="sofia-fondo min-h-screen w-full max-w-full bg-slate-50 pb-28 lg:pb-10">
       <TelegramFloat />
       {/* Header */}
       <div className="sticky top-0 z-20 bg-white border-b border-slate-200 shadow-sm">
@@ -4726,12 +4812,9 @@ export default function App() {
               </div>
               <div className="min-w-0">
                 <p className="font-bold text-slate-900 text-sm leading-tight whitespace-nowrap">S.O.F.I.A.</p>
-                <p className="text-[11px] text-slate-400 leading-tight whitespace-nowrap">Sistema Operativo de Fidelización e Información Avanzada</p>
+                <p className="hidden sm:block text-[11px] text-slate-400 leading-tight whitespace-nowrap">Sistema Operativo de Fidelización e Información Avanzada</p>
               </div>
             </button>
-            <span className="hidden sm:inline-block text-[11px] text-slate-400 bg-slate-100 border border-slate-200 rounded-full px-3 py-1 whitespace-nowrap ml-1">
-              Cliente: Zafiro Property Management
-            </span>
 
             {/* Búsqueda inline: solo en desktop/tablet (lg+), al lado del nombre */}
             <div className="hidden lg:block flex-1 max-w-sm relative ml-2">
@@ -4765,10 +4848,12 @@ export default function App() {
 
             <div className="flex-1 lg:hidden" />
 
-            {/* Hamburguesa: visible en todos los tamaños */}
+            <BotonTema />
+
+            {/* Hamburguesa: solo en escritorio (en móvil está la barra inferior) */}
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-slate-600 bg-slate-100 active:bg-slate-200"
+              className="shrink-0 w-9 h-9 rounded-lg hidden lg:flex items-center justify-center text-slate-600 bg-slate-100 active:bg-slate-200"
               aria-label="Abrir menú"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -4883,6 +4968,11 @@ export default function App() {
           if (destino) goToProperty(destino.id);
         }}
       >
+        {selected !== "home" && (
+          <button type="button" onClick={() => goToProperty("home")} className="lg:hidden -ml-1 mb-1 flex items-center text-[17px] text-blue-900">
+            <ChevronLeft size={24} />Inicio
+          </button>
+        )}
         <HighlightContext.Provider value={highlightTerm}>
           {selected === "home" ? (
             <HomeView
@@ -4909,6 +4999,43 @@ export default function App() {
           )}
         </HighlightContext.Provider>
       </div>
+
+
+      {/* Barra de pestañas inferior (móvil), como en iOS */}
+      <nav aria-label="Navegación principal" className="sofia-tabbar fixed bottom-0 left-0 right-0 z-30 lg:hidden">
+        <div className="mx-auto flex max-w-md items-stretch justify-around px-2 pt-1.5">
+          {[
+            { id: "home", label: "Inicio", Icono: Home, on: () => goToProperty("home"), activo: selected === "home" && !hoja },
+            { id: "props", label: "Propiedades", Icono: Building2, on: () => setHoja("props"), activo: hoja === "props" || (!!selectedProperty && !hoja) },
+            { id: "mapa", label: "Mapa", Icono: MapPin, on: () => goToProperty("mapa"), activo: selected === "mapa" && !hoja },
+            { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard, on: () => goToProperty("dashboard"), activo: selected === "dashboard" && !hoja },
+            { id: "mas", label: "Más", Icono: Ellipsis, on: () => setHoja("mas"), activo: hoja === "mas" || (["admin", "correcciones", "revision"].includes(selected) && !hoja) },
+          ].map(({ id, label, Icono, on, activo }) => (
+            <button key={id} type="button" onClick={on} aria-current={activo ? "page" : undefined} className={`flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium ${activo ? "text-blue-900" : "text-slate-500"}`}>
+              <Icono size={24} strokeWidth={activo ? 2.2 : 1.8} />
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <HojaInferior abierta={hoja === "props"} onCerrar={() => setHoja(null)} titulo="Propiedades">
+        {["sanjose", "jaco", "guanacaste"].map((g) => {
+          const filas = navItems.filter((i) => i.group === g).map((i) => ({ id: i.id, nombre: i.name, activo: selected === i.id, onClick: () => goToProperty(i.id) }));
+          return filas.length ? <ListaIOS key={g} titulo={GROUP_META[g].label} filas={filas} /> : null;
+        })}
+      </HojaInferior>
+
+      <HojaInferior abierta={hoja === "mas"} onCerrar={() => setHoja(null)} titulo="Más">
+        <ListaIOS
+          filas={[
+            { id: "admin", nombre: "Admin", Icono: Settings, activo: selected === "admin", onClick: () => goToProperty("admin") },
+            { id: "correcciones", nombre: "Correcciones", Icono: Wand2, activo: selected === "correcciones", onClick: () => goToProperty("correcciones") },
+            { id: "revision", nombre: "Revisión de anuncios", Icono: ClipboardCheck, activo: selected === "revision", onClick: () => goToProperty("revision") },
+          ]}
+        />
+        <div className="rounded-[14px] bg-white py-2"><SelectorApariencia /></div>
+      </HojaInferior>
 
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
