@@ -732,7 +732,8 @@ function CercaniasCard({ cercanias }) {
   const cats = (cercanias?.categorias || []).filter((c) => c.items && c.items.length);
   if (!cats.length) return null;
   const emoji = { aeropuerto: "✈️", parque: "🌳", playa: "🏖️", hospital_publico: "🏥", hospital_privado: "🏥", restaurante: "🍽️" };
-  const fmt = (km) => (km < 10 ? km.toFixed(1) : String(Math.round(km))).replace(".", ",");
+  const dur = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`);
+  const dist = (km) => (km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`.replace(".", ","));
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3">
       {cats.map((c) => (
@@ -745,13 +746,16 @@ function CercaniasCard({ cercanias }) {
                   {it.maps ? <a href={it.maps} target="_blank" rel="noopener noreferrer" className="text-blue-800 hover:underline"><Highlight text={it.nombre} /></a> : <Highlight text={it.nombre} />}
                   {it.tipo ? <span className="text-slate-400"> · {it.tipo}</span> : null}
                 </span>
-                <span className="shrink-0 font-semibold tabular-nums text-slate-900">{fmt(it.km)} km</span>
+                <span className="shrink-0 text-right tabular-nums">
+                  <span className="font-semibold text-slate-900">{dur(it.min)}</span>
+                  <span className="text-slate-400"> · {dist(it.km)}</span>
+                </span>
               </li>
             ))}
           </ul>
         </div>
       ))}
-      <p className="text-[11px] text-slate-400">Distancias aproximadas en línea recta desde el pin de la propiedad; por carretera suele ser más.</p>
+      <p className="text-[11px] text-slate-400">Tiempo en carro y km por carretera según Google Maps ({cercanias.fecha}), con tráfico típico; pueden variar.</p>
     </div>
   );
 }
