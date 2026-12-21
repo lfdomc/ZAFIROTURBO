@@ -1,196 +1,172 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   Tema S.O.F.I.A. — navy oscuro con acentos naranja (acción/marca) y verde
-   (positivo/confianza). Se sobreescriben las utilidades de Tailwind que ya
-   usa todo el panel, así el tema se aplica de punta a punta sin reescribir
-   cada componente.
+   Tema S.O.F.I.A. estilo iOS — colores de sistema de Apple, modo claro y
+   oscuro (automático según el teléfono/PC, o fijo desde el menú), listas
+   agrupadas, barra superior translúcida y tipografía del sistema (San
+   Francisco en iPhone/Mac; Inter, muy parecida, en el resto). Se sobreescriben
+   las utilidades de Tailwind que ya usa todo el panel para que el tema se
+   aplique de punta a punta sin reescribir cada componente.
    ============================================================================ */
 
-body { background: #4f5662; }
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter Variable", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
 
-.bg-white { background-color: #131c2e !important; }
-.bg-slate-50 { background-color: #0b1220 !important; }
-.bg-slate-100 { background-color: #1a2438 !important; }
+:root {
+  color-scheme: light;
+  --page: #f2f2f7; --card: #ffffff; --fill: #ececf1; --fill2: #e0e0e6; --sep: #d9d9de;
+  --label: #000000; --label2: #6c6c70;
+  --tint: #007aff; --tint-press: #0062cc; --tint-bg: rgba(0, 122, 255, 0.12);
+  --green: #248a3d; --green-fill: #34c759; --green-bg: rgba(52, 199, 89, 0.16);
+  --red: #d70015; --red-fill: #ff3b30; --red-bg: rgba(255, 59, 48, 0.12);
+  --orange: #b25000; --orange-fill: #ff9500; --orange-bg: rgba(255, 149, 0, 0.16);
+  --indigo: #5856d6; --indigo-bg: rgba(88, 86, 214, 0.12);
+  --blur-bg: rgba(255, 255, 255, 0.78);
+}
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --page: #000000; --card: #1c1c1e; --fill: #2c2c2e; --fill2: #3a3a3c; --sep: #38383a;
+  --label: #ffffff; --label2: #98989f;
+  --tint: #0a84ff; --tint-press: #409cff; --tint-bg: rgba(10, 132, 255, 0.2);
+  --green: #30d158; --green-fill: #30d158; --green-bg: rgba(48, 209, 88, 0.16);
+  --red: #ff453a; --red-fill: #ff453a; --red-bg: rgba(255, 69, 58, 0.16);
+  --orange: #ff9f0a; --orange-fill: #ff9f0a; --orange-bg: rgba(255, 159, 10, 0.16);
+  --indigo: #5e5ce6; --indigo-bg: rgba(94, 92, 230, 0.2);
+  --blur-bg: rgba(28, 28, 30, 0.72);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --page: #000000; --card: #1c1c1e; --fill: #2c2c2e; --fill2: #3a3a3c; --sep: #38383a;
+    --label: #ffffff; --label2: #98989f;
+    --tint: #0a84ff; --tint-press: #409cff; --tint-bg: rgba(10, 132, 255, 0.2);
+    --green: #30d158; --green-fill: #30d158; --green-bg: rgba(48, 209, 88, 0.16);
+    --red: #ff453a; --red-fill: #ff453a; --red-bg: rgba(255, 69, 58, 0.16);
+    --orange: #ff9f0a; --orange-fill: #ff9f0a; --orange-bg: rgba(255, 159, 10, 0.16);
+    --indigo: #5e5ce6; --indigo-bg: rgba(94, 92, 230, 0.2);
+    --blur-bg: rgba(28, 28, 30, 0.72);
+  }
+}
 
-.text-slate-900, .text-slate-800, .text-slate-700 { color: #e5eaf3 !important; }
-.text-slate-600 { color: #b7c2d6 !important; }
-.text-slate-500, .text-slate-400 { color: #8291ab !important; }
+html, body, button, input, textarea, select {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+}
+body { background: var(--page); color: var(--label); }
+h1, h2, h3 { letter-spacing: -0.022em; }
 
-.border-slate-200, .border-slate-100, .border-slate-300 { border-color: #253150 !important; }
-.divide-slate-100 > * + * { border-color: #253150 !important; }
+/* Superficies */
+.bg-white { background-color: var(--card) !important; }
+.bg-slate-50 { background-color: var(--page) !important; }
+.bg-slate-100 { background-color: var(--fill) !important; }
+.bg-slate-200 { background-color: var(--fill2) !important; }
+.sofia-fondo { background-color: var(--page) !important; }
+.hover\:bg-slate-50:hover { background-color: var(--fill) !important; }
+.active\:bg-slate-100:active, .active\:bg-slate-200:active { background-color: var(--fill2) !important; }
 
-/* Marca: naranja en vez del azul, para acción y elementos activos */
-.bg-blue-900 { background-color: #e1543c !important; }
-.bg-blue-900:hover, .hover\:bg-blue-800:hover { background-color: #c2431f !important; }
-.text-blue-900, .text-blue-800, .text-blue-700 { color: #ff8a65 !important; }
-.bg-blue-50 { background-color: #24304a !important; }
-.ring-blue-800, .focus\:ring-blue-800:focus { --tw-ring-color: #e1543c !important; }
-.border-blue-800, .border-blue-900 { border-color: #e1543c !important; }
+/* Texto */
+.text-slate-900, .text-slate-800, .text-slate-700 { color: var(--label) !important; }
+.text-slate-600, .text-slate-500, .text-slate-400, .text-slate-200 { color: var(--label2) !important; }
 
-/* Positivo/confianza alta → verde, se mantiene legible sobre fondo oscuro */
-.bg-green-50 { background-color: #10261c !important; }
-.text-green-700, .text-green-800, .text-green-600 { color: #4ade80 !important; }
-.bg-green-100 { background-color: #10261c !important; }
+/* Líneas finas, como los separadores de iOS */
+.border-slate-200, .border-slate-100, .border-slate-300 { border-color: var(--sep) !important; }
+.divide-slate-100 > * + * { border-color: var(--sep) !important; }
 
-/* Negativo/alerta → se mantiene el rojo, ajustado para contraste en oscuro */
-.bg-red-50 { background-color: #2a1416 !important; }
-.text-red-700, .text-red-600, .text-red-800 { color: #f87171 !important; }
-.bg-amber-50, .bg-yellow-50 { background-color: #2a2311 !important; }
-.text-amber-700, .text-amber-800, .text-amber-900, .text-yellow-700, .text-yellow-800 { color: #ffffff !important; }
+/* Listas agrupadas: tarjetas redondeadas y sin borde marcado */
+.rounded-2xl { border-radius: 14px; }
+.rounded-2xl.border.border-slate-200 { border-color: transparent !important; }
 
-/* Fondo de la página: gris medio. Las tarjetas (.bg-white) siguen oscuras,
-   así que el texto que va DIRECTO sobre el gris se aclara para mantener
-   contraste, y el que va dentro de una tarjeta conserva su tono. */
-.sofia-fondo { background-color: #4f5662 !important; }
-.sofia-fondo .text-slate-600 { color: #e3e8f2 !important; }
-.sofia-fondo .text-slate-500, .sofia-fondo .text-slate-400 { color: #d0d8e8 !important; }
-.sofia-fondo .bg-white .text-slate-600, .sofia-fondo .bg-slate-100 .text-slate-600 { color: #b7c2d6 !important; }
-.sofia-fondo .bg-white .text-slate-500, .sofia-fondo .bg-white .text-slate-400,
-.sofia-fondo .bg-slate-100 .text-slate-500, .sofia-fondo .bg-slate-100 .text-slate-400 { color: #8291ab !important; }
+/* Color de acción: azul de sistema */
+.bg-blue-900 { background-color: var(--tint) !important; color: #fff !important; }
+.bg-blue-900:hover, .hover\:bg-blue-800:hover { background-color: var(--tint-press) !important; }
+.bg-blue-950, .active\:bg-blue-950:active { background-color: var(--tint-press) !important; }
+.text-blue-900, .text-blue-800, .text-blue-700 { color: var(--tint) !important; }
+.bg-blue-50 { background-color: var(--tint-bg) !important; }
+.border-blue-300, .border-blue-800, .border-blue-900 { border-color: transparent !important; }
+.ring-blue-800, .focus\:ring-blue-800:focus { --tw-ring-color: var(--tint) !important; }
 
-/* Mapas (Leaflet): que sus capas no pasen por encima del encabezado fijo */
-.leaflet-container { z-index: 0; }
+/* Positivo → verde */
+.bg-green-50, .bg-green-100, .bg-emerald-50, .bg-emerald-100 { background-color: var(--green-bg) !important; }
+.text-green-600, .text-green-700, .text-green-800, .text-emerald-600, .text-emerald-700, .text-emerald-800 { color: var(--green) !important; }
+.border-emerald-200 { border-color: transparent !important; }
+.bg-emerald-500, .bg-emerald-600 { background-color: var(--green-fill) !important; }
 
+/* Negativo → rojo */
+.bg-red-50 { background-color: var(--red-bg) !important; }
+.text-red-500, .text-red-600, .text-red-700, .text-red-800 { color: var(--red) !important; }
+.border-red-200, .border-red-300, .border-red-400 { border-color: transparent !important; }
+.bg-red-500 { background-color: var(--red-fill) !important; }
+
+/* Advertencias → naranja */
+.bg-amber-50, .bg-amber-100, .bg-yellow-50 { background-color: var(--orange-bg) !important; }
+.text-amber-500, .text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900, .text-yellow-700, .text-yellow-800 { color: var(--orange) !important; }
+.border-amber-200, .border-amber-300 { border-color: transparent !important; }
+.bg-amber-500, .bg-amber-600, .bg-orange-500 { background-color: var(--orange-fill) !important; }
+.text-amber-200 { color: var(--orange) !important; }
+
+/* Grupos del menú (San José / Jacó / Guanacaste) */
+.bg-indigo-50 { background-color: var(--indigo-bg) !important; }
+.text-indigo-700 { color: var(--indigo) !important; }
+.bg-indigo-500, .bg-indigo-600 { background-color: var(--indigo) !important; }
+
+/* Barra superior translúcida (efecto vidrio de iOS) */
+.sticky.top-0.z-20 {
+  background-color: var(--blur-bg) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 0.5px solid var(--sep) !important;
+  box-shadow: none !important;
+}
+
+/* Campos */
 input, textarea, select {
-  background-color: #1a2438 !important;
-  color: #e5eaf3 !important;
-  border-color: #253150 !important;
+  background-color: var(--fill) !important;
+  color: var(--label) !important;
+  border-color: transparent !important;
+  border-radius: 10px;
 }
-input::placeholder, textarea::placeholder { color: #5b6b8a !important; }
-
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #4f5662; }
-::-webkit-scrollbar-thumb { background: #253150; border-radius: 6px; }
-
-/* (Se quitó la animación "aparecer al entrar en pantalla" — dejaba
-   tarjetas en opacity:0 sin marcar .in-view en propiedades largas como
-   Praia, mostrando espacios en blanco. Ahora todas las tarjetas se ven
-   de una vez, sin scroll.) */
-
-/* ============================================================================
-   Efectos de mouse — pensados para reforzar la sensación "tecnológica":
-   elevación + brillo naranja en tarjetas, spotlight que sigue el cursor,
-   botones con resplandor, foco naranja en inputs, subrayado animado.
-   ============================================================================ */
-
-/* Tarjetas: elevación + glow naranja sutil al pasar el mouse (además del
-   fade/slide que ya tenían) */
-.rounded-2xl.border.border-slate-200.bg-white {
-  transition:
-    opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.25s ease, border-color 0.25s ease;
-  position: relative;
-}
-.rounded-2xl.border.border-slate-200.bg-white:hover {
-  border-color: #e1543c;
-  box-shadow: 0 12px 32px -14px rgba(225, 84, 60, 0.35), 0 0 0 1px rgba(225, 84, 60, 0.15);
-}
-
-/* Spotlight que sigue el cursor dentro de la tarjeta — activado por
-   --mx/--my (0 a 100, %) que actualiza App.jsx en cada mousemove */
-.rounded-2xl.border.border-slate-200.bg-white::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(225, 84, 60, 0.10), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.rounded-2xl.border.border-slate-200.bg-white:hover::before { opacity: 1; }
-
-/* Botones sólidos (naranja, ex-azul): resplandor + leve elevación al pasar
-   el mouse y al presionar */
-button.bg-blue-900 {
-  transition: box-shadow 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
-}
-button.bg-blue-900:hover:not(:disabled) {
-  box-shadow: 0 6px 20px -4px rgba(225, 84, 60, 0.5);
-  transform: translateY(-1px);
-}
-button.bg-blue-900:active:not(:disabled) { transform: translateY(0); }
-
-/* Inputs: anillo naranja al enfocar, en vez del azul por defecto */
+input::placeholder, textarea::placeholder { color: var(--label2) !important; opacity: 0.8; }
 input:focus, textarea:focus, select:focus {
   outline: none !important;
-  border-color: #e1543c !important;
-  box-shadow: 0 0 0 3px rgba(225, 84, 60, 0.25) !important;
+  box-shadow: 0 0 0 3px var(--tint-bg) !important;
+  border-color: var(--tint) !important;
 }
 
-/* Links de texto (naranja): subrayado que crece de izquierda a derecha al
-   pasar el mouse, en vez de aparecer entero de golpe */
-a.underline {
-  text-decoration: none !important;
-  background-image: linear-gradient(#e1543c, #e1543c);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1.5px;
-  transition: background-size 0.3s ease;
-}
-a.underline:hover { background-size: 100% 1.5px; }
+/* Mapas (Leaflet): que sus capas no pasen por encima del encabezado fijo */
+.leaflet-container { z-index: 0; border-radius: 14px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .rounded-2xl.border.border-slate-200.bg-white::before { display: none; }
-  button.bg-blue-900:hover:not(:disabled) { transform: none; }
-}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--fill2); border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
 
-/* ============================================================================
-   Táctil (mobile) — el mouse no existe acá, así que hover/spotlight no
-   aplican. En su lugar: feedback al tocar (:active), y respetar las zonas
-   seguras del teléfono (notch / barra de gestos) para que nada quede tapado.
-   ============================================================================ */
+/* Botones: respuesta al tocar, como en iOS (se hunden un poquito) */
+button, a { -webkit-tap-highlight-color: transparent; }
+button { transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease; }
+button:active:not(:disabled) { transform: scale(0.97); }
+.rounded-2xl.border.border-slate-200.bg-white:active { transform: scale(0.992); transition: transform 0.1s ease; }
 
-@media (hover: none) {
-  /* Al tocar una tarjeta: breve "hundimiento" en vez del glow de mouse */
-  .rounded-2xl.border.border-slate-200.bg-white:active {
-    transform: scale(0.985);
-    border-color: #e1543c;
-    transition: transform 0.1s ease, border-color 0.1s ease;
-  }
-  /* Botones: mismo criterio, feedback inmediato al soltar el dedo */
-  button.bg-blue-900:active:not(:disabled) {
-    transform: scale(0.96);
-    box-shadow: 0 4px 14px -4px rgba(225, 84, 60, 0.5);
-  }
-}
+/* Enlaces de texto: azul, sin subrayado */
+a.underline { text-decoration: none !important; }
+a.underline:active { opacity: 0.6; }
 
 /* Zonas seguras del teléfono (notch arriba, barra de gestos abajo) */
 .sticky.top-0 { padding-top: env(safe-area-inset-top, 0px); }
 #sofia-telegram-float { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
 
-/* ============================================================================
-   Menú desplegable (el de la hamburguesa) — entra con fade + deslizamiento,
-   los ítems aparecen escalonados, y cada opción tiene un acento naranja que
-   crece desde la izquierda al pasar el mouse o tocar.
-   ============================================================================ */
+/* Menú desplegable (hamburguesa): entra con fade y deslizamiento suave */
 @keyframes sofia-menu-in {
-  from { opacity: 0; transform: translateY(-10px); }
+  from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .sofia-menu-desplegable { animation: sofia-menu-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.sofia-menu-item {
-  animation: sofia-menu-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  position: relative;
-  overflow: hidden;
-}
-.sofia-menu-item::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: #e1543c;
-  transform: scaleY(0);
-  transition: transform 0.2s ease;
-}
-.sofia-menu-item:hover::before, .sofia-menu-item:active::before { transform: scaleY(1); }
-.sofia-menu-item:hover:not(.bg-blue-900) { background: #1a2438; color: #e5eaf3 !important; }
-
+.sofia-menu-item { animation: sofia-menu-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; position: relative; }
+.sofia-menu-item:hover:not(.bg-blue-900) { background: var(--fill); }
 @media (prefers-reduced-motion: reduce) {
   .sofia-menu-desplegable, .sofia-menu-item { animation: none !important; }
+  button { transition: none; }
 }
-
 
 /* ============================================================================
    Dashboard imprimible — al usar window.print() (botón "Imprimir" del
@@ -204,7 +180,7 @@ a.underline:hover { background-size: 100% 1.5px; }
      default el navegador los descarta a menos que se le pida explícitamente
      que los conserve con print-color-adjust/-webkit-print-color-adjust. */
   html, body {
-    background: #0b1220 !important;
+    background: var(--page) !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -212,7 +188,7 @@ a.underline:hover { background-size: 100% 1.5px; }
   #sofia-dashboard-print, #sofia-dashboard-print * { visibility: visible; }
   #sofia-dashboard-print {
     position: absolute; left: 0; top: 0; width: 100%;
-    background: #0b1220;
+    background: var(--page);
   }
   #sofia-dashboard-print .no-imprimir { display: none !important; }
   #sofia-dashboard-print * {
@@ -231,7 +207,7 @@ a.underline:hover { background-size: 100% 1.5px; }
   body.imprimiendo-reporte #sofia-reporte-print, body.imprimiendo-reporte #sofia-reporte-print * { visibility: visible; }
   body.imprimiendo-reporte #sofia-reporte-print {
     position: absolute; left: 0; top: 0; width: 100%;
-    background: #fff; border: 0 !important; border-radius: 0 !important;
+    background: #fff; color: #000; border: 0 !important; border-radius: 0 !important;
   }
   body.imprimiendo-reporte .no-imprimir { display: none !important; }
   body.imprimiendo-reporte #sofia-reporte-print * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }

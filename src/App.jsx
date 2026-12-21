@@ -201,10 +201,10 @@ function tipoDeMensaje(tituloBaseTexto) {
 // Colores muy tenues por tipo de mensaje (gris verdoso = check-in,
 // gris rojizo = check-out, gris = bienvenida, blanco = el resto).
 const ESTILOS_TIPO_MENSAJE = {
-  checkin: { card: "#14231c", border: "#23392c", body: "#0f1a14" },
-  checkout: { card: "#251a1a", border: "#3a2626", body: "#1a1212" },
-  bienvenida: { card: "#16202f", border: "#26364d", body: "#101825" },
-  otro: { card: "#131c2e", border: "#253150", body: "#0f1728" }
+  checkin: { card: "color-mix(in srgb, var(--green-fill) 12%, var(--card))", border: "transparent", body: "color-mix(in srgb, var(--green-fill) 6%, var(--card))" },
+  checkout: { card: "color-mix(in srgb, var(--red-fill) 12%, var(--card))", border: "transparent", body: "color-mix(in srgb, var(--red-fill) 6%, var(--card))" },
+  bienvenida: { card: "color-mix(in srgb, var(--tint) 12%, var(--card))", border: "transparent", body: "color-mix(in srgb, var(--tint) 6%, var(--card))" },
+  otro: { card: "var(--card)", border: "transparent", body: "var(--fill)" }
 };
 
 // Agrupa un array de mensajes por título base, juntando la versión en
@@ -510,7 +510,7 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente, copiar = false }) {
       setTimeout(() => setCopiado(false), 1600);
     };
     return (
-      <div className={`flex w-full sm:w-auto items-stretch min-h-11 sm:min-h-10 rounded-xl sm:rounded-full overflow-hidden text-white text-[13px] sm:text-sm font-semibold shadow-md shadow-black/20 ${copiado ? "bg-emerald-600" : gradiente}`}>
+      <div className={`flex w-full sm:w-auto items-stretch min-h-11 sm:min-h-10 rounded-xl sm:rounded-full overflow-hidden text-white text-[13px] sm:text-sm font-semibold ${copiado ? "bg-emerald-600" : gradiente}`}>
         <button
           type="button"
           onClick={onCopiar}
@@ -539,7 +539,7 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente, copiar = false }) {
       href={url}
       target="_blank"
       rel="noreferrer"
-      className={`group flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-4 rounded-xl sm:rounded-full text-white text-[13px] sm:text-sm font-semibold shadow-md shadow-black/20 transition duration-150 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
+      className={`group flex w-full sm:w-auto items-center justify-center sm:justify-start gap-1.5 sm:gap-2 min-h-11 sm:min-h-10 px-2.5 sm:px-4 rounded-xl sm:rounded-full text-white text-[13px] sm:text-sm font-semibold transition duration-150 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${gradiente}`}
     >
       <Icono size={16} className="shrink-0" />
       <span className="leading-tight text-center sm:text-left">{etiqueta}</span>
@@ -554,12 +554,12 @@ function EnlacesAnuncio({ listing, enlaces, guia }) {
   const zafiro = urlGeneral && !/airbnb\./i.test(urlGeneral) ? urlGeneral : "";
   const e = enlaces || {};
   const botones = [
-    { etiqueta: "Airbnb", url: airbnb, Icono: Home, gradiente: "bg-gradient-to-r from-[#ff5a5f] to-[#d9264f]" },
-    { etiqueta: "Zafiro PM", url: zafiro, Icono: Sparkles, gradiente: "bg-gradient-to-r from-[#2f6fed] to-[#1e3a8a]" },
-    { etiqueta: "Guía huésped", url: guia ? String(guia).replace("guia.zafiropm.com", "auditoria.zafiropm.com") : "", Icono: BookOpen, gradiente: "bg-gradient-to-r from-[#0d9488] to-[#115e59]" },
-    { etiqueta: "Google Maps", url: e.googleMaps || "", Icono: MapPin, gradiente: "bg-gradient-to-r from-[#34a853] to-[#1a73e8]", copiar: true },
-    { etiqueta: "Waze", url: e.waze || "", Icono: Navigation, gradiente: "bg-gradient-to-r from-[#33ccff] to-[#0b8fd1]", copiar: true },
-    { etiqueta: "Localbird", url: e.localbird || "", Icono: Compass, gradiente: "bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]", copiar: true },
+    { etiqueta: "Airbnb", url: airbnb, Icono: Home, gradiente: "bg-[#ff3b30]" },
+    { etiqueta: "Zafiro PM", url: zafiro, Icono: Sparkles, gradiente: "bg-[#007aff]" },
+    { etiqueta: "Guía huésped", url: guia ? String(guia).replace("guia.zafiropm.com", "auditoria.zafiropm.com") : "", Icono: BookOpen, gradiente: "bg-[#30b0c7]" },
+    { etiqueta: "Google Maps", url: e.googleMaps || "", Icono: MapPin, gradiente: "bg-[#34c759]", copiar: true },
+    { etiqueta: "Waze", url: e.waze || "", Icono: Navigation, gradiente: "bg-[#32ade6]", copiar: true },
+    { etiqueta: "Localbird", url: e.localbird || "", Icono: Compass, gradiente: "bg-[#af52de]", copiar: true },
   ];
   return (
     <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
@@ -619,7 +619,7 @@ function InventarioCard({ inventario }) {
           </div>
         ))}
         <button type="button" onClick={copiar}
-          className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700">
+          className="rounded-lg bg-blue-900 px-3 py-1.5 text-xs font-semibold text-white">
           {copiado ? "¡Copiado!" : "Copiar inventario"}
         </button>
       </div>
@@ -753,16 +753,16 @@ function PropertyView({ property }) {
               <p className="text-xs font-bold text-amber-500 uppercase tracking-wide mb-1.5 flex items-center gap-1.5">
                 ⚠️ Requisitos para el Check-In
               </p>
-              <p className="text-sm font-semibold text-white"><Highlight text={property.requisitosCheckIn.resumen} /></p>
+              <p className="text-sm font-semibold text-slate-900"><Highlight text={property.requisitosCheckIn.resumen} /></p>
               {property.requisitosCheckIn.detalle && (
-                <p className="text-sm text-white/90 mt-1"><Highlight text={property.requisitosCheckIn.detalle} /></p>
+                <p className="text-sm text-slate-900 mt-1"><Highlight text={property.requisitosCheckIn.detalle} /></p>
               )}
               {property.requisitosCheckIn.link && (
                 <a
                   href={property.requisitosCheckIn.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-2 text-sm font-semibold text-white underline"
+                  className="inline-block mt-2 text-sm font-semibold text-blue-900 underline"
                 >
                   {property.requisitosCheckIn.linkLabel || "Abrir enlace"} →
                 </a>
@@ -786,7 +786,7 @@ function PropertyView({ property }) {
                 const el = document.getElementById(`unidad-${u.id}`);
                 if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className="rounded-full border border-blue-300 bg-white px-3 py-1.5 text-sm font-semibold text-blue-900 hover:bg-blue-50 active:bg-blue-100"
+              className="rounded-full bg-blue-50 px-3.5 py-1.5 text-sm font-semibold text-blue-900"
             >
               {u.name}{u.num ? ` · ${u.num}` : ""}
             </button>
@@ -1491,7 +1491,7 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
           <p className="text-xs text-slate-400 mt-0.5">Toca el nombre para copiar el link y pegarlo en el mensaje al huésped.</p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {general.localbirdGuias.map((g) => (
-              <BotonEnlace key={g.id || g.url} etiqueta={g.nombre} url={g.url} Icono={Compass} gradiente="bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]" copiar />
+              <BotonEnlace key={g.id || g.url} etiqueta={g.nombre} url={g.url} Icono={Compass} gradiente="bg-[#af52de]" copiar />
             ))}
           </div>
         </div>
@@ -1857,9 +1857,40 @@ function _rellenarDesdeAnuncio(unidad, d) {
 
 // Secciones del formulario de Admin: agrupan por tipo de información y cada
 // una lleva su propio tono de azul (borde de la sección y de sus fichas).
+// Apariencia (estilo iOS): automática según el dispositivo, o fija clara/oscura.
+function SelectorApariencia() {
+  const leer = () => { try { return localStorage.getItem("sofia-tema") || "auto"; } catch { return "auto"; } };
+  const [modo, setModo] = useState(leer);
+  const elegir = (m) => {
+    setModo(m);
+    try { m === "auto" ? localStorage.removeItem("sofia-tema") : localStorage.setItem("sofia-tema", m); } catch { /* sin storage */ }
+    if (m === "auto") document.documentElement.removeAttribute("data-tema");
+    else document.documentElement.setAttribute("data-tema", m);
+  };
+  const opciones = [["auto", "Automático"], ["claro", "Claro"], ["oscuro", "Oscuro"]];
+  return (
+    <div className="px-3 pb-2 pt-1">
+      <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Apariencia</p>
+      <div role="group" aria-label="Apariencia" className="flex rounded-[10px] bg-slate-100 p-0.5">
+        {opciones.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={modo === id}
+            onClick={() => elegir(id)}
+            className={`flex-1 rounded-[8px] py-1.5 text-[13px] font-medium ${modo === id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SeccionAdmin({ tono, titulo, descripcion, children }) {
   return (
-    <section className="seccion-admin space-y-3 rounded-3xl p-3" style={{ "--tono": tono, background: `${tono}14`, border: `1px solid ${tono}55` }}>
+    <section className="seccion-admin space-y-3 rounded-3xl p-3" style={{ "--tono": tono, background: `color-mix(in srgb, ${tono} 9%, transparent)` }}>
       <div className="px-1 pt-1">
         <p className="text-sm font-bold" style={{ color: tono }}>{titulo}</p>
         {descripcion && <p className="text-[11px] text-slate-400 mt-0.5">{descripcion}</p>}
@@ -2168,7 +2199,7 @@ function MercadeoCard({ texto }) {
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <p className="text-sm text-slate-700 whitespace-pre-line">{texto}</p>
         <button type="button" onClick={copiar}
-          className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700">
+          className="rounded-lg bg-blue-900 px-3 py-1.5 text-xs font-semibold text-white">
           {copiado ? "¡Copiado!" : "Copiar mensaje"}
         </button>
       </div>
@@ -2924,7 +2955,7 @@ function InformeMensualPanel({ adminKey }) {
       {informe && (
         <div className="space-y-3 pt-2 border-t border-slate-100">
           <p className="text-sm text-slate-700">
-            <span className="font-semibold text-2xl text-white"><Contador valor={informe.total_consultas} /></span> consultas en {nombresMes[informe.mes - 1]} {informe.anio}
+            <span className="font-semibold text-2xl text-slate-900"><Contador valor={informe.total_consultas} /></span> consultas en {nombresMes[informe.mes - 1]} {informe.anio}
           </p>
 
           {informe.total_consultas > 0 && (
@@ -3010,7 +3041,7 @@ function InfoTip({ texto }) {
       {abierto && (
         <span
           className="absolute z-30 left-0 top-5 w-56 text-[11px] font-normal normal-case leading-snug text-slate-200 rounded-lg p-2.5 shadow-lg"
-          style={{ background: "#1a2438", border: "1px solid #334155" }}
+          style={{ background: "var(--fill2)", border: "0.5px solid var(--sep)" }}
         >
           {texto}
         </span>
@@ -3044,10 +3075,10 @@ function DonutMulti({ titulo, entradas, colorPara, infoTexto }) {
       <p className="text-sm font-semibold text-slate-800 self-start mb-3">{titulo}{infoTexto && <InfoTip texto={infoTexto} />}</p>
       <div
         className="relative w-28 h-28 rounded-full transition-all duration-700"
-        style={{ background: total ? `conic-gradient(${paradas.join(", ")})` : "#1a2438" }}
+        style={{ background: total ? `conic-gradient(${paradas.join(", ")})` : "var(--fill)" }}
       >
-        <div className="absolute inset-3 rounded-full flex items-center justify-center" style={{ background: "#131c2e" }}>
-          <span className="text-xl font-extrabold text-white"><Contador valor={pctDominante} sufijo="%" /></span>
+        <div className="absolute inset-3 rounded-full flex items-center justify-center" style={{ background: "var(--card)" }}>
+          <span className="text-xl font-extrabold text-slate-900"><Contador valor={pctDominante} sufijo="%" /></span>
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-3 text-xs text-slate-400">
@@ -3082,7 +3113,7 @@ function TarjetaAlerta({ vacia, tituloVacio, subtituloVacio, tituloConDatos, dat
       <div className="rounded-2xl border p-4 flex items-start gap-3" style={{ background: "#10261c", borderColor: "#1e3a2c" }}>
         <span className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-white text-xs" style={{ background: "#16a34a" }}>✓</span>
         <div>
-          <p className="text-sm font-semibold text-white">{tituloVacio}</p>
+          <p className="text-sm font-semibold text-slate-900">{tituloVacio}</p>
           <p className="text-xs text-slate-400 mt-0.5">{subtituloVacio}</p>
         </div>
       </div>
@@ -3090,7 +3121,7 @@ function TarjetaAlerta({ vacia, tituloVacio, subtituloVacio, tituloConDatos, dat
   }
   return (
     <div className="rounded-2xl border p-4" style={{ background: "#2a2311", borderColor: "#4a3a12" }}>
-      <p className="text-sm font-semibold text-white mb-2">⚠️ {tituloConDatos}</p>
+      <p className="text-sm font-semibold text-slate-900 mb-2">⚠️ {tituloConDatos}</p>
       {Object.entries(datos).sort((a, b) => b[1] - a[1]).map(([prop, n]) => (
         <p key={prop} className="text-xs text-amber-200 flex justify-between py-0.5">
           <span>{prop}</span><span className="font-semibold">{n}</span>
@@ -4778,6 +4809,7 @@ export default function App() {
           {menuOpen && (
             <div className="px-4 sm:px-6 lg:px-8 pb-3 max-h-[60vh] overflow-y-auto sofia-menu-desplegable">
               <div className="flex flex-col gap-1 border-t border-slate-100 pt-2">
+                <SelectorApariencia />
                 {["sanjose", "jaco", "guanacaste"].map((groupId, gi) => {
                   const items = navItems.filter((i) => i.group === groupId);
                   if (items.length === 0) return null;
