@@ -3256,7 +3256,7 @@ const NIVEL_REVISION = {
 
 function _rNorm(s) { return String(s ?? "").toLowerCase().replace(/\s+/g, ""); }
 function _rHora(txt) {
-  const m = String(txt || "").toLowerCase().match(/(\d{1,2})(?::\d\d)?\s*(a\.?\s?m|p\.?\s?m)/);
+  const m = String(txt || "").toLowerCase().match(/(\d{1,2})(?:\s*:\s*\d\d)?\s*(a\.?\s?m|p\.?\s?m)/);
   if (!m) return null;
   let h = +m[1];
   const pm = m[2].startsWith("p");
