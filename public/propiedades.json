@@ -892,9 +892,7 @@
             "url": "https://guia.zafiropm.com/g/f8c4298f-857c-4c28-b333-fe5e9fdcecad"
           },
           "destacadosMarketing": "Casa Providencia 97 es una majestuosa villa de lujo de 940 m² recién construida (2026), ubicada en la prestigiosa comunidad privada de Hacienda Pinilla, Guanacaste. Concebida para grupos grandes, retiros corporativos o reuniones familiares de hasta 22 personas, la propiedad ofrece 7 recámaras, 7 baños, piscina privada, terraza con asador y estacionamiento para 6 vehículos. Su ubicación dentro de la reserva de Hacienda Pinilla brinda acceso a más de 3 millas de costa privada, al icónico restaurante Lola's en Playa Avellanas, campo de golf de 18 hoyos, canchas de tenis, senderos de bicicleta y la cercanía (15 minutos) a la activa vida nocturna de Tamarindo.",
-          "camposPersonalizados": {
-            "vacio_d435b070": "Los carros de golf son para 4 y 6 personas. Costo por semana dependiendo de la cantidad de personas y la temporada."
-          },
+          "camposPersonalizados": {},
           "checkin": [
             {
               "id": "providencia-main-ingreso",
@@ -906,7 +904,14 @@
             "googleMaps": "https://maps.app.goo.gl/RsatJocHoAS4vyho6",
             "waze": "https://waze.com/ul?ll=10.250222,-85.839389&navigate=yes",
             "localbird": "https://p.localbird.io/zafiro-tamarindo"
-          }
+          },
+          "vaciosResueltos": [
+            {
+              "id": "vacio_d435b070",
+              "pregunta": "Me consultan esto de casa providencia... ¡Hola, Michelle! Queremos hospedarnos en tu alojamiento durante una semana en enero. ¿Es una propiedad nueva? ¿Hay alguna evaluación de grupos multifamiliares que se hayan hospedado? Me pregunto si ofreces algún servicio de concierge. Esperamos poder rentar un carrito de golf y, tal vez, contratar a un chef para algunas noches. Algunas otras propiedades de la zona tienen más amenidades, pero solo queremos un poco más de información sobre la propiedad. Muc",
+              "respuesta": "Los carros de golf son para 4 y 6 personas. Costo por semana dependiendo de la cantidad de personas y la temporada."
+            }
+          ]
         }
       ],
       "messages": [],
@@ -1090,9 +1095,7 @@
             "comoLlegar": "https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922"
           },
           "destacadosMarketing": "Lagos de Palma Real (Del Roble Refuge - LPR 241) es una distinguida villa de arquitectura hispana ubicada dentro del exclusivo residencial Hacienda Pinilla en Guanacaste. Diseñada para hospedar hasta 10 personas en un ambiente de confort total, cuenta con 3 amplias habitaciones (cada una con su propio baño privado, total 4.5 baños), concepto indoor-outdoor, área de parrilla y un entorno pacífico rodeado de jardines. Su ubicación estratégica permite disfrutar de la privacidad de un entorno residencial cerrado con la ventaja de estar inmerso en más de 4,500 acres de reserva natural con acceso a playas vírgenes, campo de golf profesional, canchas de tenis y opción de acceso al Beach Club frente al mar.",
-          "camposPersonalizados": {
-            "vacio_2667c56d": "No cuenta con Gimnasio"
-          },
+          "camposPersonalizados": {},
           "checkin": [
             {
               "id": "roble-241-ingreso",
@@ -1104,7 +1107,14 @@
             "googleMaps": "https://maps.google.com/maps?daddr=10.252623753755,-85.850157275922",
             "waze": "https://waze.com/ul?ll=10.252623753755,-85.850157275922&navigate=yes",
             "localbird": "https://p.localbird.io/zafiro-tamarindo"
-          }
+          },
+          "vaciosResueltos": [
+            {
+              "id": "vacio_2667c56d",
+              "pregunta": "Me están consultando La casa 241 palma real tiene gimnasio o en Hacienda Pinilla",
+              "respuesta": "No cuenta con Gimnasio"
+            }
+          ]
         }
       ],
       "messages": [],
@@ -2665,9 +2675,7 @@
           "parqueo": "304",
           "whatsapp": "NO",
           "destacadosMarketing": "Qbo Skyhomes (Apartamento 1422) es un sofisticado condominio ejecutivo ubicado en el elegante sector residencial de Rohrmoser, San José, directamente frente al tranquilo Parque del Café. Diseñado para hasta 4 personas, la unidad combina interiores de diseño con vistas hacia las montañas del Valle Central. Su ubicación es altamente estratégica para diplomáticos, ejecutivos y turistas de ciudad: conecta de forma directa con el Aeropuerto Internacional Juan Santamaría (SJO a 15 min), La Sabana y Escazú. La torre destaca por sus amenidades de clase mundial: piscina semi-olímpica, jacuzzis de contraste, gimnasio de dos niveles (cardio en piso 15), saunas, salas de masaje, área de coworking y un jacuzzi panorámico en la azotea del piso 15.",
-          "camposPersonalizados": {
-            "vacio_ccac3d96": "Si tene lavadora y si se aceptan mascotas con un fee de $50 adicionl"
-          },
+          "camposPersonalizados": {},
           "listing": {
             "airbnbUrl": "https://www.airbnb.co.cr/rooms/1208016271787282268"
           },
@@ -2675,7 +2683,14 @@
             "googleMaps": "https://maps.app.goo.gl/keX7Qm7vVfgr4MGp7",
             "waze": "https://waze.com/ul?ll=9.9428069,-84.1161048&navigate=yes",
             "localbird": "https://p.localbird.io/zafiro-costa-rica"
-          }
+          },
+          "vaciosResueltos": [
+            {
+              "id": "vacio_ccac3d96",
+              "pregunta": "El QBO tiene lavadora ? Y acepta mascotas ?",
+              "respuesta": "Si tene lavadora y si se aceptan mascotas con un fee de $50 adicionl"
+            }
+          ]
         }
       ],
       "messages": [],
@@ -2838,16 +2853,29 @@
             "comoLlegar": "Link Google maps https://maps.app.goo.gl/tBEjYvhh8T2WEMut6"
           },
           "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
-          "camposPersonalizados": {
-            "vacio_71257a78": "el aire acondicionado queda en la sala y en la cocina, en los cuartos solo hay abanico",
-            "vacio_f4c648a0": "Si cabe un Pickup de tamaño normal.",
-            "vacio_f8898f5a": "el costo de parque extra en Urban de 20$ por dia. y se paga al simpe 88314833"
-          },
+          "camposPersonalizados": {},
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/ZpcAuXnENDiSNQee6",
             "waze": "https://waze.com/ul?ll=9.9328266,-84.0658188&navigate=yes",
             "localbird": "https://p.localbird.io/zafiro-costa-rica"
-          }
+          },
+          "vaciosResueltos": [
+            {
+              "id": "vacio_71257a78",
+              "pregunta": "Hola! Dónde está el aire acondicionado del apartamento? \n1208b",
+              "respuesta": "el aire acondicionado queda en la sala y en la cocina, en los cuartos solo hay abanico"
+            },
+            {
+              "id": "vacio_f4c648a0",
+              "pregunta": "Preguntan de la 1208B Urban, Hola buenas quería reservar pero tengo la duda si en el parqueo cabe un pick up???\n\nLa reserva sería para esta noche",
+              "respuesta": "Si cabe un Pickup de tamaño normal."
+            },
+            {
+              "id": "vacio_f8898f5a",
+              "pregunta": "Consultan de la 1208B\n\nGracias, y para un parqueo extra como puedo hacer?",
+              "respuesta": "el costo de parque extra en Urban de 20$ por dia. y se paga al simpe 88314833"
+            }
+          ]
         },
         {
           "id": "u1411",
@@ -2888,14 +2916,19 @@
             "comoLlegar": "Google maps: https://maps.app.goo.gl/oJersTwJwXquxQ239"
           },
           "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
-          "camposPersonalizados": {
-            "vacio_67636496": "El apartamento tiene tres habitaciones, dos baños, una cocina bien equipada"
-          },
+          "camposPersonalizados": {},
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/ZpcAuXnENDiSNQee6",
             "waze": "https://waze.com/ul?ll=9.9328266,-84.0658188&navigate=yes",
             "localbird": "https://p.localbird.io/zafiro-costa-rica"
-          }
+          },
+          "vaciosResueltos": [
+            {
+              "id": "vacio_67636496",
+              "pregunta": "Hola buenas tardes, me podria dar mas informacion de la distribución de los cuartos y baños? gracias!\nUrbn1411",
+              "respuesta": "El apartamento tiene tres habitaciones, dos baños, una cocina bien equipada"
+            }
+          ]
         }
       ],
       "messages": [

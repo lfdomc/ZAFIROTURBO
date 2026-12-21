@@ -838,6 +838,8 @@ function PropertyView({ property }) {
       )}
 
       {property.mercadeo && <MercadeoCard texto={property.mercadeo} />}
+
+      <VaciosResueltosCard property={property} />
     </div>
   );
 }
@@ -1904,6 +1906,7 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
       </label>
 
       <InventarioEditor value={unidad.inventario} onChange={(v) => set("inventario", v)} />
+      <VaciosResueltosEditor value={unidad.vaciosResueltos} onChange={(v) => set("vaciosResueltos", v)} titulo="Preguntas de huéspedes ya resueltas de esta unidad (Sofía las usa para responder)" />
 
       <label className="block text-xs text-slate-500 pt-2 border-t border-slate-100">
         Nota interna de esta unidad (nunca se le muestra al huésped)
@@ -1930,6 +1933,51 @@ function UnitsEditor({ unidades, onChange, camposUnidad }) {
       <button onClick={agregar} className="w-full rounded-xl border border-dashed border-slate-300 py-2.5 text-sm text-slate-500 hover:border-blue-800 hover:text-blue-900 flex items-center justify-center gap-1.5">
         <Plus size={15} /> Agregar unidad (casa/apartamento)
       </button>
+    </div>
+  );
+}
+
+function VaciosResueltosCard({ property }) {
+  const filas = [];
+  (property.vaciosResueltos || []).forEach((v) => filas.push({ donde: "Toda la propiedad", ...v }));
+  (property.units || []).forEach((u) => {
+    (u.vaciosResueltos || []).forEach((v) => filas.push({ donde: `${u.name}${u.num ? ` · ${u.num}` : ""}`, ...v }));
+  });
+  if (!filas.length) return null;
+  return (
+    <div className="space-y-2">
+      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Preguntas de huéspedes ya resueltas</p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+        {filas.map((v, i) => (
+          <div key={i} className="text-sm text-slate-700 border-b border-slate-100 last:border-0 pb-2 last:pb-0">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{v.donde}</p>
+            <p className="mt-0.5 whitespace-pre-line"><span className="font-semibold">Pregunta:</span> <Highlight text={v.pregunta || ""} /></p>
+            <p className="mt-0.5 whitespace-pre-line"><span className="font-semibold">Respuesta:</span> <Highlight text={v.respuesta || ""} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function VaciosResueltosEditor({ value, onChange, titulo }) {
+  const lista = value || [];
+  const set = (i, campo, v) => onChange(lista.map((x, j) => (j === i ? { ...x, [campo]: v } : x)));
+  const quitar = (i) => onChange(lista.filter((_, j) => j !== i));
+  const agregar = () => onChange([...lista, { pregunta: "", respuesta: "" }]);
+  return (
+    <div className="space-y-2 pt-2 border-t border-slate-100">
+      <p className="text-xs text-slate-500">{titulo}</p>
+      {lista.map((v, i) => (
+        <div key={v.id || i} className="rounded-lg border border-slate-200 p-2 space-y-1.5">
+          <textarea value={v.pregunta || ""} onChange={(e) => set(i, "pregunta", e.target.value)} rows={2} placeholder="Pregunta del huésped"
+            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <textarea value={v.respuesta || ""} onChange={(e) => set(i, "respuesta", e.target.value)} rows={2} placeholder="Respuesta del equipo"
+            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm" />
+          <button type="button" onClick={() => quitar(i)} className="text-xs text-red-600 flex items-center gap-1"><Trash2 size={13} /> Quitar</button>
+        </div>
+      ))}
+      <button type="button" onClick={agregar} className="text-xs text-blue-900 font-medium flex items-center gap-1"><Plus size={13} /> Agregar pregunta resuelta</button>
     </div>
   );
 }
@@ -1964,6 +2012,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
     quickInfo: base.quickInfo || [], rules: base.rules || [],
     camposPersonalizados: base.camposPersonalizados || {},
     mercadeo: base.mercadeo || "",
+    vaciosResueltos: base.vaciosResueltos || [],
   });
   const [units, setUnits] = useState(base.units || []);
   const [messages, setMessages] = useState(base.messages || []);
@@ -1996,6 +2045,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
     onGuardar({
       ...form, units, messages,
       mercadeo: form.mercadeo.trim() || undefined,
+      vaciosResueltos: form.vaciosResueltos.length ? form.vaciosResueltos : undefined,
       publicInfo,
       localExperiences: tieneLocalExp ? localExperiences : undefined,
       correoTemplate: tieneCorreo ? correoTemplate : undefined,
@@ -2042,6 +2092,11 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
         <p className="text-xs text-slate-500">Texto genérico de la propiedad, sin cuartos ni capacidades (varían por unidad). Cuando el mensaje de Telegram incluye la palabra "mercadeo", Sofía responde la pregunta y agrega este texto como extra al final.</p>
         <textarea value={form.mercadeo} onChange={(e) => set("mercadeo", e.target.value)}
           rows={10} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <VaciosResueltosEditor value={form.vaciosResueltos} onChange={(v) => set("vaciosResueltos", v)}
+          titulo="Preguntas resueltas de toda la propiedad (las de una unidad se editan en la unidad)" />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
