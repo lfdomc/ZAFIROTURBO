@@ -5064,6 +5064,47 @@ export default function App() {
   const selectedProperty = DATA.properties.find((p) => p.id === selected);
   const touchInicio = React.useRef(null); // para detectar deslizamiento (swipe) entre propiedades en mobile
 
+  // Al llegar desde un resultado del buscador, baja hasta la primera palabra resaltada
+  // (en vez de quedarse arriba de la página). Reintenta unos instantes porque la
+  // propiedad se pinta recién después de cambiar `selected`.
+  useEffect(() => {
+    const term = (highlightTerm || "").trim();
+    if (!term || selected === "home") return undefined;
+    let intentos = 0;
+    const t = setInterval(() => {
+      intentos += 1;
+      const marca = document.querySelector("mark.bg-yellow-200");
+      if (marca) {
+        clearInterval(t);
+        marca.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      // Hay textos que no pasan por <Highlight> (datos de la unidad, extras…): se busca
+      // el término en el texto visible de la página y se marca con un contorno temporal.
+      if (intentos >= 3) {
+        const buscado = normalizeStr(term);
+        const raiz = document.querySelector("main") || document.body;
+        const caminante = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+        let nodo;
+        while ((nodo = caminante.nextNode())) {
+          const el = nodo.parentElement;
+          if (!el || /^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(el.tagName) || el.closest("[role=dialog]")) continue;
+          if (!normalizeStr(nodo.nodeValue).includes(buscado)) continue;
+          if (!(el.offsetWidth || el.offsetHeight || el.getClientRects().length)) continue; // oculto
+          clearInterval(t);
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          const previo = el.style.outline;
+          el.style.outline = "2px solid #facc15";
+          el.style.borderRadius = "6px";
+          setTimeout(() => { el.style.outline = previo; }, 3500);
+          return;
+        }
+      }
+      if (intentos >= 10) clearInterval(t);
+    }, 150);
+    return () => clearInterval(t);
+  }, [selected, highlightTerm]);
+
   const goToProperty = (id, term) => {
     setSelected(id);
     setSearch("");
