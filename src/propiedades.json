@@ -871,7 +871,7 @@
             "Habitación 7: 1 cama King (principal)"
           ],
           "listing": {
-            "url": "https://www.airbnb.mx/rooms/1757383237540886870",
+            "url": "https://zafiropm.hostify.club/listing/400045867",
             "beds": 13,
             "title": "Villa nueva de 7 recámaras con alberca · Hacienda Pinilla",
             "guests": 22,
@@ -1839,7 +1839,7 @@
             }
           ],
           "listing": {
-            "url": "https://zafiropm.hostify.club/listing/400045451",
+            "url": "https://zafiropm.hostify.club/listing/400045610",
             "beds": 4,
             "title": "Lévita Nosara — Mountain-Top Retreat with Ocean View",
             "guests": 6,
@@ -2001,7 +2001,9 @@
             "waze": "https://waze.com/ul/hd1eydp96g",
             "localbird": "https://p.localbird.io/zafiro-jaco"
           },
-          "listing": {}
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400047218"
+          }
         }
       ],
       "messages": [],
@@ -3463,7 +3465,7 @@
             }
           ],
           "listing": {
-            "url": "",
+            "url": "https://zafiropm.hostify.club/listing/400051422",
             "beds": 3,
             "title": "Vista al mar en Mar a Mar Caletas · 2 hab. para 6",
             "guests": 6,
@@ -3675,7 +3677,7 @@
             }
           ],
           "listing": {
-            "url": "",
+            "url": "https://zafiropm.hostify.club/listing/400050512",
             "beds": 6,
             "title": "Casa Armonía · Villa 4 hab. con piscina en Pinilla",
             "guests": 8,
