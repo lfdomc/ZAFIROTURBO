@@ -3457,6 +3457,7 @@ function DashboardView() {
 
 function FaqsPanel({ adminKey }) {
   const [general, setGeneral] = useState(null);
+  const [abierto, setAbierto] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
@@ -3499,7 +3500,11 @@ function FaqsPanel({ adminKey }) {
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
-      <p className="text-sm font-semibold text-slate-800 mb-1">Preguntas frecuentes (FAQs generales)</p>
+      <button type="button" onClick={() => setAbierto(!abierto)} className="w-full flex items-center justify-between text-left">
+        <span className="text-sm font-semibold text-slate-800">Preguntas frecuentes (FAQs generales) ({general.faqs.length})</span>
+        {abierto ? <ChevronUp size={18} className="text-slate-400 shrink-0" /> : <ChevronDown size={18} className="text-slate-400 shrink-0" />}
+      </button>
+      {abierto && (<div className="mt-1">
       <p className="text-xs text-slate-400 mb-3">
         Se aplican a las 13 propiedades por igual — si algo solo aplica a una propiedad puntual, va en los
         datos de esa propiedad, no acá.
@@ -3541,6 +3546,7 @@ function FaqsPanel({ adminKey }) {
         {aviso && <p className="text-xs text-emerald-700">{aviso}</p>}
         {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
+      </div>)}
     </div>
   );
 }
