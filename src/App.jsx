@@ -5029,6 +5029,9 @@ export default function App() {
 
         if (u.listing) {
           push(u.listing.title, `${p.name} · ficha pública`, p.id, `${p.name} ${u.name} ${u.listing.title} ${u.listing.description}`);
+          if (u.listing.airbnbTitle) {
+            push(u.listing.airbnbTitle, `${p.name} · ${u.name} · título en Airbnb`, p.id, `${p.name} ${u.name} ${u.listing.airbnbTitle} anuncio airbnb`);
+          }
         }
 
         if (u.guiaDigital) {
