@@ -393,16 +393,6 @@ function ListingGallery({ listing }) {
             Ver las {listing.images.length} fotos en pantalla completa <ChevronRight size={12} />
           </button>
         )}
-        {listing.url && listing.url !== listing.airbnbUrl && (
-          <a href={listing.url} target="_blank" rel="noreferrer" className="text-blue-900 text-xs font-semibold underline">
-            Ver ficha pública en Zafiro PM ↗
-          </a>
-        )}
-        {listing.airbnbUrl && (
-          <a href={listing.airbnbUrl} target="_blank" rel="noreferrer" className="block text-blue-900 text-xs font-semibold underline mt-1">
-            Ver anuncio en Airbnb ↗
-          </a>
-        )}
       </div>
 
       {lightboxIndex !== null && (
