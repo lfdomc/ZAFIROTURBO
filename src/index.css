@@ -223,9 +223,17 @@ a.underline:active { opacity: 0.6; }
 }
 
 
-/* Reporte de inconsistencias (pestaña Revisión de anuncios): se imprime en
-   blanco y negro, solo el bloque #sofia-reporte-print. */
+/* Reporte de inconsistencias (pestaña Revisión de anuncios): se imprime sobre
+   fondo blanco y con colores de modo claro aunque la app esté en oscuro,
+   solo el bloque #sofia-reporte-print. */
 @media print {
+  html:has(body.imprimiendo-reporte), body.imprimiendo-reporte {
+    color-scheme: light !important;
+    --page: #ffffff !important; --card: #ffffff !important; --fill: #f2f2f7 !important; --fill2: #e5e5ea !important;
+    --sep: #d1d1d6 !important; --label: #000000 !important; --label2: #444444 !important;
+    --sombra: transparent !important; --aro: transparent !important;
+  }
+  body.imprimiendo-reporte #sofia-reporte-print { box-shadow: none !important; }
   body.imprimiendo-reporte { background: #fff !important; }
   html:has(body.imprimiendo-reporte) { background: #fff !important; }
   body.imprimiendo-reporte #sofia-reporte-print, body.imprimiendo-reporte #sofia-reporte-print * { visibility: visible; }

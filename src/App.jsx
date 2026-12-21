@@ -3549,31 +3549,43 @@ function _fechaCorta(iso) {
 const _PROPS_FUERA_REPORTE = ["farmstay"]; // Heavenly Highlands: la administra otra persona por ahora
 
 function ReporteInconsistencias({ resultados, propiedades }) {
-  const [dest, setDest] = useState("airbnb");
+  const [dest, setDest] = useState("consolidado");
   const [fuera, setFuera] = useState(_PROPS_FUERA_REPORTE);
   const fecha = new Date().toLocaleDateString("es-CR", { day: "numeric", month: "long", year: "numeric" });
   const guiaUrl = (u, p) => String(((u.guiaDigital || {}).url) || ((p.guiaDigital || {}).url) || "").replace("guia.zafiropm.com", "auditoria.zafiropm.com");
-  const secciones = resultados
+  const seccionesPara = (d) => resultados
     .filter((r) => !fuera.includes(r.id))
     .map((r) => {
       const prop = propiedades.find((p) => p.id === r.id) || {};
-      const filas = r.items.filter((it) => it.det && it.det.dest === dest);
+      const filas = r.items.filter((it) => it.det && it.det.dest === d);
       const unidadesProp = prop.units || [];
       const enlaces = (it) => {
         const etiquetas = it.unidad === "Todas las unidades" ? unidadesProp.map((u) => u.name || u.num || u.id) : String(it.unidad || "").split(", ").filter(Boolean);
         return unidadesProp
           .filter((u) => etiquetas.includes(u.name || u.num || u.id))
-          .map((u) => ({ etiqueta: u.name || u.num || u.id, url: dest === "airbnb" ? (u.listing || {}).airbnbUrl : guiaUrl(u, prop) }))
+          .map((u) => ({ etiqueta: u.name || u.num || u.id, url: d === "airbnb" ? (u.listing || {}).airbnbUrl : guiaUrl(u, prop) }))
           .filter((x) => x.url);
       };
       return { id: r.id, nombre: r.nombre, filas: filas.map((it) => ({ ...it, enlaces: enlaces(it) })) };
     })
-    .filter((s) => s.filas.length > 0);
-  const total = secciones.reduce((a, s) => a + s.filas.length, 0);
+    .filter((x) => x.filas.length > 0);
+  const partes = dest === "consolidado" ? ["airbnb", "guia"] : [dest];
+  const porParte = partes.map((d) => {
+    const secs = seccionesPara(d);
+    return { d, secs, puntos: secs.reduce((a, x) => a + x.filas.length, 0) };
+  });
+  const total = porParte.reduce((a, x) => a + x.puntos, 0);
+  const nProps = new Set(porParte.flatMap((x) => x.secs.map((y) => y.id))).size;
   const titulos = {
+    consolidado: ["Reporte consolidado de inconsistencias", "Datos que no coinciden entre el anuncio de Airbnb, la Guía Huésped Zafiro y la información que usa Zafiro. Primero se listan las solicitudes para Airbnb y después las de la Guía Huésped Zafiro."],
     airbnb: ["Solicitudes para el administrador del anuncio de Airbnb", "Datos que no coinciden entre el anuncio de Airbnb y la información que usa Zafiro."],
     guia: ["Solicitudes para el administrador de la Guía Huésped Zafiro", "Datos de la guía (la que el huésped recibe por mensaje automático) que no coinciden con las otras fuentes, y guías que aún no existen."],
     interno: ["Anexo interno: datos por completar en Información Sofía", "Uso interno de Zafiro. No requiere acción de Airbnb ni de la guía."],
+  };
+  const PARTES_META = {
+    airbnb: { rotulo: "ANUNCIO DE AIRBNB", dirigido: "Dirigido al administrador del anuncio de Airbnb", color: "#b42318" },
+    guia: { rotulo: "GUÍA HUÉSPED ZAFIRO", dirigido: "Dirigido al administrador de la Guía Huésped Zafiro", color: "#0f766e" },
+    interno: { rotulo: "INTERNO", dirigido: "Uso interno de Zafiro", color: "#1e3a8a" },
   };
 
   const imprimir = () => {
@@ -3591,13 +3603,47 @@ function ReporteInconsistencias({ resultados, propiedades }) {
     window.print();
   };
 
+  const tabla = (sec) => (
+    <div key={sec.id} style={{ marginTop: 14 }}>
+      <p style={{ fontSize: 13, fontWeight: 700, color: "#1e3a8a", marginBottom: 4, breakAfter: "avoid" }}>{sec.nombre}</p>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10.5, tableLayout: "fixed" }}>
+          <thead>
+            <tr style={{ background: "#1e3a8a", color: "#fff" }}>
+              {[["Unidad", "13%"], ["Qué se revisó", "12%"], ["Información Sofía", "17%"], ["Anuncio de Airbnb", "17%"], ["Guía Huésped Zafiro", "17%"], ["Qué se solicita", "24%"]].map(([h, w]) => (
+                <th key={h} style={{ width: w, textAlign: "left", padding: "4px 6px", border: "1px solid #cbd5e1", color: "#fff" }}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sec.filas.map((it, i) => (
+              <tr key={i} style={{ pageBreakInside: "avoid", breakInside: "avoid", background: i % 2 ? "#f1f5f9" : "#fff", verticalAlign: "top" }}>
+                <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1", fontWeight: 600, wordBreak: "break-word" }}>
+                  {it.unidad || "Toda la propiedad"}
+                  {it.enlaces.slice(0, 6).map((e) => (
+                    <div key={e.etiqueta} style={{ fontWeight: 400, fontSize: 8.5, color: "#475569", wordBreak: "break-all" }}>{e.url}</div>
+                  ))}
+                </td>
+                <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.dato}</td>
+                <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.sofia}</td>
+                <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.airbnb}</td>
+                <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.guia}</td>
+                <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.solicitud}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-3">
       <div className="no-imprimir rounded-2xl border border-slate-200 bg-white p-4">
         <p className="text-sm font-semibold text-slate-800">Reporte de inconsistencias para enviar</p>
-        <p className="text-xs text-slate-500 mt-1">Elegí a quién va dirigido. En la ventana de impresión escogé "Guardar como PDF". El reporte no incluye claves de WiFi ni códigos de acceso.</p>
+        <p className="text-xs text-slate-500 mt-1">Elegí el reporte. El consolidado trae primero lo de Airbnb y después lo de la Guía Huésped Zafiro, cada parte identificada. En la ventana de impresión escogé "Guardar como PDF". El reporte no incluye claves de WiFi ni códigos de acceso.</p>
         <div className="flex flex-wrap gap-2 mt-3">
-          {[["airbnb", "Anuncio de Airbnb"], ["guia", "Guía Huésped Zafiro"], ["interno", "Interno (Información Sofía)"]].map(([id, label]) => (
+          {[["consolidado", "Consolidado (Airbnb + Guía)"], ["airbnb", "Solo Anuncio de Airbnb"], ["guia", "Solo Guía Huésped Zafiro"], ["interno", "Interno (Información Sofía)"]].map(([id, label]) => (
             <button key={id} onClick={() => setDest(id)} className={`px-3 py-1.5 rounded-full text-xs font-medium ${dest === id ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}>{label}</button>
           ))}
           <button onClick={imprimir} disabled={total === 0} className="ml-auto flex items-center gap-1.5 rounded-lg bg-blue-900 text-white text-sm font-medium px-3 py-1.5 disabled:opacity-50">
@@ -3615,46 +3661,38 @@ function ReporteInconsistencias({ resultados, propiedades }) {
         </div>
       </div>
 
-      <div id="sofia-reporte-print" className="rounded-2xl border border-slate-200 bg-white p-5" style={{ color: "#000" }}>
+      <div id="sofia-reporte-print" className="rounded-2xl border border-slate-200 bg-white p-5" style={{ color: "#000", background: "#fff" }}>
         <h2 style={{ fontSize: 20, fontWeight: 700, color: "#1e3a8a" }}>{titulos[dest][0]}</h2>
         <p style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>Zafiro Property Management · {fecha}</p>
         <p style={{ fontSize: 12, marginTop: 8 }}>{titulos[dest][1]}</p>
         <p style={{ fontSize: 11, color: "#334155", marginTop: 6 }}>
           Se compararon tres fuentes de cada unidad: <b>Información Sofía</b> (la información interna de Zafiro), el <b>Anuncio de Airbnb</b> y la <b>Guía Huésped Zafiro</b>. En cada fila se muestra lo que dice cada fuente y qué se solicita. Toda propuesta debe ser validada por Zafiro antes de aplicarla.
-          {total > 0 ? ` En total: ${total} ${total === 1 ? "punto" : "puntos"} en ${secciones.length} ${secciones.length === 1 ? "propiedad" : "propiedades"}.` : ""}
+          {total > 0 ? ` En total: ${total} ${total === 1 ? "punto" : "puntos"} en ${nProps} ${nProps === 1 ? "propiedad" : "propiedades"}.` : ""}
         </p>
+        {dest === "consolidado" && total > 0 && (
+          <table style={{ marginTop: 8, borderCollapse: "collapse", fontSize: 11 }}>
+            <tbody>
+              {porParte.map((x, k) => (
+                <tr key={x.d}>
+                  <td style={{ padding: "2px 10px 2px 0", fontWeight: 700, color: PARTES_META[x.d].color }}>Parte {k + 1}</td>
+                  <td style={{ padding: "2px 10px 2px 0" }}>{PARTES_META[x.d].rotulo}</td>
+                  <td style={{ padding: "2px 0", color: "#334155" }}>{x.puntos} {x.puntos === 1 ? "solicitud" : "solicitudes"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
         {total === 0 && <p style={{ fontSize: 12, marginTop: 12, color: "#047857" }}>✓ No hay inconsistencias para este destinatario con las propiedades seleccionadas.</p>}
-        {secciones.map((s) => (
-          <div key={s.id} style={{ marginTop: 14 }}>
-            <p style={{ fontSize: 13, fontWeight: 700, color: "#1e3a8a", marginBottom: 4 }}>{s.nombre}</p>
-            <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 10.5, tableLayout: "fixed" }}>
-                <thead>
-                  <tr style={{ background: "#1e3a8a", color: "#fff" }}>
-                    {[["Unidad", "13%"], ["Qué se revisó", "12%"], ["Información Sofía", "17%"], ["Anuncio de Airbnb", "17%"], ["Guía Huésped Zafiro", "17%"], ["Qué se solicita", "24%"]].map(([h, w]) => (
-                      <th key={h} style={{ width: w, textAlign: "left", padding: "4px 6px", border: "1px solid #cbd5e1", color: "#fff" }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {s.filas.map((it, i) => (
-                    <tr key={i} style={{ pageBreakInside: "avoid", breakInside: "avoid", background: i % 2 ? "#f1f5f9" : "#fff", verticalAlign: "top" }}>
-                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1", fontWeight: 600, wordBreak: "break-word" }}>
-                        {it.unidad || "Toda la propiedad"}
-                        {it.enlaces.slice(0, 6).map((e) => (
-                          <div key={e.etiqueta} style={{ fontWeight: 400, fontSize: 8.5, color: "#475569", wordBreak: "break-all" }}>{e.url}</div>
-                        ))}
-                      </td>
-                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.dato}</td>
-                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.sofia}</td>
-                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.airbnb}</td>
-                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.guia}</td>
-                      <td style={{ padding: "4px 6px", border: "1px solid #cbd5e1" }}>{it.det.solicitud}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+        {porParte.map((x, k) => (
+          <div key={x.d} style={dest === "consolidado" && k > 0 ? { breakBefore: "page", pageBreakBefore: "always" } : undefined}>
+            {dest === "consolidado" && (
+              <div style={{ marginTop: 16, background: PARTES_META[x.d].color, color: "#fff", padding: "6px 10px", borderRadius: 4, breakAfter: "avoid" }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: "#fff" }}>PARTE {k + 1} · {PARTES_META[x.d].rotulo}</p>
+                <p style={{ fontSize: 11, color: "#fff" }}>{PARTES_META[x.d].dirigido} · {x.puntos} {x.puntos === 1 ? "solicitud" : "solicitudes"}</p>
+              </div>
+            )}
+            {dest === "consolidado" && x.puntos === 0 && <p style={{ fontSize: 12, marginTop: 8, color: "#047857" }}>✓ Sin solicitudes en esta parte.</p>}
+            {x.secs.map(tabla)}
           </div>
         ))}
       </div>
