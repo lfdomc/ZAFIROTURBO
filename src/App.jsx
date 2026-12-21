@@ -1770,7 +1770,10 @@ function evaluarCompletitud(prop) {
     if (!_utilDato(u.pax)) add(`${nombre}: falta capacidad (pax).`, u.id);
     const l = u.listing || {};
     if (!(_utilDato(l.title) || _utilDato(l.airbnbTitle))) add(`${nombre}: falta el título real del anuncio de Airbnb.`, u.id);
-    if (!(_utilDato(l.airbnbUrl) || _utilDato(l.url))) add(`${nombre}: falta el link del anuncio de Airbnb.`, u.id);
+    if (!_utilDato(l.airbnbUrl)) add(`${nombre}: falta el link del anuncio de Airbnb.`, u.id);
+    const urlZafiro = String(l.url || "");
+    if (!urlZafiro.trim() || urlZafiro.toLowerCase().includes("airbnb.")) add(`${nombre}: falta el link de la ficha en Zafiro PM.`, u.id);
+    if (!(_utilDato(u.guiaDigital?.url) || _utilDato(prop.guiaDigital?.url))) add(`${nombre}: falta la guía de huéspedes (auditoria.zafiropm.com).`, u.id);
     if (!(_utilDato(l.beds) || _utilDato(l.bedrooms))) add(`${nombre}: falta la cantidad de camas/habitaciones.`, u.id);
     if (!_utilDato(l.bathrooms)) add(`${nombre}: falta la cantidad de baños.`, u.id);
   });
