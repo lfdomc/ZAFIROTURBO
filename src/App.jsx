@@ -91,6 +91,7 @@ const GROUP_META = {
     badgeBg: "bg-indigo-50",
     badgeText: "text-indigo-700",
     pillActive: "bg-indigo-600",
+    tinte: "var(--indigo)",
     ring: "ring-indigo-200"
   },
   jaco: {
@@ -99,6 +100,7 @@ const GROUP_META = {
     badgeBg: "bg-amber-50",
     badgeText: "text-amber-700",
     pillActive: "bg-amber-600",
+    tinte: "var(--orange-fill)",
     ring: "ring-amber-200"
   },
   guanacaste: {
@@ -107,6 +109,7 @@ const GROUP_META = {
     badgeBg: "bg-emerald-50",
     badgeText: "text-emerald-700",
     pillActive: "bg-emerald-600",
+    tinte: "var(--green-fill)",
     ring: "ring-emerald-200"
   }
 };
@@ -119,6 +122,12 @@ const GROUP_META = {
    ============================================================================ */
 
 // Mapa rápido propertyId -> grupo (San José / Playa), usado en la tabla de Inicio y el menú
+// Fondos por zona (San José / Jacó / Guanacaste): mezclan el color de la zona
+// con el fondo de la tarjeta, así funcionan igual en modo claro y oscuro.
+const fondoZona = (gm, pct) => ({ background: `color-mix(in srgb, ${gm.tinte} ${pct}%, var(--card))` });
+const panelZona = (gm) => ({ background: `color-mix(in srgb, ${gm.tinte} 13%, transparent)`, boxShadow: `inset 0 0 0 0.5px color-mix(in srgb, ${gm.tinte} 30%, transparent)` });
+const SOMBRA_BOTON = "0 1px 2px var(--sombra), 0 3px 10px -4px var(--sombra)";
+
 const PROPERTY_GROUP = Object.fromEntries(DATA.properties.map((p) => [p.id, p.group]));
 
 /* ============================================================================
@@ -723,7 +732,7 @@ function PropertyView({ property }) {
       <div className="flex flex-col lg:flex-row lg:items-start gap-3 lg:gap-5">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900"><Highlight text={property.name} /></h2>
+            <h2 className="text-[28px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900"><Highlight text={property.name} /></h2>
             {gm && (
               <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full ${gm.badgeBg} ${gm.badgeText}`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${gm.dot}`} />
@@ -1006,7 +1015,8 @@ function MasterTableRow({ row, onOpen }) {
   return (
     <button
       onClick={() => onOpen(row.propertyId)}
-      className={`w-full text-left rounded-2xl border border-slate-200 bg-white p-3.5 flex items-center gap-3 active:bg-slate-50 transition-colors relative overflow-hidden`}
+      className="w-full text-left rounded-2xl p-3.5 flex items-center gap-3 relative overflow-hidden"
+      style={{ ...(gm ? fondoZona(gm, 16) : { background: "var(--card)" }), boxShadow: SOMBRA_BOTON }}
     >
       {gm && <span className={`absolute left-0 top-0 bottom-0 w-1 ${gm.dot}`} />}
       <div className="min-w-0 flex-1 pl-1.5">
@@ -1383,8 +1393,8 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900">Inicio</h2>
-        <p className="text-sm text-slate-500">Información general y acceso rápido a cada propiedad</p>
+        <h2 className="text-[24px] leading-[1.15] lg:text-xl lg:leading-normal font-bold text-slate-900">Inicio</h2>
+        <p className="text-xs sm:text-sm text-slate-500">Información general y acceso rápido a cada propiedad</p>
       </div>
 
       <MapaView compacto onOpenProperty={onOpenProperty} />
@@ -1470,7 +1480,7 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
           if (rows.length === 0) return null;
           const gm = GROUP_META[groupId];
           return (
-            <div key={groupId} className="space-y-2">
+            <div key={groupId} className="space-y-2 rounded-2xl p-2.5" style={panelZona(gm)}>
               <div className="flex items-center gap-1.5 px-1">
                 <span className={`w-2 h-2 rounded-full ${gm.dot}`} />
                 <p className={`text-xs font-bold ${gm.badgeText}`}>{gm.label}</p>
@@ -3961,7 +3971,7 @@ function CorreccionesView() {
     <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
       <div className="space-y-4">
         <div>
-          <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Wand2 size={18} /> Correcciones</h2>
+          <h2 className="text-[28px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Wand2 size={18} /> Correcciones</h2>
           <p className="text-sm text-slate-500">
             Vacíos de información que Sofía no supo responder, y autoaprendizaje de tono a partir de tus correcciones por reply en Telegram.
           </p>
@@ -4098,7 +4108,7 @@ function DashboardLive({ adminKey }) {
     <div className="space-y-4" id="sofia-dashboard-print">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><LayoutDashboard size={18} /> Dashboard</h2>
+          <h2 className="text-[28px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><LayoutDashboard size={18} /> Dashboard</h2>
           <p className="text-sm text-slate-500">
             {informe?.periodo_etiqueta || `${nombresMes[ahora.getMonth()]} ${ahora.getFullYear()}`} · datos guardados en este navegador hasta 5 min, para no golpear la base de datos en cada visita.
           </p>
@@ -4497,7 +4507,7 @@ function AdminView() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-[32px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Settings size={18} /> Admin</h2>
+            <h2 className="text-[28px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Settings size={18} /> Admin</h2>
             <p className="text-sm text-slate-500">Agregar, editar y eliminar propiedades — se guarda en Supabase y el sitio se actualiza solo.</p>
           </div>
           {vista !== "lista" && (
@@ -4601,11 +4611,16 @@ function HojaInferior({ abierta, onCerrar, titulo, children }) {
 }
 
 // Lista agrupada estilo iOS: filas dentro de una tarjeta, con flecha ›.
-function ListaIOS({ titulo, filas }) {
+function ListaIOS({ titulo, filas, zona }) {
+  const gm = zona ? GROUP_META[zona] : null;
   return (
-    <div>
-      {titulo && <p className="px-4 pb-1.5 text-[13px] uppercase tracking-wide text-slate-500">{titulo}</p>}
-      <div className="rounded-[14px] bg-white overflow-hidden">
+    <div className={gm ? "rounded-[18px] p-2" : ""} style={gm ? panelZona(gm) : undefined}>
+      {titulo && (
+        <p className={`px-3 pb-1.5 pt-0.5 text-[13px] font-semibold uppercase tracking-wide flex items-center gap-1.5 ${gm ? gm.badgeText : "text-slate-500"}`}>
+          {gm && <span className={`w-2 h-2 rounded-full ${gm.dot}`} />}{titulo}
+        </p>
+      )}
+      <div className="rounded-[14px] overflow-hidden" style={{ ...(gm ? fondoZona(gm, 16) : { background: "var(--card)" }), boxShadow: SOMBRA_BOTON }}>
         {filas.map((f, i) => (
           <button
             key={f.id}
@@ -4900,7 +4915,7 @@ export default function App() {
                   if (items.length === 0) return null;
                   const gm = GROUP_META[groupId];
                   return (
-                    <div key={groupId} className="mt-2" style={{ animationDelay: `${120 + gi * 20}ms` }}>
+                    <div key={groupId} className="mt-2 rounded-2xl p-2" style={{ animationDelay: `${120 + gi * 20}ms`, ...panelZona(gm) }}>
                       <p className={`sofia-menu-item flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide px-3 mb-1 ${gm.badgeText}`} style={{ animationDelay: `${120 + gi * 20}ms` }}>
                         <span className={`w-1.5 h-1.5 rounded-full ${gm.dot}`} />
                         {gm.label}
@@ -4910,9 +4925,9 @@ export default function App() {
                           <button
                             key={item.id}
                             onClick={() => goToProperty(item.id)}
-                            style={{ animationDelay: `${140 + gi * 20 + ii * 15}ms` }}
-                            className={`sofia-menu-item w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
-                              selected === item.id ? `${gm.pillActive} text-white` : "text-slate-600 active:bg-slate-100"
+                            style={{ animationDelay: `${140 + gi * 20 + ii * 15}ms`, ...(selected === item.id ? { boxShadow: SOMBRA_BOTON } : { ...fondoZona(gm, 20), boxShadow: SOMBRA_BOTON }) }}
+                            className={`sofia-menu-item w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-2 ${
+                              selected === item.id ? `${gm.pillActive} text-white` : "text-slate-800"
                             }`}
                           >
                             {item.name}
@@ -5022,7 +5037,7 @@ export default function App() {
       <HojaInferior abierta={hoja === "props"} onCerrar={() => setHoja(null)} titulo="Propiedades">
         {["sanjose", "jaco", "guanacaste"].map((g) => {
           const filas = navItems.filter((i) => i.group === g).map((i) => ({ id: i.id, nombre: i.name, activo: selected === i.id, onClick: () => goToProperty(i.id) }));
-          return filas.length ? <ListaIOS key={g} titulo={GROUP_META[g].label} filas={filas} /> : null;
+          return filas.length ? <ListaIOS key={g} zona={g} titulo={GROUP_META[g].label} filas={filas} /> : null;
         })}
       </HojaInferior>
 

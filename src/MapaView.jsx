@@ -84,7 +84,7 @@ export default function MapaView({ onOpenProperty, compacto = false }) {
     <div
       ref={divRef}
       className="w-full rounded-xl border border-slate-200 overflow-hidden"
-      style={{ height: compacto ? "clamp(280px, 46vh, 460px)" : "60vh", minHeight: 280 }}
+      style={{ height: compacto ? "clamp(140px, 22vh, 220px)" : "60vh", minHeight: compacto ? 140 : 280 }}
     />
   );
 
