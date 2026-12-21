@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useEffect, useContext, createContext } from "react";
 import { createPortal } from "react-dom";
-import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown } from "lucide-react";
+import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck } from "lucide-react";
 import DATA from "./propiedades.json";
+import AUDITORIA from "./auditoriaAirbnb.json";
 import MapaView, { MiniMapa } from "./MapaView.jsx";
 import logoSofia from "./assets/logo-sofia.png";
 
@@ -3159,6 +3160,67 @@ function InformeCorreccionesPanel({ adminKey }) {
   );
 }
 
+const NIVEL_REVISION = {
+  diferencia: { texto: "Diferencia", clase: "bg-red-100 text-red-700" },
+  faltante: { texto: "Falta en la hoja", clase: "bg-amber-100 text-amber-700" },
+  corregido: { texto: "Ya completado", clase: "bg-emerald-100 text-emerald-700" },
+  info: { texto: "Nota", clase: "bg-slate-100 text-slate-600" },
+};
+
+// Resultado de comparar cada anuncio de Airbnb contra la hoja (no se
+// sobrescribe nada solo: cada diferencia se decide a mano). Los datos salen de
+// src/auditoriaAirbnb.json; se vuelve a generar cuando se hace una nueva revisión.
+function RevisionAnunciosView({ onOpenProperty }) {
+  const [filtro, setFiltro] = useState("pendientes");
+  const props = AUDITORIA.propiedades;
+  const contar = (p, n) => p.items.filter((i) => i.nivel === n).length;
+  const conPendientes = props.filter((p) => contar(p, "diferencia") + contar(p, "faltante") > 0);
+  const visibles = filtro === "pendientes" ? conPendientes : props;
+  const totalDif = props.reduce((a, p) => a + contar(p, "diferencia"), 0);
+  const totalFalt = props.reduce((a, p) => a + contar(p, "faltante"), 0);
+  return (
+    <div className="space-y-4 pb-10">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="text-sm font-semibold text-slate-800">Revisión de anuncios vs. Airbnb</p>
+        <p className="text-xs text-slate-400 mt-1">{AUDITORIA.fuente} Revisado el {AUDITORIA.fecha}.</p>
+        <div className="flex flex-wrap gap-2 mt-3">
+          <span className="text-xs rounded-full bg-red-100 text-red-700 px-2.5 py-1">{totalDif} diferencias</span>
+          <span className="text-xs rounded-full bg-amber-100 text-amber-700 px-2.5 py-1">{totalFalt} datos que faltan en la hoja</span>
+          <span className="text-xs rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-1">{props.length - conPendientes.length} propiedades sin pendientes</span>
+        </div>
+        <div className="flex gap-2 mt-3">
+          {[["pendientes", "Con pendientes"], ["todas", "Todas"]].map(([id, label]) => (
+            <button key={id} onClick={() => setFiltro(id)} className={`px-3 py-1.5 rounded-full text-xs font-medium ${filtro === id ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}>{label}</button>
+          ))}
+        </div>
+      </div>
+      {visibles.map((p) => (
+        <div key={p.id} className="rounded-2xl border border-slate-200 bg-white p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-slate-800">{p.nombre}</p>
+            <button onClick={() => onOpenProperty(p.id)} className="text-xs text-blue-900 underline shrink-0">Abrir ficha</button>
+          </div>
+          {p.items.length === 0 ? (
+            <p className="text-xs text-emerald-700 mt-2">✓ Todo coincide con Airbnb.</p>
+          ) : (
+            <ul className="mt-2 space-y-2">
+              {p.items.map((it, i) => {
+                const n = NIVEL_REVISION[it.nivel] || NIVEL_REVISION.info;
+                return (
+                  <li key={i} className="text-xs text-slate-700 flex gap-2 items-start">
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${n.clase}`}>{n.texto}</span>
+                    <span>{it.unidad && <b>{it.unidad}: </b>}{it.texto}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Preguntas que Sofía no pudo responder pero sí identificó de qué propiedad
 // se trataba. Se responden una vez acá y la respuesta pasa a la lista
 // "Preguntas de huéspedes ya resueltas" al final de la ficha de esa casa
@@ -4202,6 +4264,7 @@ export default function App() {
                     { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard },
                     { id: "admin", label: "Admin", Icono: Settings },
                     { id: "correcciones", label: "Correcciones", Icono: Wand2 },
+                    { id: "revision", label: "Revisión de anuncios", Icono: ClipboardCheck },
                   ].map(({ id, label, Icono }, k) => (
                     <button
                       key={id}
@@ -4256,6 +4319,8 @@ export default function App() {
             <AdminView />
           ) : selected === "correcciones" ? (
             <CorreccionesView />
+          ) : selected === "revision" ? (
+            <RevisionAnunciosView onOpenProperty={goToProperty} />
           ) : selectedProperty ? (
             <PropertyView property={selectedProperty} />
           ) : (

@@ -1,0 +1,183 @@
+{
+ "fecha": "2026-12-21",
+ "fuente": "Anuncios públicos de Airbnb (airbnb.co.cr) comparados con la hoja: capacidad, habitaciones, camas, baños, check-out, mascotas y fotos. 21 anuncios leídos.",
+ "propiedades": [
+  {
+   "id": "arenas",
+   "nombre": "Arenas - Casa Celeste",
+   "items": []
+  },
+  {
+   "id": "casa-mistica",
+   "nombre": "Casa Mística",
+   "items": []
+  },
+  {
+   "id": "casa-providencia",
+   "nombre": "Casa Providencia 97",
+   "items": [
+    {
+     "nivel": "diferencia",
+     "unidad": "Casa Providencia",
+     "texto": "Capacidad: la hoja dice 22 huéspedes, Airbnb dice máximo 16 (el título habla de \"camas para 22 personas\"). Confirmar cuál es la capacidad real para reservar."
+    }
+   ]
+  },
+  {
+   "id": "del-roble",
+   "nombre": "Lagos de Palma Real - Hacienda Pinilla",
+   "items": [
+    {
+     "nivel": "info",
+     "unidad": "",
+     "texto": "Mascotas: la hoja dice \"solo con aprobación previa, $50/día\"; Airbnb solo dice \"se admiten mascotas\". Coherente, pero el cobro no aparece en el anuncio."
+    }
+   ]
+  },
+  {
+   "id": "farmstay",
+   "nombre": "Heavenly Highlands (FarmStay)",
+   "items": [
+    {
+     "nivel": "faltante",
+     "unidad": "",
+     "texto": "Sin link de Airbnb en la hoja: no se pudo revisar."
+    }
+   ]
+  },
+  {
+   "id": "hermosa-palms",
+   "nombre": "Hermosa Palms",
+   "items": [
+    {
+     "nivel": "diferencia",
+     "unidad": "Unidad 23A",
+     "texto": "Check-out: la hoja dice 11:00 AM, Airbnb dice antes de las 10:00 a. m."
+    },
+    {
+     "nivel": "diferencia",
+     "unidad": "Unidades 23A y 23B",
+     "texto": "Mascotas: la hoja dice \"solo de servicio / a discreción del anfitrión\", pero Airbnb dice \"se admiten mascotas\"."
+    }
+   ]
+  },
+  {
+   "id": "malinches",
+   "nombre": "Malinches - Hacienda Pinilla",
+   "items": [
+    {
+     "nivel": "faltante",
+     "unidad": "",
+     "texto": "Mascotas: la hoja no lo dice. Airbnb: se admiten mascotas (avisar si son más de 2)."
+    }
+   ]
+  },
+  {
+   "id": "nosara-estates",
+   "nombre": "Casa Levita - Nosara Estates",
+   "items": [
+    {
+     "nivel": "faltante",
+     "unidad": "",
+     "texto": "Mascotas: la hoja no lo dice. Airbnb: NO se admiten mascotas."
+    }
+   ]
+  },
+  {
+   "id": "ocean-nest-live-jaco",
+   "nombre": "Ocean Nest · Live Jaco",
+   "items": [
+    {
+     "nivel": "faltante",
+     "unidad": "",
+     "texto": "Sin link de Airbnb en la hoja: no se pudo revisar ni traer fotos."
+    }
+   ]
+  },
+  {
+   "id": "praia",
+   "nombre": "Casa Praia",
+   "items": [
+    {
+     "nivel": "diferencia",
+     "unidad": "Todas las unidades (37, 38, 40, 41, 43)",
+     "texto": "Mascotas: la hoja dice \"Sí se aceptan (siguiendo normas del condominio)\", pero Airbnb dice \"NO se permiten mascotas\" en las 5 villas."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "Praia 42",
+     "texto": "Sin link de Airbnb en la hoja: no se pudo revisar."
+    }
+   ]
+  },
+  {
+   "id": "qbo",
+   "nombre": "Qbo Skyhomes",
+   "items": [
+    {
+     "nivel": "corregido",
+     "unidad": "Unidad 1422",
+     "texto": "Se completaron habitaciones (2), camas (2) y baños (2) desde Airbnb: estaban vacíos."
+    },
+    {
+     "nivel": "corregido",
+     "unidad": "Unidad 1422",
+     "texto": "Se cargaron 5 fotos desde Airbnb: tenía 0."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "Unidad 1422",
+     "texto": "Mascotas: la hoja no lo dice. Airbnb: NO se admiten mascotas."
+    }
+   ]
+  },
+  {
+   "id": "urban-escalante",
+   "nombre": "Urban Escalante",
+   "items": [
+    {
+     "nivel": "faltante",
+     "unidad": "Unidad 2307",
+     "texto": "Mascotas: la hoja no lo dice. Airbnb: se admiten mascotas."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "Unidades 1208B y 1411",
+     "texto": "Sin link de Airbnb en la hoja: no se pudo revisar ni traer fotos."
+    }
+   ]
+  },
+  {
+   "id": "villa-verde",
+   "nombre": "Villa Verde - Oasis",
+   "items": [
+    {
+     "nivel": "info",
+     "unidad": "Oasis 1 y Oasis 2",
+     "texto": "Airbnb no muestra habitaciones/camas/baños en el resumen de estos dos anuncios, por eso esos datos no se pudieron comparar."
+    }
+   ]
+  },
+  {
+   "id": "mar-a-mar-caletas",
+   "nombre": "Casa Mar a Mar Caletas",
+   "items": [
+    {
+     "nivel": "corregido",
+     "unidad": "Unidad 703B",
+     "texto": "Se agregaron 2 fotos más desde Airbnb (de 3 pasó a 5)."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "Unidad 703B",
+     "texto": "Mascotas: la hoja no lo dice. Airbnb: NO se admiten mascotas."
+    }
+   ]
+  },
+  {
+   "id": "casa-armonia",
+   "nombre": "Casa Armonía - Hacienda Pinilla",
+   "items": []
+  }
+ ]
+}

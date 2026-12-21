@@ -2000,7 +2000,8 @@
             "googleMaps": "https://maps.app.goo.gl/jaaJ3CxrkmtBVxKcA",
             "waze": "https://waze.com/ul/hd1eydp96g",
             "localbird": "https://p.localbird.io/zafiro-jaco"
-          }
+          },
+          "listing": {}
         }
       ],
       "messages": [],
@@ -2677,7 +2678,17 @@
           "destacadosMarketing": "Qbo Skyhomes (Apartamento 1422) es un sofisticado condominio ejecutivo ubicado en el elegante sector residencial de Rohrmoser, San José, directamente frente al tranquilo Parque del Café. Diseñado para hasta 4 personas, la unidad combina interiores de diseño con vistas hacia las montañas del Valle Central. Su ubicación es altamente estratégica para diplomáticos, ejecutivos y turistas de ciudad: conecta de forma directa con el Aeropuerto Internacional Juan Santamaría (SJO a 15 min), La Sabana y Escazú. La torre destaca por sus amenidades de clase mundial: piscina semi-olímpica, jacuzzis de contraste, gimnasio de dos niveles (cardio en piso 15), saunas, salas de masaje, área de coworking y un jacuzzi panorámico en la azotea del piso 15.",
           "camposPersonalizados": {},
           "listing": {
-            "airbnbUrl": "https://www.airbnb.co.cr/rooms/1208016271787282268"
+            "airbnbUrl": "https://www.airbnb.co.cr/rooms/1208016271787282268",
+            "images": [
+              "https://a0.muscache.com/im/pictures/miso/Hosting-1208016271787282268/original/f97c39f2-2d60-4ae8-bbbe-5f632be30ea1.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-1208016271787282268/original/0886d85f-38cf-4b6e-b4e5-2b13d6e9c5a1.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-1208016271787282268/original/64e87f8c-08d0-4c34-9e37-087046d7b9ed.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-1208016271787282268/original/3c8e38cd-1db7-4662-b02d-863d997b2fd0.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-1208016271787282268/original/928b892d-49e8-4b77-b0c1-84ac1efe7be2.jpeg"
+            ],
+            "bedrooms": 2,
+            "beds": 2,
+            "bathrooms": 2
           },
           "enlaces": {
             "googleMaps": "https://maps.app.goo.gl/keX7Qm7vVfgr4MGp7",
@@ -2875,7 +2886,8 @@
               "pregunta": "Consultan de la 1208B\n\nGracias, y para un parqueo extra como puedo hacer?",
               "respuesta": "el costo de parque extra en Urban de 20$ por dia. y se paga al simpe 88314833"
             }
-          ]
+          ],
+          "listing": {}
         },
         {
           "id": "u1411",
@@ -2928,7 +2940,8 @@
               "pregunta": "Hola buenas tardes, me podria dar mas informacion de la distribución de los cuartos y baños? gracias!\nUrbn1411",
               "respuesta": "El apartamento tiene tres habitaciones, dos baños, una cocina bien equipada"
             }
-          ]
+          ],
+          "listing": {}
         }
       ],
       "messages": [
@@ -3457,7 +3470,9 @@
             "images": [
               "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/a0d72866-5562-4c18-a7d1-b557d6db29b9.jpeg",
               "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/930557f1-8ac2-4211-8101-949537dd0d50.jpeg",
-              "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/0897ea2e-bad4-4dbb-8230-fe02eba62e1a.jpeg"
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/0897ea2e-bad4-4dbb-8230-fe02eba62e1a.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/9b6f57b4-193c-41b4-b614-ab28c28a55fb.jpeg",
+              "https://a0.muscache.com/im/pictures/hosting/Hosting-1835731293629947402/original/75661298-7189-48c2-87d8-3593d7d39f1f.jpeg"
             ],
             "bedrooms": 2,
             "airbnbUrl": "https://www.airbnb.co.cr/rooms/1835731293629947402",
