@@ -1795,6 +1795,26 @@ function CuadroFaltantes({ avisos }) {
   );
 }
 
+// Rellena SOLO lo que está vacío en la ficha de una unidad con lo que dice su
+// anuncio de Airbnb (d = respuesta de /admin/revision/leer-anuncio). Las fotos
+// se reemplazan por todas las del anuncio cuando éste tiene más que la ficha.
+function _rellenarDesdeAnuncio(unidad, d) {
+  const l = unidad.listing || {};
+  const vacio = (v) => v === undefined || v === null || v === "";
+  const nuevo = { ...l };
+  const llenados = [];
+  const poner = (campo, valor, etiqueta) => { if (!vacio(valor) && vacio(l[campo])) { nuevo[campo] = valor; llenados.push(etiqueta); } };
+  poner("title", d.titulo, "título");
+  poner("guests", d.capacidad, "huéspedes");
+  poner("bedrooms", d.habitaciones, "habitaciones");
+  poner("beds", d.camas, "camas");
+  poner("bathrooms", d.banos, "baños");
+  if ((d.fotos_urls || []).length > (l.images || []).length) { nuevo.images = d.fotos_urls; llenados.push(`${d.fotos_urls.length} fotos`); }
+  const resultado = { ...unidad, listing: nuevo };
+  if (vacio(unidad.pax) && !vacio(d.capacidad)) { resultado.pax = String(d.capacidad); llenados.push("capacidad"); }
+  return { unidad: resultado, llenados };
+}
+
 // Secciones del formulario de Admin: agrupan por tipo de información y cada
 // una lleva su propio tono de azul (borde de la sección y de sus fichas).
 function SeccionAdmin({ tono, titulo, descripcion, children }) {
@@ -1828,20 +1848,8 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [],
     setAviso("");
     try {
       const d = await adminFetch("/admin/revision/leer-anuncio", adminKey, { method: "POST", body: JSON.stringify({ url }) });
-      const l = unidad.listing || {};
-      const vacio = (v) => v === undefined || v === null || v === "";
-      const nuevo = { ...l };
-      const llenados = [];
-      const poner = (campo, valor, etiqueta) => { if (!vacio(valor) && vacio(l[campo])) { nuevo[campo] = valor; llenados.push(etiqueta); } };
-      poner("title", d.titulo, "título");
-      poner("guests", d.capacidad, "huéspedes");
-      poner("bedrooms", d.habitaciones, "habitaciones");
-      poner("beds", d.camas, "camas");
-      poner("bathrooms", d.banos, "baños");
-      if ((d.fotos_urls || []).length > (l.images || []).length) { nuevo.images = d.fotos_urls; llenados.push(`${d.fotos_urls.length} fotos`); }
-      const cambios = { ...unidad, listing: nuevo };
-      if (vacio(unidad.pax) && !vacio(d.capacidad)) { cambios.pax = String(d.capacidad); llenados.push("capacidad"); }
-      onChange(cambios);
+      const { unidad: nueva, llenados } = _rellenarDesdeAnuncio(unidad, d);
+      onChange(nueva);
       setAviso(llenados.length ? `Se completó desde Airbnb: ${llenados.join(", ")}. Revisalo y guardá.` : "No había nada vacío que completar.");
     } catch (e) {
       setAviso(`No se pudo leer el anuncio (${e.message}).`);
@@ -3585,6 +3593,54 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
   };
   useEffect(() => { actualizarSofia(); cargarReferencia(); }, [adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Lo que falta en Información Sofía y sí está en el anuncio de Airbnb se trae y se
+  // guarda en la propiedad (misma ruta de guardado que usa Admin).
+  const unidadNecesitaAnuncio = (u) => {
+    const l = u.listing || {};
+    if (!/\/rooms\/\d+/.test(String(l.airbnbUrl || ""))) return false;
+    const vacio = (v) => v === undefined || v === null || v === "";
+    const fotosAirbnb = (((referencia.unidades || {})[u.id] || {}).airbnb || {}).fotos || 0;
+    return vacio(l.title) || vacio(l.guests) || vacio(l.bedrooms) || vacio(l.beds) || vacio(l.bathrooms) || vacio(u.pax) || (l.images || []).length < Math.max(fotosAirbnb, 1);
+  };
+  const completarPropiedades = async (lista) => {
+    const candidatas = lista.filter((p) => (p.units || []).some(unidadNecesitaAnuncio));
+    if (!candidatas.length) { setAviso("No hay nada que completar desde Airbnb."); return; }
+    if (!confirm(`Se va a leer el anuncio de Airbnb de ${candidatas.reduce((a, p) => a + p.units.filter(unidadNecesitaAnuncio).length, 0)} unidades y guardar en Información Sofía lo que esté vacío (en ${candidatas.length} ${candidatas.length === 1 ? "propiedad" : "propiedades"}), incluidas todas las fotos del anuncio. Solo se llenan campos vacíos. ¿Continuar?`)) return;
+    setCargando("completar");
+    setError("");
+    setAviso("");
+    const resumen = [];
+    const fallos = [];
+    for (const p of candidatas) {
+      try {
+        const completa = await adminFetch(`/admin/propiedades/${p.id}`, adminKey);
+        let cambios = 0;
+        const units = [];
+        for (const u of completa.units || []) {
+          if (!unidadNecesitaAnuncio(u)) { units.push(u); continue; }
+          try {
+            const d = await adminFetch("/admin/revision/leer-anuncio", adminKey, { method: "POST", body: JSON.stringify({ url: u.listing.airbnbUrl }) });
+            const r = _rellenarDesdeAnuncio(u, d);
+            if (r.llenados.length) { cambios += r.llenados.length; resumen.push(`${u.name || u.id}: ${r.llenados.join(", ")}`); }
+            units.push(r.unidad);
+          } catch (e) {
+            fallos.push(`${u.name || u.id} (${e.message})`);
+            units.push(u);
+          }
+        }
+        if (cambios) {
+          await adminFetch("/admin/propiedades", adminKey, { method: "POST", body: JSON.stringify({ ...completa, units }) });
+          setPropiedades((ps) => ps.map((x) => (x.id === p.id ? { ...x, units } : x)));
+        }
+      } catch (e) {
+        fallos.push(`${p.name || p.id} (${e.message})`);
+      }
+    }
+    setCargando("");
+    setAviso(resumen.length ? `Completado desde Airbnb y guardado: ${resumen.join(" · ")}. El sitio se actualiza solo en unos minutos.` : "No se completó nada.");
+    if (fallos.length) setError(`No se pudo completar: ${fallos.join("; ")}.`);
+  };
+
   const resultados = useMemo(
     () => propiedades.map((p) => ({ id: p.id, nombre: p.name, items: compararFuentes(p, referencia), unidades: p.units || [] })),
     [propiedades, referencia]
@@ -3620,6 +3676,12 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
             </button>
           ))}
         </div>
+        <button onClick={() => completarPropiedades(propiedades)} disabled={!!cargando}
+          title="Trae del anuncio de Airbnb lo que esté vacío en Información Sofía (título, huéspedes, habitaciones, camas, baños, todas las fotos) y lo guarda."
+          className="mt-2 flex items-center gap-1.5 rounded-lg bg-blue-900 text-white text-sm font-medium px-3 py-2 disabled:opacity-60">
+          <RefreshCw size={14} className={cargando === "completar" ? "animate-spin" : ""} />
+          {cargando === "completar" ? "Completando desde Airbnb…" : "Completar faltantes desde Airbnb (todas)"}
+        </button>
         {aviso && <p className="text-xs text-emerald-700 mt-2">{aviso}</p>}
         {error && <p className="text-xs text-red-600 mt-2">{error}</p>}
         <div className="flex flex-wrap gap-2 mt-3">
@@ -3640,7 +3702,12 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
         <div key={r.id} className="no-imprimir rounded-2xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between gap-2">
             <p className="text-sm font-semibold text-slate-800">{r.nombre}</p>
-            <button onClick={() => onOpenProperty(r.id)} className="text-xs text-blue-900 underline shrink-0">Abrir ficha</button>
+            <div className="flex items-center gap-3 shrink-0">
+              {r.unidades.some(unidadNecesitaAnuncio) && (
+                <button onClick={() => completarPropiedades(propiedades.filter((p) => p.id === r.id))} disabled={!!cargando} className="text-xs text-blue-900 underline disabled:opacity-50">Completar desde Airbnb</button>
+              )}
+              <button onClick={() => onOpenProperty(r.id)} className="text-xs text-blue-900 underline">Abrir ficha</button>
+            </div>
           </div>
           {r.items.length === 0 ? (
             <p className="text-xs text-emerald-700 mt-2">✓ Todo coincide.</p>
