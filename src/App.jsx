@@ -1772,7 +1772,8 @@ function evaluarCompletitud(prop) {
     if (!(_utilDato(l.title) || _utilDato(l.airbnbTitle))) add(`${nombre}: falta el título real del anuncio de Airbnb.`, u.id);
     if (!_utilDato(l.airbnbUrl)) add(`${nombre}: falta el link del anuncio de Airbnb.`, u.id);
     const urlZafiro = String(l.url || "");
-    if (!urlZafiro.trim() || urlZafiro.toLowerCase().includes("airbnb.")) add(`${nombre}: falta el link de la ficha en Zafiro PM.`, u.id);
+    // Las propiedades de San José no tienen ficha en Zafiro PM (reservas.zafiropm.com).
+    if (prop.group !== "sanjose" && (!urlZafiro.trim() || urlZafiro.toLowerCase().includes("airbnb."))) add(`${nombre}: falta el link de la ficha en Zafiro PM.`, u.id);
     if (!(_utilDato(u.guiaDigital?.url) || _utilDato(prop.guiaDigital?.url))) add(`${nombre}: falta la guía de huéspedes (auditoria.zafiropm.com).`, u.id);
     if (!(_utilDato(l.beds) || _utilDato(l.bedrooms))) add(`${nombre}: falta la cantidad de camas/habitaciones.`, u.id);
     if (!_utilDato(l.bathrooms)) add(`${nombre}: falta la cantidad de baños.`, u.id);
@@ -2148,9 +2149,9 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
   const [jsonError, setJsonError] = useState("");
 
   const faltantes = useMemo(() => evaluarCompletitud({
-    zone: form.zone, guiaDigital: guiaDigitalProp, requisitosCheckIn: form.requisitosCheckIn,
+    group: form.group, zone: form.zone, guiaDigital: guiaDigitalProp, requisitosCheckIn: form.requisitosCheckIn,
     quickInfo: form.quickInfo, rules: form.rules, publicInfo, units,
-  }), [form.zone, guiaDigitalProp, form.requisitosCheckIn, form.quickInfo, form.rules, publicInfo, units]);
+  }), [form.group, form.zone, guiaDigitalProp, form.requisitosCheckIn, form.quickInfo, form.rules, publicInfo, units]);
   const camposUnidad = camposPersonalizados.filter((c) => c.nivel === "unidad");
   const camposPropiedad = camposPersonalizados.filter((c) => c.nivel !== "unidad");
 
