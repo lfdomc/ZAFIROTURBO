@@ -445,18 +445,26 @@ function InfoRow({ k, v }) {
   );
 }
 
-function GuiaDigitalCard({ guia }) {
+// soloExtras (fichas de unidad): "Cómo llegar" y "Abrir guía digital" ya salen como
+// botones (Google Maps / Guía huésped) arriba de la ficha, así que acá solo se
+// muestra lo adicional (nota propia, concierge, reseña, reserva directa).
+function GuiaDigitalCard({ guia, soloExtras = false }) {
+  const notaEtiqueta = /^\s*gu[ií]a digital de esta unidad\.?\s*$/i.test(guia.nota || "");
+  const nota = soloExtras && notaEtiqueta ? "" : guia.nota;
+  if (soloExtras && !(nota || guia.whatsappConcierge || guia.linkReview || guia.linkReservaDirecta)) return null;
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
-      {guia.nota && <p className="text-sm text-slate-600 mb-1">{guia.nota}</p>}
-      {guia.comoLlegar && (
+      {nota && <p className="text-sm text-slate-600 mb-1">{nota}</p>}
+      {!soloExtras && guia.comoLlegar && (
         <a href={guia.comoLlegar} target="_blank" rel="noreferrer" className="block text-blue-900 text-sm font-semibold underline break-all">
           Cómo llegar (Google Maps) ↗
         </a>
       )}
-      <a href={guia.url} target="_blank" rel="noreferrer" className="block text-blue-900 text-sm font-semibold underline break-all">
-        Abrir guía digital ↗
-      </a>
+      {!soloExtras && (
+        <a href={guia.url} target="_blank" rel="noreferrer" className="block text-blue-900 text-sm font-semibold underline break-all">
+          Abrir guía digital ↗
+        </a>
+      )}
       {guia.whatsappConcierge && (
         <a href={guia.whatsappConcierge} target="_blank" rel="noreferrer" className="block text-blue-900 text-sm underline break-all">
           WhatsApp concierge de experiencias (Localbird) ↗
@@ -671,7 +679,7 @@ function UnitCard({ unit }) {
         )}
       </div>
 
-      <EnlacesAnuncio listing={unit.listing} enlaces={unit.enlaces} guia={unit.guiaDigital && unit.guiaDigital.url} />
+      <EnlacesAnuncio listing={unit.listing} enlaces={{ ...(unit.enlaces || {}), googleMaps: (unit.enlaces && unit.enlaces.googleMaps) || (unit.guiaDigital && unit.guiaDigital.comoLlegar) || unit.comoLlegar || "" }} guia={unit.guiaDigital && unit.guiaDigital.url} />
 
       {unit.note && (
         <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
@@ -706,12 +714,7 @@ function UnitCard({ unit }) {
           )}
           <InventarioCard inventario={unit.inventario} />
           {unit.listing && <ListingGallery listing={unit.listing} />}
-          {unit.guiaDigital && <GuiaDigitalCard guia={unit.guiaDigital} />}
-          {!unit.guiaDigital && unit.comoLlegar && (
-            <a href={unit.comoLlegar} target="_blank" rel="noreferrer" className="block text-blue-900 text-sm font-semibold underline break-all">
-              Cómo llegar (Google Maps) ↗
-            </a>
-          )}
+          {unit.guiaDigital && <GuiaDigitalCard guia={unit.guiaDigital} soloExtras />}
           {unit.checkin && (
             Array.isArray(unit.checkin)
               ? agruparMensajesPorIdioma(unit.checkin).map((g) => (
