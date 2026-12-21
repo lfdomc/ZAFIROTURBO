@@ -1797,9 +1797,10 @@ function CuadroFaltantes({ avisos }) {
 
 // Rellena SOLO lo que está vacío en la ficha de una unidad con lo que dice su
 // anuncio de Airbnb (d = respuesta de /admin/revision/leer-anuncio). Nunca
-// cambia un dato que ya tenga valor. Fotos: solo si la ficha no tiene ninguna,
-// y como máximo MAX_FOTOS_AIRBNB (las primeras del anuncio).
+// cambia un dato que ya tenga valor. Fotos: con 3 o más la ficha ya está bien;
+// si tiene menos, se suman las primeras del anuncio hasta MAX_FOTOS_AIRBNB.
 const MAX_FOTOS_AIRBNB = 10;
+const MIN_FOTOS_FICHA = 3;
 function _rellenarDesdeAnuncio(unidad, d) {
   const l = unidad.listing || {};
   const vacio = (v) => v === undefined || v === null || v === "";
@@ -1811,7 +1812,12 @@ function _rellenarDesdeAnuncio(unidad, d) {
   poner("bedrooms", d.habitaciones, "habitaciones");
   poner("beds", d.camas, "camas");
   poner("bathrooms", d.banos, "baños");
-  if ((l.images || []).length === 0 && (d.fotos_urls || []).length) { nuevo.images = d.fotos_urls.slice(0, MAX_FOTOS_AIRBNB); llenados.push(`${nuevo.images.length} fotos`); }
+  if ((l.images || []).length < MIN_FOTOS_FICHA && (d.fotos_urls || []).length) {
+    const actuales = l.images || [];
+    const base = (u) => String(u).split("?")[0];
+    const extra = d.fotos_urls.filter((u) => !actuales.some((a) => base(a) === base(u))).slice(0, MAX_FOTOS_AIRBNB - actuales.length);
+    if (extra.length) { nuevo.images = [...actuales, ...extra]; llenados.push(`${extra.length} fotos`); }
+  }
   const resultado = { ...unidad, listing: nuevo };
   if (vacio(unidad.pax) && !vacio(d.capacidad)) { resultado.pax = String(d.capacidad); llenados.push("capacidad"); }
   return { unidad: resultado, llenados };
@@ -3354,8 +3360,8 @@ function compararFuentes(prop, REF = REFERENCIA) {
             coincide ? `Propuesta: cambiar el check-out del anuncio a ${hh(hojaOut)} (coinciden Información Sofía y la Guía).` : "Confirmar el horario real y alinear el anuncio."));
       }
       const nImg = (l.images || []).length;
-      if (nImg === 0 && ab.fotos > 0) add("faltante", `Información Sofía no tiene fotos; el Anuncio de Airbnb tiene ${ab.fotos}. Usá "Completar desde Airbnb" en la unidad.`, etiqueta,
-        _D("interno", "Fotos de la unidad", "Sin fotos", `${ab.fotos} fotos`, "—", "Traer fotos del anuncio con el botón \"Completar desde Airbnb\" de la unidad en Admin."));
+      if (nImg < MIN_FOTOS_FICHA && ab.fotos > nImg) add("faltante", `Información Sofía tiene ${nImg} foto${nImg === 1 ? "" : "s"} (con ${MIN_FOTOS_FICHA} o más alcanza); el Anuncio de Airbnb tiene ${ab.fotos}. Usá "Completar desde Airbnb" en la unidad.`, etiqueta,
+        _D("interno", "Fotos de la unidad", `${nImg} foto${nImg === 1 ? "" : "s"}`, `${ab.fotos} fotos`, "—", "Traer fotos del anuncio con el botón \"Completar desde Airbnb\" de la unidad en Admin."));
       const solMasc = "Confirmar la política real de mascotas. Si el anuncio no la refleja, corregirlo en Airbnb; si es correcto, Zafiro corrige su información.";
       if (mascotasHoja === null) add("faltante", `Mascotas: Información Sofía no lo dice. Anuncio de Airbnb: ${ab.mascotas ? "se admiten" : "NO se admiten"}.`, etiqueta,
         _D("interno", "Política de mascotas", "No lo dice", txtAirMasc, txtGuiaMasc, "Agregar la regla de mascotas (y el cargo, si aplica) en Información Sofía."));
@@ -3601,12 +3607,12 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
     const l = u.listing || {};
     if (!/\/rooms\/\d+/.test(String(l.airbnbUrl || ""))) return false;
     const vacio = (v) => v === undefined || v === null || v === "";
-    return vacio(l.title) || vacio(l.guests) || vacio(l.bedrooms) || vacio(l.beds) || vacio(l.bathrooms) || vacio(u.pax) || (l.images || []).length === 0;
+    return vacio(l.title) || vacio(l.guests) || vacio(l.bedrooms) || vacio(l.beds) || vacio(l.bathrooms) || vacio(u.pax) || (l.images || []).length < MIN_FOTOS_FICHA;
   };
   const completarPropiedades = async (lista) => {
     const candidatas = lista.filter((p) => (p.units || []).some(unidadNecesitaAnuncio));
     if (!candidatas.length) { setAviso("No hay nada que completar desde Airbnb."); return; }
-    if (!confirm(`Se va a leer el anuncio de Airbnb de ${candidatas.reduce((a, p) => a + p.units.filter(unidadNecesitaAnuncio).length, 0)} unidades y guardar en Información Sofía lo que esté vacío (en ${candidatas.length} ${candidatas.length === 1 ? "propiedad" : "propiedades"}), incluidas hasta ${MAX_FOTOS_AIRBNB} fotos si la unidad no tiene ninguna. Solo se llenan campos vacíos; lo que ya está escrito no se toca. ¿Continuar?`)) return;
+    if (!confirm(`Se va a leer el anuncio de Airbnb de ${candidatas.reduce((a, p) => a + p.units.filter(unidadNecesitaAnuncio).length, 0)} unidades y guardar en Información Sofía lo que esté vacío (en ${candidatas.length} ${candidatas.length === 1 ? "propiedad" : "propiedades"}), incluidas hasta ${MAX_FOTOS_AIRBNB} fotos si la unidad tiene menos de ${MIN_FOTOS_FICHA}. Solo se llenan campos vacíos; lo que ya está escrito no se toca. ¿Continuar?`)) return;
     setCargando("completar");
     setError("");
     setAviso("");
@@ -3678,7 +3684,7 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
           ))}
         </div>
         <button onClick={() => completarPropiedades(propiedades)} disabled={!!cargando}
-          title="Trae del anuncio de Airbnb lo que esté vacío en Información Sofía (título, huéspedes, habitaciones, camas, baños, hasta 10 fotos si no hay ninguna) y lo guarda. Lo que ya tiene valor no se toca."
+          title="Trae del anuncio de Airbnb lo que esté vacío en Información Sofía (título, huéspedes, habitaciones, camas, baños, y fotos si hay menos de 3) y lo guarda. Lo que ya tiene valor no se toca."
           className="mt-2 flex items-center gap-1.5 rounded-lg bg-blue-900 text-white text-sm font-medium px-3 py-2 disabled:opacity-60">
           <RefreshCw size={14} className={cargando === "completar" ? "animate-spin" : ""} />
           {cargando === "completar" ? "Completando desde Airbnb…" : "Completar faltantes desde Airbnb (todas)"}
