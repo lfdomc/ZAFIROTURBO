@@ -12,6 +12,18 @@ import logoSofia from "./assets/logo-sofia.png";
 // todavía vacío (antes de la primera importación) o cualquier campo
 // que el backend no haya llegado a exportar todavía.
 DATA.properties = Array.isArray(DATA.properties) ? DATA.properties : [];
+
+// Orden natural de unidades (Praia 37, 38, 40…; Oasis 1…4; 23A, 23B): primero el
+// número que trae el id (o el nombre), luego alfabético. Se aplica en todos lados.
+const _numUnidad = (u) => {
+  const m = String(u?.id || "").match(/\d+/) || String(u?.name || "").match(/\d+/);
+  return m ? parseInt(m[0], 10) : Infinity;
+};
+export const ordenarUnidades = (units) =>
+  Array.isArray(units)
+    ? [...units].sort((a, b) => _numUnidad(a) - _numUnidad(b) || String(a?.id || "").localeCompare(String(b?.id || ""), "es", { numeric: true }))
+    : [];
+DATA.properties = DATA.properties.map((p) => (Array.isArray(p.units) ? { ...p, units: ordenarUnidades(p.units) } : p));
 DATA.masterTable = Array.isArray(DATA.masterTable) ? DATA.masterTable : [];
 DATA.checkInGeneral = DATA.checkInGeneral || "";
 DATA.checkOutGeneral = DATA.checkOutGeneral || "";
@@ -2156,7 +2168,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
     mercadeo: base.mercadeo || "",
     vaciosResueltos: base.vaciosResueltos || [],
   });
-  const [units, setUnits] = useState(base.units || []);
+  const [units, setUnits] = useState(ordenarUnidades(base.units || []));
   const [messages, setMessages] = useState(base.messages || []);
   const [publicInfo, setPublicInfo] = useState(base.publicInfo || { rules: [], amenities: [], nearby: [] });
   const [localExperiences, setLocalExperiences] = useState(base.localExperiences || { url: "", resumen: "", categorias: [], destacados: [] });
@@ -3571,7 +3583,7 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
     try {
       const datos = await adminFetch("/export/propiedades.json", adminKey);
       if (!Array.isArray(datos.properties)) throw new Error("La respuesta del bot no trae propiedades.");
-      setPropiedades(datos.properties);
+      setPropiedades(datos.properties.map((p) => (Array.isArray(p.units) ? { ...p, units: ordenarUnidades(p.units) } : p)));
       setHora(new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" }));
     } catch (e) {
       setError(`No se pudo traer lo último de Información Sofía (${e.message}). Se muestran los datos del último despliegue.`);

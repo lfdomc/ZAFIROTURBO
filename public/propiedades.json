@@ -2066,78 +2066,11 @@
       "rules": [],
       "units": [
         {
-          "id": "praia43",
+          "id": "praia37",
           "app": "NO",
-          "num": "43",
-          "pax": "8",
-          "name": "Praia 43",
-          "note": "Si se agregan huéspedes adicionales después de la primera confirmación de la reserva, el costo puede aumentar.",
-          "extra": [
-            [
-              "Distribución",
-              "3 habitaciones, 3 baños"
-            ],
-            [
-              "WiFi",
-              "Praia 43 / cocodrilo"
-            ],
-            [
-              "KeyPad",
-              "567763"
-            ]
-          ],
-          "forms": "NO",
-          "rooms": [
-            "Habitación 1 y 3: Cama king",
-            "Habitación 2: 1 cama king, 1 camarote",
-            "Baños completos separados de las habitaciones"
-          ],
-          "correo": "NO",
-          "checkin": [
-            {
-              "id": "praia43-ingreso",
-              "title": "Check In Praia 43 – Datos de ingreso (Español)",
-              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 43.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 567763 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 43 / Contraseña: cocodrilo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
-            }
-          ],
-          "listing": {
-            "url": "https://zafiropm.hostify.club/listing/400036456",
-            "beds": 4,
-            "title": "The Town Praia 43",
-            "guests": 8,
-            "images": [
-              "https://img.hostify.com/400000158/property/bc6ae54d59939c52f26cc910f4d7209c-lg.jpg",
-              "https://img.hostify.com/400000158/property/04b9f378079b320d6be213a2d26ddcb4-lg.jpg",
-              "https://img.hostify.com/400000158/property/5463bbc6dd573cd0cb17bc25c4b32ef1-lg.jpg",
-              "https://img.hostify.com/400000158/property/91c0d359db754c9dff8b4f17eda7e0de-lg.jpg",
-              "https://img.hostify.com/400000158/property/bf21c11577b3e86789589c278c17c842-lg.jpg"
-            ],
-            "bedrooms": 3,
-            "airbnbUrl": "https://www.airbnb.mx/rooms/1548075920626225332",
-            "bathrooms": 3,
-            "airbnbTitle": "Villa con piscina privada a minutos de la playa de Jacó",
-            "description": "Villa de 3 habitaciones y 3 baños completos en Casa Praia, Jacó. Piscina privada, zona de BBQ y espacios abiertos que combinan diseño moderno con confort tropical."
-          },
-          "parqueo": "1 parqueo y visitas",
-          "whatsapp": "SI",
-          "guiaDigital": {
-            "url": "https://auditoria.zafiropm.com/g/9fb36a72-02b6-4426-9805-d5f81800f5f4",
-            "nota": "Guía digital de esta unidad (probablemente link fijo por propiedad, igual que Casa Mística). Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida.",
-            "comoLlegar": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391"
-          },
-          "destacadosMarketing": "ubicado en Jacó, a unos 12 minutos en carro de la playa y a unos 16 minutos en carro del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y el fácil acceso en carro a la playa, escuelas de surf y a la variada gastronomía de Jacó",
-          "enlaces": {
-            "googleMaps": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391",
-            "waze": "https://waze.com/ul?ll=9.6045936308635,-84.620826888391&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-jaco"
-          }
-        },
-        {
-          "id": "praia40",
-          "app": "NO",
-          "num": "40",
+          "num": "37",
           "pax": "6",
-          "name": "Praia 40",
+          "name": "Praia 37",
           "extra": [
             [
               "Distribución",
@@ -2145,11 +2078,11 @@
             ],
             [
               "WiFi",
-              "Praia 40 / monocongo"
+              "Praia 37 / tortugabaula"
             ],
             [
-              "Touch Pad",
-              "225043"
+              "KeyPad",
+              "841323"
             ]
           ],
           "forms": "NO",
@@ -2161,40 +2094,39 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia40-ingreso",
-              "title": "Check In Praia 40 – Datos de ingreso (Español)",
-              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 40.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 225043 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 40 / Contraseña: monocongo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+              "id": "praia37-ingreso",
+              "title": "Check In Praia 37 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 37.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 841323 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 37 / Contraseña: tortugabaula\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
-            "url": "https://zafiropm.hostify.club/listing/400036453",
+            "url": "https://zafiropm.hostify.club/listing/400036455",
             "beds": 3,
-            "title": "The Town Praia 40",
+            "title": "The Town Praia 37",
             "guests": 6,
             "images": [
-              "https://img.hostify.com/400000158/property/dbc09f458c880412953a5e675715da76-lg.jpg",
-              "https://img.hostify.com/400000158/property/c5f8db6409f97af0a8cc2f00a2a1cc36-lg.jpg",
-              "https://img.hostify.com/400000158/property/2eed956163317799ed2bba583a0e901c-lg.jpg",
-              "https://img.hostify.com/400000158/property/ff7152f7fe7ba4e5e77dafabb6364db6-lg.jpg",
-              "https://img.hostify.com/400000158/property/d637af34b8ef04cbc4d3fbbe5fc8812f-lg.jpg"
+              "https://img.hostify.com/400000158/property/bdbe6242f79dd8b1d2a4f96dd03651d4-lg.jpg",
+              "https://img.hostify.com/400000158/property/aa44087bc53c881223beb1002f0f08bb-lg.jpg",
+              "https://img.hostify.com/400000158/property/a6cc3c872a9246818fedcb2569331a69-lg.jpg",
+              "https://img.hostify.com/400000158/property/9ae067a47abccc4aaf0c2eee5144a285-lg.jpg",
+              "https://img.hostify.com/400000158/property/19924dd33af02da18fd147a80549c461-lg.jpg"
             ],
             "bedrooms": 2,
-            "airbnbUrl": "https://www.airbnb.mx/rooms/1548069108301621074",
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548072961229257403",
             "bathrooms": 2.5,
-            "airbnbTitle": "Villa con piscina privada cerca de los lugares de surf de Jacó",
-            "description": "Casa de playa de 2 habitaciones con piscina privada, zona de BBQ y living abierto hacia el exterior. Cocina completamente equipada."
+            "airbnbTitle": "Villa en comunidad cerrada en Jacó con alberca privada",
+            "description": "Villa contemporánea a pasos del mar en Casa Praia, Jacó. Piscina privada, BBQ y diseño tropical elegante. A 40 minutos del Parque Nacional Manuel Antonio."
           },
           "parqueo": "1 parqueo y visitas",
           "whatsapp": "SI",
+          "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
           "guiaDigital": {
-            "url": "https://auditoria.zafiropm.com/g/7af6a4b3-0869-4f66-9abd-01163252e9e9",
-            "nota": "Guía digital de esta unidad. Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida (mismo patrón que Praia 43).",
-            "comoLlegar": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836"
+            "url": "https://guia.zafiropm.com/g/5f0e5b7b-7e50-4533-ac72-4738cd7fb336"
           },
           "destacadosMarketing": "ubicado en Jacó, a unos 12 minutos en carro de la playa y a unos 16 minutos en carro del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y el fácil acceso en carro a la playa, escuelas de surf y a la variada gastronomía de Jacó",
           "enlaces": {
-            "googleMaps": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836",
-            "waze": "https://waze.com/ul?ll=9.6079416891972,-84.615829569836&navigate=yes",
+            "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
+            "waze": "https://waze.com/ul?ll=9.6058047,-84.6157018&navigate=yes",
             "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         },
@@ -2265,11 +2197,11 @@
           }
         },
         {
-          "id": "praia37",
+          "id": "praia40",
           "app": "NO",
-          "num": "37",
+          "num": "40",
           "pax": "6",
-          "name": "Praia 37",
+          "name": "Praia 40",
           "extra": [
             [
               "Distribución",
@@ -2277,11 +2209,11 @@
             ],
             [
               "WiFi",
-              "Praia 37 / tortugabaula"
+              "Praia 40 / monocongo"
             ],
             [
-              "KeyPad",
-              "841323"
+              "Touch Pad",
+              "225043"
             ]
           ],
           "forms": "NO",
@@ -2293,34 +2225,100 @@
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia37-ingreso",
-              "title": "Check In Praia 37 – Datos de ingreso (Español)",
-              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 37.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 841323 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 37 / Contraseña: tortugabaula\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+              "id": "praia40-ingreso",
+              "title": "Check In Praia 40 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 40.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 225043 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 40 / Contraseña: monocongo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
-            "url": "https://zafiropm.hostify.club/listing/400036455",
+            "url": "https://zafiropm.hostify.club/listing/400036453",
             "beds": 3,
-            "title": "The Town Praia 37",
+            "title": "The Town Praia 40",
             "guests": 6,
             "images": [
-              "https://img.hostify.com/400000158/property/bdbe6242f79dd8b1d2a4f96dd03651d4-lg.jpg",
-              "https://img.hostify.com/400000158/property/aa44087bc53c881223beb1002f0f08bb-lg.jpg",
-              "https://img.hostify.com/400000158/property/a6cc3c872a9246818fedcb2569331a69-lg.jpg",
-              "https://img.hostify.com/400000158/property/9ae067a47abccc4aaf0c2eee5144a285-lg.jpg",
-              "https://img.hostify.com/400000158/property/19924dd33af02da18fd147a80549c461-lg.jpg"
+              "https://img.hostify.com/400000158/property/dbc09f458c880412953a5e675715da76-lg.jpg",
+              "https://img.hostify.com/400000158/property/c5f8db6409f97af0a8cc2f00a2a1cc36-lg.jpg",
+              "https://img.hostify.com/400000158/property/2eed956163317799ed2bba583a0e901c-lg.jpg",
+              "https://img.hostify.com/400000158/property/ff7152f7fe7ba4e5e77dafabb6364db6-lg.jpg",
+              "https://img.hostify.com/400000158/property/d637af34b8ef04cbc4d3fbbe5fc8812f-lg.jpg"
             ],
             "bedrooms": 2,
-            "airbnbUrl": "https://www.airbnb.mx/rooms/1548072961229257403",
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548069108301621074",
             "bathrooms": 2.5,
-            "airbnbTitle": "Villa en comunidad cerrada en Jacó con alberca privada",
-            "description": "Villa contemporánea a pasos del mar en Casa Praia, Jacó. Piscina privada, BBQ y diseño tropical elegante. A 40 minutos del Parque Nacional Manuel Antonio."
+            "airbnbTitle": "Villa con piscina privada cerca de los lugares de surf de Jacó",
+            "description": "Casa de playa de 2 habitaciones con piscina privada, zona de BBQ y living abierto hacia el exterior. Cocina completamente equipada."
+          },
+          "parqueo": "1 parqueo y visitas",
+          "whatsapp": "SI",
+          "guiaDigital": {
+            "url": "https://auditoria.zafiropm.com/g/7af6a4b3-0869-4f66-9abd-01163252e9e9",
+            "nota": "Guía digital de esta unidad. Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida (mismo patrón que Praia 43).",
+            "comoLlegar": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836"
+          },
+          "destacadosMarketing": "ubicado en Jacó, a unos 12 minutos en carro de la playa y a unos 16 minutos en carro del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y el fácil acceso en carro a la playa, escuelas de surf y a la variada gastronomía de Jacó",
+          "enlaces": {
+            "googleMaps": "https://maps.google.com/maps?daddr=9.6079416891972,-84.615829569836",
+            "waze": "https://waze.com/ul?ll=9.6079416891972,-84.615829569836&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-jaco"
+          }
+        },
+        {
+          "id": "praia41",
+          "app": "NO",
+          "num": "41",
+          "pax": "6",
+          "name": "Praia 41",
+          "extra": [
+            [
+              "Distribución",
+              "2 habitaciones, 2.5 baños"
+            ],
+            [
+              "WiFi",
+              "Praia 41 / osoperezoso"
+            ],
+            [
+              "KeyPad",
+              "703571"
+            ]
+          ],
+          "forms": "NO",
+          "rooms": [
+            "Habitación 1: Cama king",
+            "Habitación 2: 1 cama king, 1 camarote",
+            "2 baños completos separados de las habitaciones"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "praia41-ingreso",
+              "title": "Check In Praia 41 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 41.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 703571 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 41 / Contraseña: osoperezoso\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://zafiropm.hostify.club/listing/400036452",
+            "beds": 3,
+            "title": "The Town Praia 41",
+            "guests": 6,
+            "images": [
+              "https://img.hostify.com/400000158/property/338da820c51669c649232a6da45c1cf5-lg.jpg",
+              "https://img.hostify.com/400000158/property/4b56ff1f1d1260df0d5f43cc3ef1ff72-lg.jpg",
+              "https://img.hostify.com/400000158/property/c1d8b0fc609708c798fb4a2117a0f5b2-lg.jpg",
+              "https://img.hostify.com/400000158/property/6ebdbc118f18f2540203d75fcfbb2f51-lg.jpg",
+              "https://img.hostify.com/400000158/property/91f0d67cab626ade5b8ab4bc6d43f739-lg.jpg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548066448539019493",
+            "bathrooms": 2.5,
+            "airbnbTitle": "Ubicación privilegiada, piscina privada, lugares para hacer surf en Jacó",
+            "description": "Villa de playa tropical-moderna en Casa Praia. Piscina privada, BBQ y diseño sereno, a pasos de los mejores surf breaks, restaurantes y vida nocturna de Jacó."
           },
           "parqueo": "1 parqueo y visitas",
           "whatsapp": "SI",
           "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
           "guiaDigital": {
-            "url": "https://guia.zafiropm.com/g/5f0e5b7b-7e50-4533-ac72-4738cd7fb336"
+            "url": "https://guia.zafiropm.com/g/e0ee8181-fe9e-4450-bd38-b367ab9438a7"
           },
           "destacadosMarketing": "ubicado en Jacó, a unos 12 minutos en carro de la playa y a unos 16 minutos en carro del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y el fácil acceso en carro a la playa, escuelas de surf y a la variada gastronomía de Jacó",
           "enlaces": {
@@ -2393,67 +2391,69 @@
           }
         },
         {
-          "id": "praia41",
+          "id": "praia43",
           "app": "NO",
-          "num": "41",
-          "pax": "6",
-          "name": "Praia 41",
+          "num": "43",
+          "pax": "8",
+          "name": "Praia 43",
+          "note": "Si se agregan huéspedes adicionales después de la primera confirmación de la reserva, el costo puede aumentar.",
           "extra": [
             [
               "Distribución",
-              "2 habitaciones, 2.5 baños"
+              "3 habitaciones, 3 baños"
             ],
             [
               "WiFi",
-              "Praia 41 / osoperezoso"
+              "Praia 43 / cocodrilo"
             ],
             [
               "KeyPad",
-              "703571"
+              "567763"
             ]
           ],
           "forms": "NO",
           "rooms": [
-            "Habitación 1: Cama king",
+            "Habitación 1 y 3: Cama king",
             "Habitación 2: 1 cama king, 1 camarote",
-            "2 baños completos separados de las habitaciones"
+            "Baños completos separados de las habitaciones"
           ],
           "correo": "NO",
           "checkin": [
             {
-              "id": "praia41-ingreso",
-              "title": "Check In Praia 41 – Datos de ingreso (Español)",
-              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 41.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 703571 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 41 / Contraseña: osoperezoso\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
+              "id": "praia43-ingreso",
+              "title": "Check In Praia 43 – Datos de ingreso (Español)",
+              "body": "¡Hola, buenos días!\n\n¡Te compartimos la información para tu ingreso a The Town at Praia, casa 43.\n\n📍 Dirección: https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA\n\n🛂 Al llegar, pasa por la caseta de seguridad de la comunidad y da tu nombre; te indicarán cómo llegar a tu casa.\n\n🚪 Código del keypad: 567763 (si no abre, espera unos segundos y vuelve a ingresarlo despacio)\n🅿️ Parqueo: 1 vehículo\n\n📶 Wi-Fi: Praia 43 / Contraseña: cocodrilo\n\nCualquier duda, estamos a la orden. ¡Que disfrutes la estadía!\n\nAtentamente\nSofía"
             }
           ],
           "listing": {
-            "url": "https://zafiropm.hostify.club/listing/400036452",
-            "beds": 3,
-            "title": "The Town Praia 41",
-            "guests": 6,
+            "url": "https://zafiropm.hostify.club/listing/400036456",
+            "beds": 4,
+            "title": "The Town Praia 43",
+            "guests": 8,
             "images": [
-              "https://img.hostify.com/400000158/property/338da820c51669c649232a6da45c1cf5-lg.jpg",
-              "https://img.hostify.com/400000158/property/4b56ff1f1d1260df0d5f43cc3ef1ff72-lg.jpg",
-              "https://img.hostify.com/400000158/property/c1d8b0fc609708c798fb4a2117a0f5b2-lg.jpg",
-              "https://img.hostify.com/400000158/property/6ebdbc118f18f2540203d75fcfbb2f51-lg.jpg",
-              "https://img.hostify.com/400000158/property/91f0d67cab626ade5b8ab4bc6d43f739-lg.jpg"
+              "https://img.hostify.com/400000158/property/bc6ae54d59939c52f26cc910f4d7209c-lg.jpg",
+              "https://img.hostify.com/400000158/property/04b9f378079b320d6be213a2d26ddcb4-lg.jpg",
+              "https://img.hostify.com/400000158/property/5463bbc6dd573cd0cb17bc25c4b32ef1-lg.jpg",
+              "https://img.hostify.com/400000158/property/91c0d359db754c9dff8b4f17eda7e0de-lg.jpg",
+              "https://img.hostify.com/400000158/property/bf21c11577b3e86789589c278c17c842-lg.jpg"
             ],
-            "bedrooms": 2,
-            "airbnbUrl": "https://www.airbnb.mx/rooms/1548066448539019493",
-            "bathrooms": 2.5,
-            "airbnbTitle": "Ubicación privilegiada, piscina privada, lugares para hacer surf en Jacó",
-            "description": "Villa de playa tropical-moderna en Casa Praia. Piscina privada, BBQ y diseño sereno, a pasos de los mejores surf breaks, restaurantes y vida nocturna de Jacó."
+            "bedrooms": 3,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/1548075920626225332",
+            "bathrooms": 3,
+            "airbnbTitle": "Villa con piscina privada a minutos de la playa de Jacó",
+            "description": "Villa de 3 habitaciones y 3 baños completos en Casa Praia, Jacó. Piscina privada, zona de BBQ y espacios abiertos que combinan diseño moderno con confort tropical."
           },
           "parqueo": "1 parqueo y visitas",
           "whatsapp": "SI",
-          "comoLlegar": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
           "guiaDigital": {
-            "url": "https://guia.zafiropm.com/g/e0ee8181-fe9e-4450-bd38-b367ab9438a7"
+            "url": "https://auditoria.zafiropm.com/g/9fb36a72-02b6-4426-9805-d5f81800f5f4",
+            "nota": "Guía digital de esta unidad (probablemente link fijo por propiedad, igual que Casa Mística). Trae también: instrucciones de A/C automático, cómo cerrar sesión de streaming, aviso de personal de mantenimiento uniformado, y checklist de basura/salida.",
+            "comoLlegar": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391"
           },
           "destacadosMarketing": "ubicado en Jacó, a unos 12 minutos en carro de la playa y a unos 16 minutos en carro del centro de Jacó. Cada villa está diseñada como un oasis privado, equipada con su propia piscina privada, zona de BBQ, espacios abiertos de estilo tropical y aire acondicionado. Su ubicación brinda la perfecta armonía entre la máxima privacidad dentro de un condominio cerrado con seguridad 24/7 y el fácil acceso en carro a la playa, escuelas de surf y a la variada gastronomía de Jacó",
           "enlaces": {
-            "googleMaps": "https://maps.app.goo.gl/dmUxn1Sz7tCZYmRDA",
-            "waze": "https://waze.com/ul?ll=9.6058047,-84.6157018&navigate=yes",
+            "googleMaps": "https://maps.google.com/maps?daddr=9.6045936308635,-84.620826888391",
+            "waze": "https://waze.com/ul?ll=9.6045936308635,-84.620826888391&navigate=yes",
             "localbird": "https://p.localbird.io/zafiro-jaco"
           }
         }
@@ -2768,66 +2768,6 @@
       ],
       "units": [
         {
-          "id": "u2307",
-          "app": "NO",
-          "num": "2307",
-          "pax": "6",
-          "name": "Mountain City View",
-          "extra": [
-            [
-              "WiFi",
-              "APT2307-5G / mountainview"
-            ],
-            [
-              "Velocidad WiFi",
-              "164 Mbps"
-            ]
-          ],
-          "forms": "SI",
-          "rooms": [
-            "Habitación 1",
-            "Habitación 2",
-            "Sala: Sofá cama (para el 5to/6to huésped)"
-          ],
-          "correo": "NO",
-          "checkin": [
-            {
-              "id": "u2307-ingreso",
-              "title": "Check In Mountain City View – Datos de ingreso (Español)",
-              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (2307).\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 2307.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: S2P34\n\nWiFi: APT2307-5G / Password : mountainview\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
-            }
-          ],
-          "listing": {
-            "url": "https://www.airbnb.mx/rooms/52509641",
-            "beds": 2,
-            "title": "Experiencia con vistas a la montaña y la ciudad",
-            "guests": 6,
-            "images": [
-              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/108e6c62-dca5-4a38-8368-bf79671a7707.jpeg",
-              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/fd8bdf7c-2ba0-42d2-a997-a0af6130fe13.jpeg",
-              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/17aa08ba-ca85-4f50-b158-00ccd4fcba8d.jpeg",
-              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/bddf9247-6b94-42b4-b3b6-aef8c3e4fe02.jpeg",
-              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/188fee88-991e-4512-9194-8c8578816ec9.jpeg"
-            ],
-            "bedrooms": 2,
-            "airbnbUrl": "https://www.airbnb.mx/rooms/52509641",
-            "bathrooms": 2,
-            "airbnbTitle": "Experiencia con vistas a la montaña y la ciudad",
-            "description": "Apartamento en el piso 23 de URBN, en Barrio Escalante. Conserje y seguridad 24/7, cowork, sala de yoga, sala de cine, Monkey Bar, gimnasio, piscina de agua templada. Vistas espectaculares a la montaña desde el balcón."
-          },
-          "parqueo": "S2P34",
-          "whatsapp": "NO",
-          "guiaDigital": {
-            "comoLlegar": "https://maps.app.goo.gl/oJersTwJwXquxQ239"
-          },
-          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
-          "enlaces": {
-            "googleMaps": "https://maps.app.goo.gl/oJersTwJwXquxQ239",
-            "waze": "https://waze.com/ul?ll=9.9328266,-84.0658188&navigate=yes",
-            "localbird": "https://p.localbird.io/zafiro-costa-rica"
-          }
-        },
-        {
           "id": "u1208b",
           "app": "NO",
           "num": "1208B",
@@ -2944,6 +2884,66 @@
             }
           ],
           "listing": {}
+        },
+        {
+          "id": "u2307",
+          "app": "NO",
+          "num": "2307",
+          "pax": "6",
+          "name": "Mountain City View",
+          "extra": [
+            [
+              "WiFi",
+              "APT2307-5G / mountainview"
+            ],
+            [
+              "Velocidad WiFi",
+              "164 Mbps"
+            ]
+          ],
+          "forms": "SI",
+          "rooms": [
+            "Habitación 1",
+            "Habitación 2",
+            "Sala: Sofá cama (para el 5to/6to huésped)"
+          ],
+          "correo": "NO",
+          "checkin": [
+            {
+              "id": "u2307-ingreso",
+              "title": "Check In Mountain City View – Datos de ingreso (Español)",
+              "body": "¡Hola!\n¡Ya casi es momento de tu llegada a Urban Escalante (2307).\n\n📍 Ubicación: https://maps.app.goo.gl/ZpcAuXnENDiSNQee6\n\n🔑 Pasos de ingreso:\nIndicale al personal del lobby que vas al apto 2307.\n\nPresentá la identificación de todos los huéspedes (cédula, pasaporte o licencia) para que te entregue la tarjeta y la llave. 🗝️\n\nEl espacio de parqueo asignado sería: S2P34\n\nWiFi: APT2307-5G / Password : mountainview\n\n¡Deseamos que disfrutés tu estadía! Cualquier duda, estamos para servirte.\n\nAtentamente\nSofía"
+            }
+          ],
+          "listing": {
+            "url": "https://www.airbnb.mx/rooms/52509641",
+            "beds": 2,
+            "title": "Experiencia con vistas a la montaña y la ciudad",
+            "guests": 6,
+            "images": [
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/108e6c62-dca5-4a38-8368-bf79671a7707.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/fd8bdf7c-2ba0-42d2-a997-a0af6130fe13.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/17aa08ba-ca85-4f50-b158-00ccd4fcba8d.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/bddf9247-6b94-42b4-b3b6-aef8c3e4fe02.jpeg",
+              "https://a0.muscache.com/im/pictures/miso/Hosting-52509641/original/188fee88-991e-4512-9194-8c8578816ec9.jpeg"
+            ],
+            "bedrooms": 2,
+            "airbnbUrl": "https://www.airbnb.mx/rooms/52509641",
+            "bathrooms": 2,
+            "airbnbTitle": "Experiencia con vistas a la montaña y la ciudad",
+            "description": "Apartamento en el piso 23 de URBN, en Barrio Escalante. Conserje y seguridad 24/7, cowork, sala de yoga, sala de cine, Monkey Bar, gimnasio, piscina de agua templada. Vistas espectaculares a la montaña desde el balcón."
+          },
+          "parqueo": "S2P34",
+          "whatsapp": "NO",
+          "guiaDigital": {
+            "comoLlegar": "https://maps.app.goo.gl/oJersTwJwXquxQ239"
+          },
+          "destacadosMarketing": "Urban Escalante  representa el estilo de vida urbano vertical en el epicentro gastronómico y cultural de Costa Rica: Barrio Escalante.  estos apartamentos ofrecen acabados industriales modernos, balcones con vistas panorámicas hacia la ciudad y las montañas, e internet de alta velocidad.  A solo 200 metros del Parque Francia, permite acceder caminando a más de 80 cafés de especialidad, restaurantes internacionales y cervecerías artesanales. La torre cuenta con piscina de agua templada, gimnasio, sala de yoga, cine privado y una azotea/lounge en el piso 29 con espacio de coworking e imponentes vistas al Valle Central.",
+          "enlaces": {
+            "googleMaps": "https://maps.app.goo.gl/oJersTwJwXquxQ239",
+            "waze": "https://waze.com/ul?ll=9.9328266,-84.0658188&navigate=yes",
+            "localbird": "https://p.localbird.io/zafiro-costa-rica"
+          }
         }
       ],
       "messages": [
