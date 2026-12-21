@@ -2803,7 +2803,7 @@ function ImportarJsonPanel({ adminKey }) {
   );
 }
 
-const ETIQUETAS_VACIO = { reglas: "reglas de la casa y seguridad", como_llegar: "cómo llegar" };
+const ETIQUETAS_VACIO = { reglas: "reglas de la casa y seguridad", como_llegar: "cómo llegar", titulos: "título del anuncio" };
 
 function CompletarDesdeAirbnbPanel({ adminKey }) {
   const [cargando, setCargando] = useState(false);
@@ -2827,7 +2827,7 @@ function CompletarDesdeAirbnbPanel({ adminKey }) {
     <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
       <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Completar datos vacíos desde Airbnb</p>
       <p className="text-xs text-slate-400">
-        Lee el anuncio de Airbnb y agrega reglas de la casa, seguridad y cómo llegar solo en las propiedades donde ese dato está vacío.
+        Lee el anuncio de Airbnb y agrega título del anuncio, reglas de la casa, seguridad y cómo llegar solo en las propiedades donde ese dato está vacío.
         Nunca pisa lo que ya está cargado. Primero mostrá qué agregaría y después aplicá.
       </p>
       {error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
