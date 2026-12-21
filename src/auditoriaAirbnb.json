@@ -1,16 +1,38 @@
 {
  "fecha": "2026-12-21",
- "fuente": "Anuncios públicos de Airbnb (airbnb.co.cr) comparados con la hoja: capacidad, habitaciones, camas, baños, check-out, mascotas y fotos. 21 anuncios leídos.",
+ "fuente": "Comparación de tres fuentes: la app Sofía (hoja), el anuncio público de Airbnb (21 anuncios leídos) y la guía de huéspedes en auditoria.zafiropm.com (19 guías leídas). Se revisan capacidad, habitaciones, camas, baños, check-in/out, mascotas, WiFi, códigos, ubicación y fotos.",
  "propiedades": [
   {
    "id": "arenas",
    "nombre": "Arenas - Casa Celeste",
-   "items": []
+   "items": [
+    {
+     "nivel": "diferencia",
+     "unidad": "Casa Celeste",
+     "texto": "Código de la puerta: la guía de huéspedes dice 3287 y la app Sofía dice 42865. El 3287 es el código de la caja de Hermosa Palms 23B: parece copiado de otra casa en la guía. Revisar urgente: es lo que recibe el huésped."
+    },
+    {
+     "nivel": "guia",
+     "unidad": "Casa Celeste",
+     "texto": "La guía ubica la casa en \"Playa Hermosa\" pero es Herradura (el resto de la guía sí dice Herradura)."
+    }
+   ]
   },
   {
    "id": "casa-mistica",
    "nombre": "Casa Mística",
-   "items": []
+   "items": [
+    {
+     "nivel": "diferencia",
+     "unidad": "",
+     "texto": "Mascotas en tres versiones: la guía dice \"a discreción del anfitrión, con cargo extra\", la hoja dice \"No se permiten\" y Airbnb dice \"No se admiten\". Definir una sola y corregir las otras dos."
+    },
+    {
+     "nivel": "info",
+     "unidad": "",
+     "texto": "Pin de ubicación: el de la guía queda a unos 830 m del de la hoja. Confirmar cuál es el correcto."
+    }
+   ]
   },
   {
    "id": "casa-providencia",
@@ -20,6 +42,11 @@
      "nivel": "diferencia",
      "unidad": "Casa Providencia",
      "texto": "Capacidad: la hoja dice 22 huéspedes, Airbnb dice máximo 16 (el título habla de \"camas para 22 personas\"). Confirmar cuál es la capacidad real para reservar."
+    },
+    {
+     "nivel": "guia",
+     "unidad": "",
+     "texto": "La guía solo trae 3 reglas (sin horario de silencio ni capacidad); la hoja y Airbnb tienen más."
     }
    ]
   },
@@ -31,6 +58,11 @@
      "nivel": "info",
      "unidad": "",
      "texto": "Mascotas: la hoja dice \"solo con aprobación previa, $50/día\"; Airbnb solo dice \"se admiten mascotas\". Coherente, pero el cobro no aparece en el anuncio."
+    },
+    {
+     "nivel": "info",
+     "unidad": "",
+     "texto": "Pin: el de la guía queda a unos 570 m del de la hoja. La guía no menciona mascotas (la hoja pide aprobación previa y cobra $50/día)."
     }
    ]
   },
@@ -42,6 +74,11 @@
      "nivel": "faltante",
      "unidad": "",
      "texto": "Sin link de Airbnb en la hoja: no se pudo revisar."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "",
+     "texto": "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe el mensaje automático con su guía."
     }
    ]
   },
@@ -58,6 +95,16 @@
      "nivel": "diferencia",
      "unidad": "Unidades 23A y 23B",
      "texto": "Mascotas: la hoja dice \"solo de servicio / a discreción del anfitrión\", pero Airbnb dice \"se admiten mascotas\"."
+    },
+    {
+     "nivel": "info",
+     "unidad": "Unidad 23A",
+     "texto": "La guía muestra una sola red (ITALMEX); la hoja tiene dos (1er y 2do piso). Confirmar que el huésped vea las dos."
+    },
+    {
+     "nivel": "info",
+     "unidad": "Unidad 23A",
+     "texto": "Check-out: la guía y la hoja dicen 11:00; solo Airbnb dice 10:00. El anuncio es el que está distinto."
     }
    ]
   },
@@ -69,6 +116,11 @@
      "nivel": "faltante",
      "unidad": "",
      "texto": "Mascotas: la hoja no lo dice. Airbnb: se admiten mascotas (avisar si son más de 2)."
+    },
+    {
+     "nivel": "diferencia",
+     "unidad": "",
+     "texto": "Mascotas: la guía dice \"a discreción, con cargo adicional\", Airbnb permite y la hoja no lo dice. Agregar la regla y el cargo en la hoja."
     }
    ]
   },
@@ -80,6 +132,11 @@
      "nivel": "faltante",
      "unidad": "",
      "texto": "Mascotas: la hoja no lo dice. Airbnb: NO se admiten mascotas."
+    },
+    {
+     "nivel": "info",
+     "unidad": "",
+     "texto": "El título de la guía (\"Two-House Estate w/ 2 Pools\") no coincide con el del anuncio de Airbnb (4 habitaciones, piscina privada). Confirmar que describan lo mismo."
     }
    ]
   },
@@ -107,6 +164,16 @@
      "nivel": "faltante",
      "unidad": "Praia 42",
      "texto": "Sin link de Airbnb en la hoja: no se pudo revisar."
+    },
+    {
+     "nivel": "diferencia",
+     "unidad": "Todas las villas",
+     "texto": "Mascotas: la guía no las menciona, la hoja dice que sí se aceptan y Airbnb dice que no. Definir y corregir hoja y guía."
+    },
+    {
+     "nivel": "info",
+     "unidad": "Praia 43",
+     "texto": "Pin: el de la guía (el del condominio) queda a unos 550 m del de la hoja; en las demás villas la diferencia es menor."
     }
    ]
   },
@@ -128,6 +195,11 @@
      "nivel": "faltante",
      "unidad": "Unidad 1422",
      "texto": "Mascotas: la hoja no lo dice. Airbnb: NO se admiten mascotas."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "Unidad 1422",
+     "texto": "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe el mensaje automático con su guía."
     }
    ]
   },
@@ -144,6 +216,11 @@
      "nivel": "faltante",
      "unidad": "Unidades 1208B y 1411",
      "texto": "Sin link de Airbnb en la hoja: no se pudo revisar ni traer fotos."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "Unidades 2307, 1208B y 1411",
+     "texto": "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe el mensaje automático con su guía."
     }
    ]
   },
@@ -155,6 +232,11 @@
      "nivel": "info",
      "unidad": "Oasis 1 y Oasis 2",
      "texto": "Airbnb no muestra habitaciones/camas/baños en el resumen de estos dos anuncios, por eso esos datos no se pudieron comparar."
+    },
+    {
+     "nivel": "guia",
+     "unidad": "Oasis 1 a 4",
+     "texto": "La guía muestra solo \"Reglas rápidas\" (sin mascotas, silencio ni capacidad máxima). Oasis 4 no muestra clave de WiFi ni código hasta 2 días antes."
     }
    ]
   },
@@ -171,13 +253,28 @@
      "nivel": "faltante",
      "unidad": "Unidad 703B",
      "texto": "Mascotas: la hoja no lo dice. Airbnb: NO se admiten mascotas."
+    },
+    {
+     "nivel": "faltante",
+     "unidad": "Unidad 703B",
+     "texto": "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe el mensaje automático con su guía."
     }
    ]
   },
   {
    "id": "casa-armonia",
    "nombre": "Casa Armonía - Hacienda Pinilla",
-   "items": []
+   "items": [
+    {
+     "nivel": "faltante",
+     "unidad": "",
+     "texto": "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe el mensaje automático con su guía."
+    }
+   ]
   }
- ]
+ ],
+ "guias": {
+  "con": 19,
+  "sin": 7
+ }
 }

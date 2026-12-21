@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useContext, createContext } from "react";
 import { createPortal } from "react-dom";
-import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck } from "lucide-react";
+import { Copy, Check, ChevronDown, ChevronUp, ChevronRight, ChevronLeft, Home, MessageSquareText, Phone, Menu, X, Calendar, MapPin, ExternalLink, TriangleAlert, Sparkles, Navigation, Compass, RefreshCw, Settings, Plus, Trash2, Save, Pencil, LayoutDashboard, Wand2, ThumbsUp, ThumbsDown, ClipboardCheck, BookOpen } from "lucide-react";
 import DATA from "./propiedades.json";
 import AUDITORIA from "./auditoriaAirbnb.json";
 import MapaView, { MiniMapa } from "./MapaView.jsx";
@@ -536,7 +536,7 @@ function BotonEnlace({ etiqueta, url, Icono, gradiente, copiar = false }) {
   );
 }
 
-function EnlacesAnuncio({ listing, enlaces }) {
+function EnlacesAnuncio({ listing, enlaces, guia }) {
   const airbnb = (listing && listing.airbnbUrl) || "";
   const urlGeneral = (listing && listing.url) || "";
   const zafiro = urlGeneral && !/airbnb\./i.test(urlGeneral) ? urlGeneral : "";
@@ -544,6 +544,7 @@ function EnlacesAnuncio({ listing, enlaces }) {
   const botones = [
     { etiqueta: "Airbnb", url: airbnb, Icono: Home, gradiente: "bg-gradient-to-r from-[#ff5a5f] to-[#d9264f]" },
     { etiqueta: "Zafiro PM", url: zafiro, Icono: Sparkles, gradiente: "bg-gradient-to-r from-[#2f6fed] to-[#1e3a8a]" },
+    { etiqueta: "Guía huésped", url: guia ? String(guia).replace("guia.zafiropm.com", "auditoria.zafiropm.com") : "", Icono: BookOpen, gradiente: "bg-gradient-to-r from-[#0d9488] to-[#115e59]" },
     { etiqueta: "Google Maps", url: e.googleMaps || "", Icono: MapPin, gradiente: "bg-gradient-to-r from-[#34a853] to-[#1a73e8]", copiar: true },
     { etiqueta: "Waze", url: e.waze || "", Icono: Navigation, gradiente: "bg-gradient-to-r from-[#33ccff] to-[#0b8fd1]", copiar: true },
     { etiqueta: "Localbird", url: e.localbird || "", Icono: Compass, gradiente: "bg-gradient-to-r from-[#8b5cf6] to-[#5b21b6]", copiar: true },
@@ -649,7 +650,7 @@ function UnitCard({ unit }) {
         )}
       </div>
 
-      <EnlacesAnuncio listing={unit.listing} enlaces={unit.enlaces} />
+      <EnlacesAnuncio listing={unit.listing} enlaces={unit.enlaces} guia={unit.guiaDigital && unit.guiaDigital.url} />
 
       {unit.note && (
         <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
@@ -3154,6 +3155,7 @@ const NIVEL_REVISION = {
   diferencia: { texto: "Diferencia", clase: "bg-red-100 text-red-700" },
   faltante: { texto: "Falta en la hoja", clase: "bg-amber-100 text-amber-700" },
   corregido: { texto: "Ya completado", clase: "bg-emerald-100 text-emerald-700" },
+  guia: { texto: "Guía de huéspedes", clase: "bg-violet-100 text-violet-700" },
   info: { texto: "Nota", clase: "bg-slate-100 text-slate-600" },
 };
 
@@ -3164,18 +3166,19 @@ function RevisionAnunciosView({ onOpenProperty }) {
   const [filtro, setFiltro] = useState("pendientes");
   const props = AUDITORIA.propiedades;
   const contar = (p, n) => p.items.filter((i) => i.nivel === n).length;
-  const conPendientes = props.filter((p) => contar(p, "diferencia") + contar(p, "faltante") > 0);
+  const conPendientes = props.filter((p) => contar(p, "diferencia") + contar(p, "faltante") + contar(p, "guia") > 0);
   const visibles = filtro === "pendientes" ? conPendientes : props;
   const totalDif = props.reduce((a, p) => a + contar(p, "diferencia"), 0);
   const totalFalt = props.reduce((a, p) => a + contar(p, "faltante"), 0);
   return (
     <div className="space-y-4 pb-10">
       <div className="rounded-2xl border border-slate-200 bg-white p-4">
-        <p className="text-sm font-semibold text-slate-800">Revisión de anuncios vs. Airbnb</p>
+        <p className="text-sm font-semibold text-slate-800">Revisión de anuncios: app Sofía · Airbnb · guía de huéspedes</p>
         <p className="text-xs text-slate-400 mt-1">{AUDITORIA.fuente} Revisado el {AUDITORIA.fecha}.</p>
         <div className="flex flex-wrap gap-2 mt-3">
           <span className="text-xs rounded-full bg-red-100 text-red-700 px-2.5 py-1">{totalDif} diferencias</span>
           <span className="text-xs rounded-full bg-amber-100 text-amber-700 px-2.5 py-1">{totalFalt} datos que faltan en la hoja</span>
+          <span className="text-xs rounded-full bg-violet-100 text-violet-700 px-2.5 py-1">Guías: {AUDITORIA.guias.con} con guía · {AUDITORIA.guias.sin} sin guía</span>
           <span className="text-xs rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-1">{props.length - conPendientes.length} propiedades sin pendientes</span>
         </div>
         <div className="flex gap-2 mt-3">
