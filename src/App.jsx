@@ -3179,10 +3179,10 @@ function RevisionAnunciosView({ onOpenProperty }) {
         <p className="text-sm font-semibold text-slate-800">Revisión de anuncios: app Sofía · Airbnb · guía de huéspedes</p>
         <p className="text-xs text-slate-400 mt-1">{AUDITORIA.fuente} Revisado el {AUDITORIA.fecha}.</p>
         <div className="flex flex-wrap gap-2 mt-3">
-          <span className="text-xs rounded-full bg-red-100 text-red-700 px-2.5 py-1">{totalDif} diferencias</span>
-          <span className="text-xs rounded-full bg-amber-100 text-amber-700 px-2.5 py-1">{totalFalt} datos que faltan en la hoja</span>
-          <span className="text-xs rounded-full bg-violet-100 text-violet-700 px-2.5 py-1">Guías: {AUDITORIA.guias.con} con guía · {AUDITORIA.guias.sin} sin guía</span>
-          <span className="text-xs rounded-full bg-emerald-100 text-emerald-700 px-2.5 py-1">{props.length - conPendientes.length} propiedades sin pendientes</span>
+          <span style={{ color: "#000" }} className="text-xs rounded-full bg-red-100 px-2.5 py-1">{totalDif} diferencias</span>
+          <span style={{ color: "#000" }} className="text-xs rounded-full bg-amber-100 px-2.5 py-1">{totalFalt} datos que faltan en la hoja</span>
+          <span style={{ color: "#000" }} className="text-xs rounded-full bg-violet-100 px-2.5 py-1">Guías: {AUDITORIA.guias.con} con guía · {AUDITORIA.guias.sin} sin guía</span>
+          <span style={{ color: "#000" }} className="text-xs rounded-full bg-emerald-100 px-2.5 py-1">{props.length - conPendientes.length} propiedades sin pendientes</span>
         </div>
         <div className="flex gap-2 mt-3">
           {[["pendientes", "Con pendientes"], ["todas", "Todas"]].map(([id, label]) => (
@@ -3204,7 +3204,7 @@ function RevisionAnunciosView({ onOpenProperty }) {
                 const n = NIVEL_REVISION[it.nivel] || NIVEL_REVISION.info;
                 return (
                   <li key={i} className="text-xs text-slate-700 flex gap-2 items-start">
-                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${n.clase}`}>{n.texto}</span>
+                    <span style={{ color: "#000" }} className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${n.clase}`}>{n.texto}</span>
                     <span>{it.unidad && <b>{it.unidad}: </b>}{it.texto}</span>
                   </li>
                 );
