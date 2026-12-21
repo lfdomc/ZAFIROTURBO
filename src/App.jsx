@@ -1745,7 +1745,61 @@ function MessageListEditor({ items, onChange }) {
   );
 }
 
-function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
+// Mismo criterio que completitud.py del bot (lista de propiedades de Admin),
+// pero calculado en vivo sobre lo que se está editando. Si se cambia uno,
+// hay que cambiar el otro.
+function _utilDato(v) {
+  if (v === null || v === undefined) return false;
+  return !["", "no", "n/a", "na", "-", "none"].includes(String(v).trim().toLowerCase());
+}
+
+function evaluarCompletitud(prop) {
+  const avisos = []; // { texto, unidad } — unidad es el id de la unidad o null
+  const add = (texto, unidad = null) => avisos.push({ texto, unidad });
+  if (!_utilDato(prop.zone)) add("Falta la zona/dirección de la propiedad.");
+  if (!(_utilDato(prop.guiaDigital?.comoLlegar) || _utilDato(prop.requisitosCheckIn?.detalle))) add("Falta información de cómo llegar.");
+  const quick = prop.quickInfo || [];
+  const horaConLabel = (...palabras) => quick.some((p) => Array.isArray(p) && p.length >= 2 && palabras.every((w) => String(p[0]).toLowerCase().includes(w)) && _utilDato(p[1]));
+  if (!horaConLabel("check", "in")) add("Falta el horario de check-in.");
+  if (!horaConLabel("check", "out")) add("Falta el horario de check-out.");
+  if (!(_utilDato((prop.rules || []).join("; ")) || _utilDato(((prop.publicInfo || {}).rules || []).join("; ")))) add("Faltan las reglas de la casa.");
+  const unidades = prop.units || [];
+  if (!unidades.length) add("No tiene ninguna unidad cargada.");
+  const palabrasAcceso = ["codigo", "código", "llave", "keypad", "touch pad", "acceso", "lock"];
+  unidades.forEach((u) => {
+    const nombre = u.name || u.id || "unidad sin nombre";
+    const extra = u.extra || [];
+    let checkinU = u.checkin || [];
+    if (!Array.isArray(checkinU)) checkinU = [checkinU];
+    if (!checkinU.some((m) => String((m || {}).title || "").toLowerCase().includes("datos de ingreso"))) add(`${nombre}: falta el mensaje de datos de ingreso.`, u.id);
+    if (!extra.some((p) => Array.isArray(p) && p.length >= 2 && String(p[0]).toLowerCase().includes("wifi") && _utilDato(p[1]))) add(`${nombre}: falta wifi.`, u.id);
+    const tieneAcceso = _utilDato(u.accessCode) || extra.some((p) => Array.isArray(p) && p.length >= 2 && palabrasAcceso.some((w) => String(p[0]).toLowerCase().includes(w)) && _utilDato(p[1]));
+    if (!tieneAcceso) add(`${nombre}: falta método de acceso/código.`, u.id);
+    if (!_utilDato(u.pax)) add(`${nombre}: falta capacidad (pax).`, u.id);
+    const l = u.listing || {};
+    if (!(_utilDato(l.title) || _utilDato(l.airbnbTitle))) add(`${nombre}: falta el título real del anuncio de Airbnb.`, u.id);
+    if (!(_utilDato(l.airbnbUrl) || _utilDato(l.url))) add(`${nombre}: falta el link del anuncio de Airbnb.`, u.id);
+    if (!(_utilDato(l.beds) || _utilDato(l.bedrooms))) add(`${nombre}: falta la cantidad de camas/habitaciones.`, u.id);
+    if (!_utilDato(l.bathrooms)) add(`${nombre}: falta la cantidad de baños.`, u.id);
+  });
+  return avisos;
+}
+
+function CuadroFaltantes({ avisos }) {
+  if (!avisos.length) {
+    return <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">✓ No falta ningún dato importante.</div>;
+  }
+  return (
+    <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3">
+      <p className="text-sm font-semibold text-red-700">⚠ {avisos.length} dato{avisos.length === 1 ? "" : "s"} importante{avisos.length === 1 ? "" : "s"} faltante{avisos.length === 1 ? "" : "s"} (se actualiza mientras escribís)</p>
+      <ul className="mt-1 space-y-0.5">
+        {avisos.map((a, i) => <li key={i} className="text-xs text-red-600">• {a.texto}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad, avisos = [] }) {
   const set = (campo, v) => onChange({ ...unidad, [campo]: v });
   const setListing = (campo, v) => onChange({ ...unidad, listing: { ...(unidad.listing || {}), [campo]: v } });
   const setEnlace = (campo, v) => onChange({ ...unidad, enlaces: { ...(unidad.enlaces || {}), [campo]: v } });
@@ -1762,6 +1816,11 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
           <Trash2 size={16} />
         </button>
       </div>
+      {avisos.length > 0 && (
+        <ul className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 space-y-0.5">
+          {avisos.map((t, i) => <li key={i} className="text-xs text-red-600">• {t.replace(/^[^:]*: /, "")}</li>)}
+        </ul>
+      )}
 
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="text-xs text-slate-500">Número / identificador
@@ -1917,7 +1976,7 @@ function UnitEditCard({ unidad, onChange, onEliminar, camposUnidad }) {
   );
 }
 
-function UnitsEditor({ unidades, onChange, camposUnidad }) {
+function UnitsEditor({ unidades, onChange, camposUnidad, avisos = [] }) {
   const actualizar = (i, nueva) => onChange(unidades.map((u, j) => (j === i ? nueva : u)));
   const eliminar = (i) => {
     if (!confirm("¿Eliminar esta unidad del formulario?")) return;
@@ -1928,7 +1987,7 @@ function UnitsEditor({ unidades, onChange, camposUnidad }) {
   return (
     <div className="space-y-3">
       {unidades.map((u, i) => (
-        <UnitEditCard key={u.id || i} unidad={u} onChange={(n) => actualizar(i, n)} onEliminar={() => eliminar(i)} camposUnidad={camposUnidad} />
+        <UnitEditCard key={u.id || i} unidad={u} onChange={(n) => actualizar(i, n)} onEliminar={() => eliminar(i)} camposUnidad={camposUnidad} avisos={avisos.filter((a) => a.unidad === u.id).map((a) => a.texto)} />
       ))}
       <button onClick={agregar} className="w-full rounded-xl border border-dashed border-slate-300 py-2.5 text-sm text-slate-500 hover:border-blue-800 hover:text-blue-900 flex items-center justify-center gap-1.5">
         <Plus size={15} /> Agregar unidad (casa/apartamento)
@@ -2023,6 +2082,10 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
   const [notaInterna, setNotaInterna] = useState(base.note || "");
   const [jsonError, setJsonError] = useState("");
 
+  const faltantes = useMemo(() => evaluarCompletitud({
+    zone: form.zone, guiaDigital: guiaDigitalProp, requisitosCheckIn: form.requisitosCheckIn,
+    quickInfo: form.quickInfo, rules: form.rules, publicInfo, units,
+  }), [form.zone, guiaDigitalProp, form.requisitosCheckIn, form.quickInfo, form.rules, publicInfo, units]);
   const camposUnidad = camposPersonalizados.filter((c) => c.nivel === "unidad");
   const camposPropiedad = camposPersonalizados.filter((c) => c.nivel !== "unidad");
 
@@ -2056,6 +2119,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
 
   return (
     <div className="space-y-4">
+      <CuadroFaltantes avisos={faltantes} />
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Datos básicos</p>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -2169,7 +2233,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Unidades (casas / apartamentos)</p>
         <p className="text-xs text-slate-400">Cada unidad es una casa o apartamento real dentro de esta propiedad/condominio.</p>
-        <UnitsEditor unidades={units} onChange={setUnits} camposUnidad={camposUnidad} />
+        <UnitsEditor unidades={units} onChange={setUnits} camposUnidad={camposUnidad} avisos={faltantes} />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
@@ -3095,9 +3159,127 @@ function InformeCorreccionesPanel({ adminKey }) {
   );
 }
 
+// Preguntas que Sofía no pudo responder pero sí identificó de qué propiedad
+// se trataba. Se responden una vez acá y la respuesta pasa a la lista
+// "Preguntas de huéspedes ya resueltas" al final de la ficha de esa casa
+// (vaciosResueltos), donde Sofía la usa y el equipo la puede editar.
+function VaciosInfoPanel({ adminKey }) {
+  const [vacios, setVacios] = useState(null);
+  const [respuestas, setRespuestas] = useState({});
+  const [guardandoId, setGuardandoId] = useState(null);
+  const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
+
+  const cargar = () => {
+    setError("");
+    adminFetch("/admin/vacios-informacion", adminKey)
+      .then(setVacios)
+      .catch((e) => setError(e.message));
+  };
+
+  useEffect(cargar, [adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const responder = async (id) => {
+    const respuesta = (respuestas[id] || "").trim();
+    if (!respuesta) return;
+    setGuardandoId(id);
+    setError("");
+    setAviso("");
+    try {
+      await adminFetch(`/admin/vacios-informacion/${id}/responder`, adminKey, {
+        method: "POST", body: JSON.stringify({ respuesta }),
+      });
+      setVacios((lista) => lista.filter((v) => v.id !== id));
+      setAviso("Guardado en la ficha de esa casa (al final, en \"Preguntas de huéspedes ya resueltas\"). Sofía ya puede usarlo; el sitio se actualiza en unos minutos.");
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setGuardandoId(null);
+    }
+  };
+
+  const descartar = async (id) => {
+    if (!confirm("¿Borrar esta pregunta sin responderla? No se agrega ningún dato a la ficha.")) return;
+    setGuardandoId(id);
+    setError("");
+    setAviso("");
+    try {
+      await adminFetch(`/admin/vacios-informacion/${id}`, adminKey, { method: "DELETE" });
+      setVacios((lista) => lista.filter((v) => v.id !== id));
+      setAviso("Borrada.");
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setGuardandoId(null);
+    }
+  };
+
+  if (!vacios) {
+    return error ? <p className="text-sm text-red-600">{error}</p> : <p className="text-sm text-slate-400">Cargando…</p>;
+  }
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+      <p className="text-sm font-semibold text-slate-800 mb-1">Vacíos de información ({vacios.length})</p>
+      <p className="text-xs text-slate-400 mb-3">
+        Preguntas que Sofía no pudo responder con los datos actuales, pero sí identificó de cuál casa se trataba.
+        Al responder, la pregunta y la respuesta pasan al final de la ficha de esa casa; si la borrás, se descarta sin agregar nada.
+      </p>
+
+      {vacios.length === 0 ? (
+        <p className="text-xs text-emerald-700">🎉 No hay vacíos pendientes de responder.</p>
+      ) : (
+        <div className="space-y-3">
+          {vacios.map((v) => (
+            <div key={v.id} className="rounded-xl border border-slate-200 p-3 space-y-2">
+              <div className="flex items-start justify-between gap-2 flex-wrap">
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-slate-800">
+                    {v.nombre_propiedad}{v.etiqueta_unidad ? ` — ${v.etiqueta_unidad}` : ""}
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5 whitespace-pre-line break-words">"{v.pregunta}"</p>
+                </div>
+                <span className="shrink-0 text-[11px] rounded-full bg-slate-100 text-slate-600 px-2 py-0.5">
+                  {v.veces_detectado}× · desde {new Date(v.primera_vez).toLocaleDateString("es-CR")}
+                </span>
+              </div>
+              <textarea
+                value={respuestas[v.id] || ""}
+                onChange={(e) => setRespuestas((r) => ({ ...r, [v.id]: e.target.value }))}
+                placeholder="Respuesta que se guarda en la ficha de la casa…"
+                rows={2}
+                className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+              />
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => responder(v.id)}
+                  disabled={guardandoId === v.id || !(respuestas[v.id] || "").trim()}
+                  className="text-sm rounded-lg bg-blue-900 text-white px-3 py-1.5 disabled:opacity-40"
+                >
+                  {guardandoId === v.id ? "Guardando…" : "Guardar en la ficha"}
+                </button>
+                <button
+                  onClick={() => descartar(v.id)}
+                  disabled={guardandoId === v.id}
+                  className="text-sm rounded-lg border border-red-300 text-red-700 px-3 py-1.5 disabled:opacity-40"
+                >
+                  {guardandoId === v.id ? "…" : "Borrar"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {aviso && <p className="text-xs text-emerald-700 mt-3">{aviso}</p>}
+      {error && <p className="text-xs text-red-600 mt-3">{error}</p>}
+    </div>
+  );
+}
+
 function CorreccionesView() {
   const [adminKey, setAdminKey] = useAdminKey();
-  const [subvista, setSubvista] = useState("pendientes");
+  const [subvista, setSubvista] = useState("vacios");
 
   return (
     <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
@@ -3105,10 +3287,16 @@ function CorreccionesView() {
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2"><Wand2 size={18} /> Correcciones</h2>
           <p className="text-sm text-slate-500">
-            Autoaprendizaje de tono a partir de tus correcciones por reply en Telegram — separado del Dashboard y de Admin.
+            Vacíos de información que Sofía no supo responder, y autoaprendizaje de tono a partir de tus correcciones por reply en Telegram.
           </p>
         </div>
-        <div className="flex gap-2 border-b border-slate-200">
+        <div className="flex gap-2 border-b border-slate-200 overflow-x-auto">
+          <button
+            onClick={() => setSubvista("vacios")}
+            className={`px-3 py-2 text-sm font-semibold border-b-2 -mb-px whitespace-nowrap ${subvista === "vacios" ? "border-blue-900 text-blue-900" : "border-transparent text-slate-400"}`}
+          >
+            Vacíos de información
+          </button>
           <button
             onClick={() => setSubvista("pendientes")}
             className={`px-3 py-2 text-sm font-semibold border-b-2 -mb-px ${subvista === "pendientes" ? "border-blue-900 text-blue-900" : "border-transparent text-slate-400"}`}
@@ -3122,7 +3310,9 @@ function CorreccionesView() {
             Informe
           </button>
         </div>
-        {subvista === "pendientes" ? (
+        {subvista === "vacios" ? (
+          <VaciosInfoPanel adminKey={adminKey} />
+        ) : subvista === "pendientes" ? (
           <CorreccionesPendientesPanel adminKey={adminKey} />
         ) : (
           <InformeCorreccionesPanel adminKey={adminKey} />
