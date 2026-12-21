@@ -628,7 +628,200 @@
         "resumen": "Llenar el formulario correspondiente antes de la llegada del huésped."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Celeste, en el Condominio Arenas, en Herradura.\n\nEs una casa familiar dentro de una comunidad cerrada con servicios de resort: tres piscinas, casa club, gimnasio, canchas deportivas, juegos infantiles, ping pong, billar y zona de coworking. La casa tiene cocina totalmente equipada, aire acondicionado en las habitaciones, terraza privada y wifi rápido, ideal para descansar en familia o trabajar con tranquilidad.\n\nAdemás, la ubicación es muy práctica: estás a unos 2 minutos de Plaza Herradura (Auto Mercado) y cerca de Los Sueños Marina y de Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Celeste, en el Condominio Arenas, en Herradura.\n\nEs una casa familiar dentro de una comunidad cerrada con servicios de resort: tres piscinas, casa club, gimnasio, canchas deportivas, juegos infantiles, ping pong, billar y zona de coworking. La casa tiene cocina totalmente equipada, aire acondicionado en las habitaciones, terraza privada y wifi rápido, ideal para descansar en familia o trabajar con tranquilidad.\n\nAdemás, la ubicación es muy práctica: estás a unos 2 minutos de Plaza Herradura (Auto Mercado) y cerca de Los Sueños Marina y de Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.6645545,
+          "lon": -84.6353114
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 60.0,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 63.5,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 143.4,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 148.0,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 13.4,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 62.5,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 73.6,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 3.3,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              },
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 5.9,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 12.7,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-jaco",
+                "nombre": "Clínica CCSS de Jacó (24 h)",
+                "tipo": "Clínica",
+                "km": 6.4,
+                "maps": "https://maps.google.com/maps?cid=4871404199405239023"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 37.4,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 60.0,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 58.1,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 61.9,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-unibe",
+                "nombre": "Hospital Clínica UNIBE",
+                "tipo": "Hospital",
+                "km": 70.7,
+                "maps": "https://maps.google.com/maps?cid=2806942744378183418"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-08",
+                "nombre": "La Puesta del Sol (Herradura)",
+                "tipo": "Restaurante",
+                "km": 3.0,
+                "maps": "https://maps.google.com/maps?cid=15943822451095193896"
+              },
+              {
+                "id": "res-10",
+                "nombre": "Coco's Herradura",
+                "tipo": "Restaurante",
+                "km": 3.0,
+                "maps": "https://maps.google.com/maps?cid=11910816426210562891"
+              },
+              {
+                "id": "res-09",
+                "nombre": "El Pelícano (Herradura)",
+                "tipo": "Restaurante",
+                "km": 3.0,
+                "maps": "https://maps.google.com/maps?cid=7672587140151137915"
+              },
+              {
+                "id": "res-07",
+                "nombre": "Al Fresco (Los Sueños)",
+                "tipo": "Restaurante",
+                "km": 3.1,
+                "maps": "https://maps.google.com/maps?cid=10411859522954501831"
+              },
+              {
+                "id": "res-03",
+                "nombre": "Jerah Restaurant",
+                "tipo": "Restaurante",
+                "km": 5.2,
+                "maps": "https://maps.google.com/maps?cid=809775392601478941"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "casa-mistica",
@@ -839,7 +1032,200 @@
         "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM, y crear el ingreso del huésped en la app ADITUM."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Mística, en Playa Hermosa.\n\nEs una villa dentro del residencial Místico, frente a un lago, con piscina privada y una vista muy tranquila hacia el agua. Cuenta con tres habitaciones, cocina completamente equipada, aire acondicionado y wifi, perfecta para desconectarte en una zona ideal para el surf y los atardeceres del Pacífico Central.\n\nAdemás, estás a unos 10 minutos en carro de la oferta de restaurantes y comercios de Jacó, y cerca de Herradura.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Mística, en Playa Hermosa.\n\nEs una villa dentro del residencial Místico, frente a un lago, con piscina privada y una vista muy tranquila hacia el agua. Cuenta con tres habitaciones, cocina completamente equipada, aire acondicionado y wifi, perfecta para desconectarte en una zona ideal para el surf y los atardeceres del Pacífico Central.\n\nAdemás, estás a unos 10 minutos en carro de la oferta de restaurantes y comercios de Jacó, y cerca de Herradura.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.5627822318555,
+          "lon": -84.576035575269
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 63.2,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 65.1,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 156.1,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 159.4,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 24.5,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 51.8,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 79.6,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 1.0,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              },
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 8.0,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 14.0,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-jaco",
+                "nombre": "Clínica CCSS de Jacó (24 h)",
+                "tipo": "Clínica",
+                "km": 7.2,
+                "maps": "https://maps.google.com/maps?cid=4871404199405239023"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 50.0,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 50.1,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 60.2,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 63.3,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-catolica",
+                "nombre": "Hospital La Católica",
+                "tipo": "Hospital",
+                "km": 71.2,
+                "maps": "https://maps.google.com/maps?cid=13659131019510570601"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-11",
+                "nombre": "Vida Hermosa (Playa Hermosa)",
+                "tipo": "Restaurante",
+                "km": 3.5,
+                "maps": "https://maps.google.com/maps?cid=6973166465829797315"
+              },
+              {
+                "id": "res-02",
+                "nombre": "Jacó Sabor",
+                "tipo": "Restaurante",
+                "km": 6.9,
+                "maps": "https://maps.google.com/maps?cid=2957023132966712331"
+              },
+              {
+                "id": "res-04",
+                "nombre": "Restaurante Rústicos",
+                "tipo": "Restaurante",
+                "km": 7.5,
+                "maps": "https://maps.google.com/maps?cid=8011523094286022405"
+              },
+              {
+                "id": "res-06",
+                "nombre": "Locals",
+                "tipo": "Restaurante",
+                "km": 8.0,
+                "maps": "https://maps.google.com/maps?cid=8553184415211485331"
+              },
+              {
+                "id": "res-05",
+                "nombre": "Tawa Indian & Asian Cuisine",
+                "tipo": "Restaurante",
+                "km": 8.1,
+                "maps": "https://maps.google.com/maps?cid=18383355086371987429"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "casa-providencia",
@@ -1022,7 +1408,200 @@
         "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Providencia, en Hacienda Pinilla, Guanacaste.\n\nEs una villa nueva de 2026, de 940 m², pensada para grupos grandes y reuniones familiares: siete habitaciones, piscina privada, terraza con asador, cocina completa, aire acondicionado en toda la casa y parqueo para seis vehículos. Está dentro de una comunidad cerrada y tranquila, con campo de golf, canchas de tenis y senderos para bicicleta, y con opción de acceso al Beach Club.\n\nAdemás, la vida nocturna y los restaurantes de Tamarindo quedan a unos 15 minutos, y contamos con servicio de concierge para ayudarte a reservar tours y restaurantes.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Providencia, en Hacienda Pinilla, Guanacaste.\n\nEs una villa nueva de 2026, de 940 m², pensada para grupos grandes y reuniones familiares: siete habitaciones, piscina privada, terraza con asador, cocina completa, aire acondicionado en toda la casa y parqueo para seis vehículos. Está dentro de una comunidad cerrada y tranquila, con campo de golf, canchas de tenis y senderos para bicicleta, y con opción de acceso al Beach Club.\n\nAdemás, la vida nocturna y los restaurantes de Tamarindo quedan a unos 15 minutos, y contamos con servicio de concierge para ayudarte a reservar tours y restaurantes.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 10.250222,
+          "lon": -85.839389
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 7.6,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 51.2,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 181.1,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 189.0,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-baulas-langosta",
+                "nombre": "Parque Nacional Marino Las Baulas, sector Playa Langosta",
+                "tipo": "Parque nacional",
+                "km": 3.8,
+                "maps": "https://maps.google.com/maps?cid=2302521491478778020"
+              },
+              {
+                "id": "par-baulas",
+                "nombre": "Parque Nacional Marino Las Baulas (Playa Grande)",
+                "tipo": "Parque nacional",
+                "km": 8.7,
+                "maps": "https://maps.google.com/maps?cid=8941732113909877817"
+              },
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 144.8,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-avellanas",
+                "nombre": "Playa Avellanas",
+                "tipo": "Playa",
+                "km": 2.4,
+                "maps": "https://maps.google.com/maps?cid=12766184463860504909"
+              },
+              {
+                "id": "pla-tamarindo",
+                "nombre": "Tamarindo (centro de la playa)",
+                "tipo": "Playa",
+                "km": 5.3,
+                "maps": "https://maps.google.com/maps?cid=13481700711360231571"
+              },
+              {
+                "id": "pla-pelada",
+                "nombre": "Playa Pelada (Nosara)",
+                "tipo": "Playa",
+                "km": 37.3,
+                "maps": "https://maps.google.com/maps?cid=15349365431833568651"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-nicoya",
+                "nombre": "Hospital La Anexión (Nicoya)",
+                "tipo": "Hospital",
+                "km": 43.7,
+                "maps": "https://maps.google.com/maps?cid=10570290269631029785"
+              },
+              {
+                "id": "hp-liberia",
+                "nombre": "Hospital Dr. Enrique Baltodano Briceño (Liberia)",
+                "tipo": "Hospital",
+                "km": 62.1,
+                "maps": "https://maps.google.com/maps?cid=5499959445651321446"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 126.0,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-gmc",
+                "nombre": "Guanacaste Medical Center (Tamarindo, 24 h)",
+                "tipo": "Clínica",
+                "km": 5.6,
+                "maps": "https://maps.google.com/maps?cid=14413031368772492842"
+              },
+              {
+                "id": "hv-lifeguard",
+                "nombre": "Lifeguard Costa Rica (Nosara, 24 h)",
+                "tipo": "Clínica",
+                "km": 38.8,
+                "maps": "https://maps.google.com/maps?cid=15014870748867763608"
+              },
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 183.9,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-14",
+                "nombre": "La Cabane (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 1.6,
+                "maps": "https://maps.google.com/maps?cid=6204574755071013219"
+              },
+              {
+                "id": "res-13",
+                "nombre": "Fuego Vivo Grill (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 2.5,
+                "maps": "https://maps.google.com/maps?cid=5418211485472863768"
+              },
+              {
+                "id": "res-15",
+                "nombre": "Lola's (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 2.5,
+                "maps": "https://maps.google.com/maps?cid=14754113381433584347"
+              },
+              {
+                "id": "res-12",
+                "nombre": "MANTA (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 2.6,
+                "maps": "https://maps.google.com/maps?cid=1307202159261247791"
+              },
+              {
+                "id": "res-21",
+                "nombre": "Sofia Mediterráneo (Playa Langosta)",
+                "tipo": "Restaurante",
+                "km": 5.0,
+                "maps": "https://maps.google.com/maps?cid=13250739132445202007"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "del-roble",
@@ -1224,7 +1803,200 @@
         "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre nuestra villa en Lagos de Palma Real, dentro de Hacienda Pinilla, en Guanacaste.\n\nEs una villa de estilo español con tres habitaciones amplias, cada una con su baño privado, jardines, piscina, jacuzzi, área de parrilla y un concepto indoor-outdoor para vivir al aire libre. Está dentro de una comunidad cerrada, rodeada de más de 4,500 acres de terreno preservado, con campo de golf, canchas de tenis, senderos para bicicleta y opción de acceso al Beach Club frente al mar.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre nuestra villa en Lagos de Palma Real, dentro de Hacienda Pinilla, en Guanacaste.\n\nEs una villa de estilo español con tres habitaciones amplias, cada una con su baño privado, jardines, piscina, jacuzzi, área de parrilla y un concepto indoor-outdoor para vivir al aire libre. Está dentro de una comunidad cerrada, rodeada de más de 4,500 acres de terreno preservado, con campo de golf, canchas de tenis, senderos para bicicleta y opción de acceso al Beach Club frente al mar.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 10.252623753755,
+          "lon": -85.850157275922
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 7.9,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 51.8,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 182.3,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 190.2,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-baulas-langosta",
+                "nombre": "Parque Nacional Marino Las Baulas, sector Playa Langosta",
+                "tipo": "Parque nacional",
+                "km": 3.4,
+                "maps": "https://maps.google.com/maps?cid=2302521491478778020"
+              },
+              {
+                "id": "par-baulas",
+                "nombre": "Parque Nacional Marino Las Baulas (Playa Grande)",
+                "tipo": "Parque nacional",
+                "km": 8.4,
+                "maps": "https://maps.google.com/maps?cid=8941732113909877817"
+              },
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 146.0,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-avellanas",
+                "nombre": "Playa Avellanas",
+                "tipo": "Playa",
+                "km": 3.0,
+                "maps": "https://maps.google.com/maps?cid=12766184463860504909"
+              },
+              {
+                "id": "pla-tamarindo",
+                "nombre": "Tamarindo (centro de la playa)",
+                "tipo": "Playa",
+                "km": 5.1,
+                "maps": "https://maps.google.com/maps?cid=13481700711360231571"
+              },
+              {
+                "id": "pla-pelada",
+                "nombre": "Playa Pelada (Nosara)",
+                "tipo": "Playa",
+                "km": 38.1,
+                "maps": "https://maps.google.com/maps?cid=15349365431833568651"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-nicoya",
+                "nombre": "Hospital La Anexión (Nicoya)",
+                "tipo": "Hospital",
+                "km": 44.9,
+                "maps": "https://maps.google.com/maps?cid=10570290269631029785"
+              },
+              {
+                "id": "hp-liberia",
+                "nombre": "Hospital Dr. Enrique Baltodano Briceño (Liberia)",
+                "tipo": "Hospital",
+                "km": 62.7,
+                "maps": "https://maps.google.com/maps?cid=5499959445651321446"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 127.2,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-gmc",
+                "nombre": "Guanacaste Medical Center (Tamarindo, 24 h)",
+                "tipo": "Clínica",
+                "km": 5.4,
+                "maps": "https://maps.google.com/maps?cid=14413031368772492842"
+              },
+              {
+                "id": "hv-lifeguard",
+                "nombre": "Lifeguard Costa Rica (Nosara, 24 h)",
+                "tipo": "Clínica",
+                "km": 39.6,
+                "maps": "https://maps.google.com/maps?cid=15014870748867763608"
+              },
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 185.1,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-14",
+                "nombre": "La Cabane (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 2.5,
+                "maps": "https://maps.google.com/maps?cid=6204574755071013219"
+              },
+              {
+                "id": "res-15",
+                "nombre": "Lola's (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.1,
+                "maps": "https://maps.google.com/maps?cid=14754113381433584347"
+              },
+              {
+                "id": "res-12",
+                "nombre": "MANTA (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.2,
+                "maps": "https://maps.google.com/maps?cid=1307202159261247791"
+              },
+              {
+                "id": "res-13",
+                "nombre": "Fuego Vivo Grill (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.3,
+                "maps": "https://maps.google.com/maps?cid=5418211485472863768"
+              },
+              {
+                "id": "res-21",
+                "nombre": "Sofia Mediterráneo (Playa Langosta)",
+                "tipo": "Restaurante",
+                "km": 4.6,
+                "maps": "https://maps.google.com/maps?cid=13250739132445202007"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "farmstay",
@@ -1634,7 +2406,200 @@
         "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Hermosa Palms, en Playa Hermosa.\n\nEs una comunidad cerrada frente al mar, dentro del Refugio Nacional de Vida Silvestre Playa Hermosa, donde podés despertar escuchando el océano y ver lapas rojas en su hábitat natural. Las casas tienen terrazas con brisa tropical, cocina equipada, aire acondicionado en los dormitorios, wifi y piscina, y están pensadas para descansar con comodidad.\n\nAdemás, estás a unos 15 minutos en carro de la animada oferta de restaurantes y comercios de Playa Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Hermosa Palms, en Playa Hermosa.\n\nEs una comunidad cerrada frente al mar, dentro del Refugio Nacional de Vida Silvestre Playa Hermosa, donde podés despertar escuchando el océano y ver lapas rojas en su hábitat natural. Las casas tienen terrazas con brisa tropical, cocina equipada, aire acondicionado en los dormitorios, wifi y piscina, y están pensadas para descansar con comodidad.\n\nAdemás, estás a unos 15 minutos en carro de la animada oferta de restaurantes y comercios de Playa Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.5620728020015,
+          "lon": -84.582859615869
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 63.8,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 65.7,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 155.7,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 158.8,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 24.5,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 52.4,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 80.0,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 0.3,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              },
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 7.5,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 13.5,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-jaco",
+                "nombre": "Clínica CCSS de Jacó (24 h)",
+                "tipo": "Clínica",
+                "km": 6.8,
+                "maps": "https://maps.google.com/maps?cid=4871404199405239023"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 49.9,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 50.7,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 60.7,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 63.9,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-catolica",
+                "nombre": "Hospital La Católica",
+                "tipo": "Hospital",
+                "km": 71.8,
+                "maps": "https://maps.google.com/maps?cid=13659131019510570601"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-11",
+                "nombre": "Vida Hermosa (Playa Hermosa)",
+                "tipo": "Restaurante",
+                "km": 2.8,
+                "maps": "https://maps.google.com/maps?cid=6973166465829797315"
+              },
+              {
+                "id": "res-02",
+                "nombre": "Jacó Sabor",
+                "tipo": "Restaurante",
+                "km": 6.5,
+                "maps": "https://maps.google.com/maps?cid=2957023132966712331"
+              },
+              {
+                "id": "res-04",
+                "nombre": "Restaurante Rústicos",
+                "tipo": "Restaurante",
+                "km": 7.0,
+                "maps": "https://maps.google.com/maps?cid=8011523094286022405"
+              },
+              {
+                "id": "res-06",
+                "nombre": "Locals",
+                "tipo": "Restaurante",
+                "km": 7.5,
+                "maps": "https://maps.google.com/maps?cid=8553184415211485331"
+              },
+              {
+                "id": "res-05",
+                "nombre": "Tawa Indian & Asian Cuisine",
+                "tipo": "Restaurante",
+                "km": 7.7,
+                "maps": "https://maps.google.com/maps?cid=18383355086371987429"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "malinches",
@@ -1795,7 +2760,200 @@
         "resumen": "Generar y enviar el código QR de acceso a través de la app HAC."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Malinches, en Hacienda Pinilla, Guanacaste.\n\nEs una villa de lujo con cuatro habitaciones amplias, cada una con su propio baño, y una terraza cubierta para disfrutar del estilo indoor-outdoor rodeado de vegetación tropical. Cuenta con piscina, cocina equipada, aire acondicionado y wifi, y está dentro de una comunidad cerrada y segura con campo de golf, canchas de tenis, gimnasio, senderos para bicicleta y opción de acceso al Beach Club.\n\nAdemás, las playas de Avellanas y Tamarindo quedan muy cerca.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Malinches, en Hacienda Pinilla, Guanacaste.\n\nEs una villa de lujo con cuatro habitaciones amplias, cada una con su propio baño, y una terraza cubierta para disfrutar del estilo indoor-outdoor rodeado de vegetación tropical. Cuenta con piscina, cocina equipada, aire acondicionado y wifi, y está dentro de una comunidad cerrada y segura con campo de golf, canchas de tenis, gimnasio, senderos para bicicleta y opción de acceso al Beach Club.\n\nAdemás, las playas de Avellanas y Tamarindo quedan muy cerca.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 10.258694448142,
+          "lon": -85.833212037249
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 6.5,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 50.1,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 180.6,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 188.5,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-baulas-langosta",
+                "nombre": "Parque Nacional Marino Las Baulas, sector Playa Langosta",
+                "tipo": "Parque nacional",
+                "km": 3.2,
+                "maps": "https://maps.google.com/maps?cid=2302521491478778020"
+              },
+              {
+                "id": "par-baulas",
+                "nombre": "Parque Nacional Marino Las Baulas (Playa Grande)",
+                "tipo": "Parque nacional",
+                "km": 7.8,
+                "maps": "https://maps.google.com/maps?cid=8941732113909877817"
+              },
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 144.5,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-avellanas",
+                "nombre": "Playa Avellanas",
+                "tipo": "Playa",
+                "km": 3.4,
+                "maps": "https://maps.google.com/maps?cid=12766184463860504909"
+              },
+              {
+                "id": "pla-tamarindo",
+                "nombre": "Tamarindo (centro de la playa)",
+                "tipo": "Playa",
+                "km": 4.4,
+                "maps": "https://maps.google.com/maps?cid=13481700711360231571"
+              },
+              {
+                "id": "pla-pelada",
+                "nombre": "Playa Pelada (Nosara)",
+                "tipo": "Playa",
+                "km": 37.8,
+                "maps": "https://maps.google.com/maps?cid=15349365431833568651"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-nicoya",
+                "nombre": "Hospital La Anexión (Nicoya)",
+                "tipo": "Hospital",
+                "km": 43.3,
+                "maps": "https://maps.google.com/maps?cid=10570290269631029785"
+              },
+              {
+                "id": "hp-liberia",
+                "nombre": "Hospital Dr. Enrique Baltodano Briceño (Liberia)",
+                "tipo": "Hospital",
+                "km": 60.9,
+                "maps": "https://maps.google.com/maps?cid=5499959445651321446"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 125.6,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-gmc",
+                "nombre": "Guanacaste Medical Center (Tamarindo, 24 h)",
+                "tipo": "Clínica",
+                "km": 4.7,
+                "maps": "https://maps.google.com/maps?cid=14413031368772492842"
+              },
+              {
+                "id": "hv-lifeguard",
+                "nombre": "Lifeguard Costa Rica (Nosara, 24 h)",
+                "tipo": "Clínica",
+                "km": 39.3,
+                "maps": "https://maps.google.com/maps?cid=15014870748867763608"
+              },
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 183.4,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-14",
+                "nombre": "La Cabane (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 2.4,
+                "maps": "https://maps.google.com/maps?cid=6204574755071013219"
+              },
+              {
+                "id": "res-13",
+                "nombre": "Fuego Vivo Grill (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.3,
+                "maps": "https://maps.google.com/maps?cid=5418211485472863768"
+              },
+              {
+                "id": "res-15",
+                "nombre": "Lola's (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.5,
+                "maps": "https://maps.google.com/maps?cid=14754113381433584347"
+              },
+              {
+                "id": "res-12",
+                "nombre": "MANTA (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.5,
+                "maps": "https://maps.google.com/maps?cid=1307202159261247791"
+              },
+              {
+                "id": "res-21",
+                "nombre": "Sofia Mediterráneo (Playa Langosta)",
+                "tipo": "Restaurante",
+                "km": 4.2,
+                "maps": "https://maps.google.com/maps?cid=13250739132445202007"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "nosara-estates",
@@ -1947,7 +3105,200 @@
         "resumen": "Sin requisito de formulario, correo o WhatsApp registrado para esta propiedad."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Levita en Nosara.\n\nEs una propiedad de arquitectura moderna realmente impresionante, diseñada para que la selva, la montaña y el mar sean los protagonistas. Sus paredes de vidrio se abren por completo hacia el exterior, integrando la terraza y la piscina privada con la naturaleza. Cuenta con cuatro habitaciones, cada una con su propia vista, creando un espacio súper especial para desconectarte y disfrutar de la paz del lugar.\n\nAdemás, estás súper cerca de la costa: a tan solo unos 10 minutos de playas como Playa Garza o Playa Guiones, que son espectaculares para visitar.\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Levita en Nosara.\n\nEs una propiedad de arquitectura moderna realmente impresionante, diseñada para que la selva, la montaña y el mar sean los protagonistas. Sus paredes de vidrio se abren por completo hacia el exterior, integrando la terraza y la piscina privada con la naturaleza. Cuenta con cuatro habitaciones, cada una con su propia vista, creando un espacio súper especial para desconectarte y disfrutar de la paz del lugar.\n\nAdemás, estás súper cerca de la costa: a tan solo unos 10 minutos de playas como Playa Garza o Playa Guiones, que son espectaculares para visitar.\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.949683,
+          "lon": -85.624069
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 45.6,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 73.1,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 155.5,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 162.7,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-baulas-langosta",
+                "nombre": "Parque Nacional Marino Las Baulas, sector Playa Langosta",
+                "tipo": "Parque nacional",
+                "km": 44.5,
+                "maps": "https://maps.google.com/maps?cid=2302521491478778020"
+              },
+              {
+                "id": "par-baulas",
+                "nombre": "Parque Nacional Marino Las Baulas (Playa Grande)",
+                "tipo": "Parque nacional",
+                "km": 48.5,
+                "maps": "https://maps.google.com/maps?cid=8941732113909877817"
+              },
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 113.1,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-guiones",
+                "nombre": "Playa Guiones (Nosara)",
+                "tipo": "Playa",
+                "km": 4.6,
+                "maps": "https://maps.google.com/maps?cid=6089728257936738528"
+              },
+              {
+                "id": "pla-pelada",
+                "nombre": "Playa Pelada (Nosara)",
+                "tipo": "Playa",
+                "km": 5.4,
+                "maps": "https://maps.google.com/maps?cid=15349365431833568651"
+              },
+              {
+                "id": "pla-avellanas",
+                "nombre": "Playa Avellanas",
+                "tipo": "Playa",
+                "km": 38.8,
+                "maps": "https://maps.google.com/maps?cid=12766184463860504909"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-nicoya",
+                "nombre": "Hospital La Anexión (Nicoya)",
+                "tipo": "Hospital",
+                "km": 28.9,
+                "maps": "https://maps.google.com/maps?cid=10570290269631029785"
+              },
+              {
+                "id": "hp-liberia",
+                "nombre": "Hospital Dr. Enrique Baltodano Briceño (Liberia)",
+                "tipo": "Hospital",
+                "km": 79.4,
+                "maps": "https://maps.google.com/maps?cid=5499959445651321446"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 99.3,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-lifeguard",
+                "nombre": "Lifeguard Costa Rica (Nosara, 24 h)",
+                "tipo": "Clínica",
+                "km": 4.8,
+                "maps": "https://maps.google.com/maps?cid=15014870748867763608"
+              },
+              {
+                "id": "hv-gmc",
+                "nombre": "Guanacaste Medical Center (Tamarindo, 24 h)",
+                "tipo": "Clínica",
+                "km": 45.6,
+                "maps": "https://maps.google.com/maps?cid=14413031368772492842"
+              },
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 157.2,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-24",
+                "nombre": "Huacas Restaurant (Nosara)",
+                "tipo": "Restaurante",
+                "km": 3.5,
+                "maps": "https://maps.google.com/maps?cid=14033875486557384552"
+              },
+              {
+                "id": "res-26",
+                "nombre": "El Manglar (Guiones)",
+                "tipo": "Restaurante",
+                "km": 4.6,
+                "maps": "https://maps.google.com/maps?cid=12504911400132047542"
+              },
+              {
+                "id": "res-25",
+                "nombre": "Sendero Kitchen (Guiones)",
+                "tipo": "Restaurante",
+                "km": 4.8,
+                "maps": "https://maps.google.com/maps?cid=12272205991225250764"
+              },
+              {
+                "id": "res-27",
+                "nombre": "Coyol Restaurant (Nosara)",
+                "tipo": "Restaurante",
+                "km": 5.7,
+                "maps": "https://maps.google.com/maps?cid=15807524800496205605"
+              },
+              {
+                "id": "res-23",
+                "nombre": "Chirriboca / Lagarta Lodge (Nosara)",
+                "tipo": "Restaurante",
+                "km": 6.0,
+                "maps": "https://maps.google.com/maps?cid=2416710015889613008"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ocean-nest-live-jaco",
@@ -2055,7 +3406,200 @@
         "resumen": "Generar y enviar el código QR de acceso al condominio a través de la app HAC."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Ocean Nest, en la torre Live Jacó.\n\nEs un apartamento moderno en uno de los pisos más altos, con vistas panorámicas al mar y a la montaña, ideal para parejas, familias pequeñas o para quien quiere trabajar con vista. La torre ofrece amenidades estilo resort urbano, como piscinas, gimnasio y área de coworking, y el apartamento incluye parqueo privado.\n\nAdemás, estás sobre la Avenida Pastor Díaz, a un corto paseo caminando de la playa, supermercados, restaurantes y vida nocturna.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Ocean Nest, en la torre Live Jacó.\n\nEs un apartamento moderno en uno de los pisos más altos, con vistas panorámicas al mar y a la montaña, ideal para parejas, familias pequeñas o para quien quiere trabajar con vista. La torre ofrece amenidades estilo resort urbano, como piscinas, gimnasio y área de coworking, y el apartamento incluye parqueo privado.\n\nAdemás, estás sobre la Avenida Pastor Díaz, a un corto paseo caminando de la playa, supermercados, restaurantes y vida nocturna.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.622088,
+          "lon": -84.636516
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 63.1,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 66.2,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 146.8,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 150.3,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 18.0,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 60.4,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 77.5,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 1.4,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 4.6,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              },
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 8.8,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-jaco",
+                "nombre": "Clínica CCSS de Jacó (24 h)",
+                "tipo": "Clínica",
+                "km": 2.1,
+                "maps": "https://maps.google.com/maps?cid=4871404199405239023"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 41.9,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 58.3,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 60.9,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 64.5,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-catolica",
+                "nombre": "Hospital La Católica",
+                "tipo": "Hospital",
+                "km": 73.1,
+                "maps": "https://maps.google.com/maps?cid=13659131019510570601"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-03",
+                "nombre": "Jerah Restaurant",
+                "tipo": "Restaurante",
+                "km": 0.6,
+                "maps": "https://maps.google.com/maps?cid=809775392601478941"
+              },
+              {
+                "id": "res-01",
+                "nombre": "Breeze Jacó",
+                "tipo": "Restaurante",
+                "km": 1.0,
+                "maps": "https://maps.google.com/maps?cid=8511496073654199114"
+              },
+              {
+                "id": "res-05",
+                "nombre": "Tawa Indian & Asian Cuisine",
+                "tipo": "Restaurante",
+                "km": 1.2,
+                "maps": "https://maps.google.com/maps?cid=18383355086371987429"
+              },
+              {
+                "id": "res-06",
+                "nombre": "Locals",
+                "tipo": "Restaurante",
+                "km": 1.4,
+                "maps": "https://maps.google.com/maps?cid=8553184415211485331"
+              },
+              {
+                "id": "res-04",
+                "nombre": "Restaurante Rústicos",
+                "tipo": "Restaurante",
+                "km": 1.9,
+                "maps": "https://maps.google.com/maps?cid=8011523094286022405"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "praia",
@@ -2626,7 +4170,200 @@
         "resumen": "Enviar mensaje a la caseta de seguridad antes de las 11AM."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Praia, en Jacó. Son villas de diseño tropical moderno dentro de un condominio cerrado con seguridad 24/7, pensadas para descansar con privacidad: cada villa cuenta con piscina privada, zona de BBQ, espacios abiertos, aire acondicionado y cocina equipada.\n\nEstás a unos 12 minutos de la playa y a unos 16 minutos del centro de Jacó, con sus restaurantes, escuelas de surf y vida nocturna.\n\nNos encantaría recibirte. Si me compartís tus fechas y cuántas personas viajan, con gusto te ayudo con cualquier duda sobre la villa.\n\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Praia, en Jacó. Son villas de diseño tropical moderno dentro de un condominio cerrado con seguridad 24/7, pensadas para descansar con privacidad: cada villa cuenta con piscina privada, zona de BBQ, espacios abiertos, aire acondicionado y cocina equipada.\n\nEstás a unos 12 minutos de la playa y a unos 16 minutos del centro de Jacó, con sus restaurantes, escuelas de surf y vida nocturna.\n\nNos encantaría recibirte. Si me compartís tus fechas y cuántas personas viajan, con gusto te ayudo con cualquier duda sobre la villa.\n\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.605921227469903,
+          "lon": -84.61569499281737
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 62.7,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 65.3,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 149.6,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 153.2,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 19.5,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 57.6,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 77.7,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 1.6,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 6.0,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              },
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 7.5,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-jaco",
+                "nombre": "Clínica CCSS de Jacó (24 h)",
+                "tipo": "Clínica",
+                "km": 0.8,
+                "maps": "https://maps.google.com/maps?cid=4871404199405239023"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 44.2,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 55.6,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 60.2,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 63.6,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-catolica",
+                "nombre": "Hospital La Católica",
+                "tipo": "Hospital",
+                "km": 72.0,
+                "maps": "https://maps.google.com/maps?cid=13659131019510570601"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-02",
+                "nombre": "Jacó Sabor",
+                "tipo": "Restaurante",
+                "km": 0.5,
+                "maps": "https://maps.google.com/maps?cid=2957023132966712331"
+              },
+              {
+                "id": "res-04",
+                "nombre": "Restaurante Rústicos",
+                "tipo": "Restaurante",
+                "km": 1.1,
+                "maps": "https://maps.google.com/maps?cid=8011523094286022405"
+              },
+              {
+                "id": "res-06",
+                "nombre": "Locals",
+                "tipo": "Restaurante",
+                "km": 1.5,
+                "maps": "https://maps.google.com/maps?cid=8553184415211485331"
+              },
+              {
+                "id": "res-05",
+                "nombre": "Tawa Indian & Asian Cuisine",
+                "tipo": "Restaurante",
+                "km": 1.7,
+                "maps": "https://maps.google.com/maps?cid=18383355086371987429"
+              },
+              {
+                "id": "res-01",
+                "nombre": "Breeze Jacó",
+                "tipo": "Restaurante",
+                "km": 1.9,
+                "maps": "https://maps.google.com/maps?cid=8511496073654199114"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "qbo",
@@ -2752,7 +4489,200 @@
         "resumen": "Enviar correo a recepcion@condominioqbo.com antes de la llegada del huésped."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Qbo Skyhomes, en Rohrmoser, San José.\n\nEs un apartamento de diseño en un condominio ejecutivo frente al Parque del Café, con vistas a las montañas del Valle Central. La torre tiene amenidades de primer nivel: piscina semi-olímpica, jacuzzis, gimnasio, saunas, coworking y un jacuzzi panorámico en la azotea.\n\nAdemás, la ubicación es muy conveniente: estás a unos 15 minutos del Aeropuerto Juan Santamaría y cerca de La Sabana y Escazú, ideal para viajes de trabajo o para conocer la ciudad.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Qbo Skyhomes, en Rohrmoser, San José.\n\nEs un apartamento de diseño en un condominio ejecutivo frente al Parque del Café, con vistas a las montañas del Valle Central. La torre tiene amenidades de primer nivel: piscina semi-olímpica, jacuzzis, gimnasio, saunas, coworking y un jacuzzi panorámico en la azotea.\n\nAdemás, la ubicación es muy conveniente: estás a unos 15 minutos del Aeropuerto Juan Santamaría y cerca de La Sabana y Escazú, ideal para viajes de trabajo o para conocer la ciudad.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.9428069,
+          "lon": -84.1161048
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 3.0,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 11.5,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 171.7,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 190.5,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 30.2,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              },
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 56.6,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 61.3,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 66.7,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              },
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 67.2,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 68.0,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-sjd",
+                "nombre": "Hospital San Juan de Dios",
+                "tipo": "Hospital",
+                "km": 3.6,
+                "maps": "https://maps.google.com/maps?cid=12719246408861960763"
+              },
+              {
+                "id": "hp-calderon",
+                "nombre": "Hospital Rafael Ángel Calderón Guardia",
+                "tipo": "Hospital",
+                "km": 5.1,
+                "maps": "https://maps.google.com/maps?cid=8728407263205295282"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 55.6,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 3.1,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-unibe",
+                "nombre": "Hospital Clínica UNIBE",
+                "tipo": "Hospital",
+                "km": 6.0,
+                "maps": "https://maps.google.com/maps?cid=2806942744378183418"
+              },
+              {
+                "id": "hv-catolica",
+                "nombre": "Hospital La Católica",
+                "tipo": "Hospital",
+                "km": 6.4,
+                "maps": "https://maps.google.com/maps?cid=13659131019510570601"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-34",
+                "nombre": "Il Vicolo Trattoria (Rohrmoser)",
+                "tipo": "Restaurante",
+                "km": 0.8,
+                "maps": "https://maps.google.com/maps?cid=562308465109537853"
+              },
+              {
+                "id": "res-36",
+                "nombre": "RUGGLES (Las Vegas, Pavas)",
+                "tipo": "Restaurante",
+                "km": 1.1,
+                "maps": "https://maps.google.com/maps?cid=16441515724105830839"
+              },
+              {
+                "id": "res-37",
+                "nombre": "Santo Pecado (Mata Redonda)",
+                "tipo": "Restaurante",
+                "km": 1.1,
+                "maps": "https://maps.google.com/maps?cid=624476412191710325"
+              },
+              {
+                "id": "res-35",
+                "nombre": "El Taller de Billy Sazón (Rohrmoser)",
+                "tipo": "Restaurante",
+                "km": 1.1,
+                "maps": "https://maps.google.com/maps?cid=14848678379519943805"
+              },
+              {
+                "id": "res-30",
+                "nombre": "Jardín de Lolita (Escalante)",
+                "tipo": "Restaurante",
+                "km": 5.5,
+                "maps": "https://maps.google.com/maps?cid=5213606376450561681"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "urban-escalante",
@@ -3000,7 +4930,200 @@
         "linkLabel": "Formulario Urban Escalante"
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Urban Escalante, en Barrio Escalante, San José.\n\nSon apartamentos de estilo urbano moderno, con acabados industriales, balcones con vistas a la ciudad y a las montañas, e internet de alta velocidad. La torre cuenta con conserje y seguridad 24/7, piscina de agua templada, gimnasio, sala de yoga, cine, coworking y una azotea tipo lounge con vistas al Valle Central.\n\nAdemás, estás a unos 200 metros del Parque Francia, en el corazón gastronómico de San José: podés llegar caminando a cafés de especialidad, restaurantes y cervecerías artesanales.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Urban Escalante, en Barrio Escalante, San José.\n\nSon apartamentos de estilo urbano moderno, con acabados industriales, balcones con vistas a la ciudad y a las montañas, e internet de alta velocidad. La torre cuenta con conserje y seguridad 24/7, piscina de agua templada, gimnasio, sala de yoga, cine, coworking y una azotea tipo lounge con vistas al Valle Central.\n\nAdemás, estás a unos 200 metros del Parque Francia, en el corazón gastronómico de San José: podés llegar caminando a cafés de especialidad, restaurantes y cervecerías artesanales.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.9328266,
+          "lon": -84.0658188
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 8.4,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 16.9,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 177.2,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 196.1,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 33.7,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 60.6,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 61.5,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 70.4,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              },
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 71.3,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 72.5,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-calderon",
+                "nombre": "Hospital Rafael Ángel Calderón Guardia",
+                "tipo": "Hospital",
+                "km": 0.6,
+                "maps": "https://maps.google.com/maps?cid=8728407263205295282"
+              },
+              {
+                "id": "hp-sjd",
+                "nombre": "Hospital San Juan de Dios",
+                "tipo": "Hospital",
+                "km": 2.1,
+                "maps": "https://maps.google.com/maps?cid=12719246408861960763"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 55.0,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-catolica",
+                "nombre": "Hospital La Católica",
+                "tipo": "Hospital",
+                "km": 2.0,
+                "maps": "https://maps.google.com/maps?cid=13659131019510570601"
+              },
+              {
+                "id": "hv-unibe",
+                "nombre": "Hospital Clínica UNIBE",
+                "tipo": "Hospital",
+                "km": 3.2,
+                "maps": "https://maps.google.com/maps?cid=2806942744378183418"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 8.6,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-30",
+                "nombre": "Jardín de Lolita (Escalante)",
+                "tipo": "Restaurante",
+                "km": 0.1,
+                "maps": "https://maps.google.com/maps?cid=5213606376450561681"
+              },
+              {
+                "id": "res-28",
+                "nombre": "Franco Escalante",
+                "tipo": "Restaurante",
+                "km": 0.3,
+                "maps": "https://maps.google.com/maps?cid=18252663928599643088"
+              },
+              {
+                "id": "res-31",
+                "nombre": "Restaurante Isolina (Escalante)",
+                "tipo": "Restaurante",
+                "km": 0.4,
+                "maps": "https://maps.google.com/maps?cid=14791022820538457422"
+              },
+              {
+                "id": "res-33",
+                "nombre": "El Mosaico (Escalante)",
+                "tipo": "Restaurante",
+                "km": 0.5,
+                "maps": "https://maps.google.com/maps?cid=12379556694985474672"
+              },
+              {
+                "id": "res-29",
+                "nombre": "Soberanos Brewers (Escalante)",
+                "tipo": "Restaurante",
+                "km": 0.5,
+                "maps": "https://maps.google.com/maps?cid=5596933381598659209"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "villa-verde",
@@ -3414,7 +5537,200 @@
         "resumen": "Enviar los datos del huésped por WhatsApp a la caseta de seguridad, y crear el ingreso en la app ADITUM."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Villa Verde - Oasis, en Quebrada Ganado.\n\nEs un complejo residencial privado de apartamentos independientes, construidos en 2026, en un entorno sereno y alejado del bullicio. Cada uno cuenta con cocina completa, aire acondicionado, internet y acceso a la piscina del condominio, con mucho espacio y excelente relación valor-precio.\n\nAdemás, la ubicación es muy conveniente: estás a unos 5 minutos en carro de Playa Mantas (Punta Leona), a unos 8 minutos de Herradura y a unos 15 minutos del centro de Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Villa Verde - Oasis, en Quebrada Ganado.\n\nEs un complejo residencial privado de apartamentos independientes, construidos en 2026, en un entorno sereno y alejado del bullicio. Cada uno cuenta con cocina completa, aire acondicionado, internet y acceso a la piscina del condominio, con mucho espacio y excelente relación valor-precio.\n\nAdemás, la ubicación es muy conveniente: estás a unos 5 minutos en carro de Playa Mantas (Punta Leona), a unos 8 minutos de Herradura y a unos 15 minutos del centro de Jacó.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.7123565,
+          "lon": -84.6366656
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 57.0,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 61.1,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 139.5,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 145.4,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 8.4,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 65.3,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 69.6,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 7.1,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              },
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 11.2,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 17.7,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-jaco",
+                "nombre": "Clínica CCSS de Jacó (24 h)",
+                "tipo": "Clínica",
+                "km": 11.6,
+                "maps": "https://maps.google.com/maps?cid=4871404199405239023"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 32.2,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 62.5,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 55.6,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 59.6,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-unibe",
+                "nombre": "Hospital Clínica UNIBE",
+                "tipo": "Hospital",
+                "km": 68.5,
+                "maps": "https://maps.google.com/maps?cid=2806942744378183418"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-07",
+                "nombre": "Al Fresco (Los Sueños)",
+                "tipo": "Restaurante",
+                "km": 7.1,
+                "maps": "https://maps.google.com/maps?cid=10411859522954501831"
+              },
+              {
+                "id": "res-08",
+                "nombre": "La Puesta del Sol (Herradura)",
+                "tipo": "Restaurante",
+                "km": 7.5,
+                "maps": "https://maps.google.com/maps?cid=15943822451095193896"
+              },
+              {
+                "id": "res-10",
+                "nombre": "Coco's Herradura",
+                "tipo": "Restaurante",
+                "km": 7.5,
+                "maps": "https://maps.google.com/maps?cid=11910816426210562891"
+              },
+              {
+                "id": "res-09",
+                "nombre": "El Pelícano (Herradura)",
+                "tipo": "Restaurante",
+                "km": 7.5,
+                "maps": "https://maps.google.com/maps?cid=7672587140151137915"
+              },
+              {
+                "id": "res-03",
+                "nombre": "Jerah Restaurant",
+                "tipo": "Restaurante",
+                "km": 10.5,
+                "maps": "https://maps.google.com/maps?cid=809775392601478941"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "mar-a-mar-caletas",
@@ -3624,7 +5940,200 @@
         ]
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Mar a Mar Caletas, en Tárcoles.\n\nEs un apartamento de dos habitaciones con vista al Pacífico dentro de un condominio cerrado con piscina tipo resort, jacuzzis, gimnasio y rancho de hamacas. Tiene aire acondicionado, cocina equipada, lavadora y secadora, wifi y un escritorio para los días de trabajo, además de parqueo gratis y llegada autónoma con cerradura de teclado.\n\nAdemás, estás en una base tranquila de la costa del Pacífico central, con Jacó y Herradura (restaurantes, supermercados y tiendas) a pocos minutos.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Mar a Mar Caletas, en Tárcoles.\n\nEs un apartamento de dos habitaciones con vista al Pacífico dentro de un condominio cerrado con piscina tipo resort, jacuzzis, gimnasio y rancho de hamacas. Tiene aire acondicionado, cocina equipada, lavadora y secadora, wifi y un escritorio para los días de trabajo, además de parqueo gratis y llegada autónoma con cerradura de teclado.\n\nAdemás, estás en una base tranquila de la costa del Pacífico central, con Jacó y Herradura (restaurantes, supermercados y tiendas) a pocos minutos.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 9.6886086,
+          "lon": -84.6476613
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 59.5,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 63.3,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 140.5,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 145.5,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 11.3,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              },
+              {
+                "id": "par-manuel-antonio",
+                "nombre": "Parque Nacional Manuel Antonio",
+                "tipo": "Parque nacional",
+                "km": 65.0,
+                "maps": "https://maps.google.com/maps?cid=10801427657197898374"
+              },
+              {
+                "id": "par-poas",
+                "nombre": "Parque Nacional Volcán Poás",
+                "tipo": "Parque nacional",
+                "km": 72.4,
+                "maps": "https://maps.google.com/maps?cid=4591397442531323470"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-herradura",
+                "nombre": "Playa Herradura",
+                "tipo": "Playa",
+                "km": 4.2,
+                "maps": "https://maps.google.com/maps?cid=4300108540761020246"
+              },
+              {
+                "id": "pla-jaco",
+                "nombre": "Playa Jacó",
+                "tipo": "Playa",
+                "km": 8.8,
+                "maps": "https://maps.google.com/maps?cid=12638766344194985618"
+              },
+              {
+                "id": "pla-hermosa",
+                "nombre": "Playa Hermosa (Puntarenas)",
+                "tipo": "Playa",
+                "km": 15.7,
+                "maps": "https://maps.google.com/maps?cid=16480351230929240360"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-jaco",
+                "nombre": "Clínica CCSS de Jacó (24 h)",
+                "tipo": "Clínica",
+                "km": 9.3,
+                "maps": "https://maps.google.com/maps?cid=4871404199405239023"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 34.5,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              },
+              {
+                "id": "hp-quepos",
+                "nombre": "Hospital Dr. Max Terán Valls (Quepos)",
+                "tipo": "Hospital",
+                "km": 62.3,
+                "maps": "https://maps.google.com/maps?cid=14994114068008369224"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 57.9,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              },
+              {
+                "id": "hv-cima",
+                "nombre": "Hospital CIMA",
+                "tipo": "Hospital",
+                "km": 61.9,
+                "maps": "https://maps.google.com/maps?cid=18388932215391667125"
+              },
+              {
+                "id": "hv-unibe",
+                "nombre": "Hospital Clínica UNIBE",
+                "tipo": "Hospital",
+                "km": 70.7,
+                "maps": "https://maps.google.com/maps?cid=2806942744378183418"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-07",
+                "nombre": "Al Fresco (Los Sueños)",
+                "tipo": "Restaurante",
+                "km": 4.2,
+                "maps": "https://maps.google.com/maps?cid=10411859522954501831"
+              },
+              {
+                "id": "res-08",
+                "nombre": "La Puesta del Sol (Herradura)",
+                "tipo": "Restaurante",
+                "km": 4.6,
+                "maps": "https://maps.google.com/maps?cid=15943822451095193896"
+              },
+              {
+                "id": "res-10",
+                "nombre": "Coco's Herradura",
+                "tipo": "Restaurante",
+                "km": 4.7,
+                "maps": "https://maps.google.com/maps?cid=11910816426210562891"
+              },
+              {
+                "id": "res-09",
+                "nombre": "El Pelícano (Herradura)",
+                "tipo": "Restaurante",
+                "km": 4.7,
+                "maps": "https://maps.google.com/maps?cid=7672587140151137915"
+              },
+              {
+                "id": "res-03",
+                "nombre": "Jerah Restaurant",
+                "tipo": "Restaurante",
+                "km": 8.0,
+                "maps": "https://maps.google.com/maps?cid=809775392601478941"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "casa-armonia",
@@ -3769,7 +6278,200 @@
         "detalle": "Hacienda Pinilla es un condominio cerrado con entrada controlada y la seguridad pide códigos QR."
       },
       "camposPersonalizados": {},
-      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Armonía, en Hacienda Pinilla, Guanacaste.\n\nEs una casa de cuatro dormitorios, cada uno con su propio baño, pensada para familias y grupos de amigos que quieren espacio. Afuera tiene piscina privada, rancho techado con parrilla y mesa para ocho, y ducha al aire libre. Cuenta con aire acondicionado en los dormitorios, wifi, zona de trabajo, cocina equipada y garaje para dos carros. Las mascotas son bienvenidas.\n\nAdemás, está dentro de una comunidad cerrada con entrada controlada, y las playas de Pinilla quedan a pocos minutos en carro.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨"
+      "mercadeo": "¡Qué tal! Con gusto te cuento más sobre Casa Armonía, en Hacienda Pinilla, Guanacaste.\n\nEs una casa de cuatro dormitorios, cada uno con su propio baño, pensada para familias y grupos de amigos que quieren espacio. Afuera tiene piscina privada, rancho techado con parrilla y mesa para ocho, y ducha al aire libre. Cuenta con aire acondicionado en los dormitorios, wifi, zona de trabajo, cocina equipada y garaje para dos carros. Las mascotas son bienvenidas.\n\nAdemás, está dentro de una comunidad cerrada con entrada controlada, y las playas de Pinilla quedan a pocos minutos en carro.\n\nNos encantaría recibirte y esperamos que puedas concretar tu reserva. Si tenés cualquier consulta o duda al respecto, no dudes en escribirnos para ayudarte a cerrarla. ¡Quedamos a tu entera disposición!\nAtentamente,\nSofía ❤️✨",
+      "cercanias": {
+        "fecha": "2026-12-21",
+        "metodo": "linea_recta",
+        "pin": {
+          "lat": 10.252405,
+          "lon": -85.824781
+        },
+        "categorias": [
+          {
+            "id": "aeropuerto",
+            "etiqueta": "Aeropuertos",
+            "items": [
+              {
+                "id": "apt-tno",
+                "nombre": "Aeropuerto de Tamarindo (TNO)",
+                "tipo": "Regional",
+                "km": 7.0,
+                "maps": "https://maps.google.com/maps?cid=13110982026152162206"
+              },
+              {
+                "id": "apt-lir",
+                "nombre": "Aeropuerto Internacional Daniel Oduber Quirós (LIR), Liberia",
+                "tipo": "Internacional",
+                "km": 50.0,
+                "maps": "https://maps.google.com/maps?cid=5111259457496195500"
+              },
+              {
+                "id": "apt-sjo",
+                "nombre": "Aeropuerto Internacional Juan Santamaría (SJO)",
+                "tipo": "Internacional",
+                "km": 179.6,
+                "maps": "https://maps.google.com/maps?cid=12860981059294015908"
+              },
+              {
+                "id": "apt-syq",
+                "nombre": "Aeropuerto Internacional Tobías Bolaños (SYQ), Pavas",
+                "tipo": "Regional",
+                "km": 187.5,
+                "maps": "https://maps.google.com/maps?cid=7566753083344376373"
+              }
+            ]
+          },
+          {
+            "id": "parque",
+            "etiqueta": "Parques nacionales",
+            "items": [
+              {
+                "id": "par-baulas-langosta",
+                "nombre": "Parque Nacional Marino Las Baulas, sector Playa Langosta",
+                "tipo": "Parque nacional",
+                "km": 4.3,
+                "maps": "https://maps.google.com/maps?cid=2302521491478778020"
+              },
+              {
+                "id": "par-baulas",
+                "nombre": "Parque Nacional Marino Las Baulas (Playa Grande)",
+                "tipo": "Parque nacional",
+                "km": 8.7,
+                "maps": "https://maps.google.com/maps?cid=8941732113909877817"
+              },
+              {
+                "id": "par-carara",
+                "nombre": "Parque Nacional Carara",
+                "tipo": "Parque nacional",
+                "km": 143.4,
+                "maps": "https://maps.google.com/maps?cid=6826683509718849988"
+              }
+            ]
+          },
+          {
+            "id": "playa",
+            "etiqueta": "Playas",
+            "items": [
+              {
+                "id": "pla-avellanas",
+                "nombre": "Playa Avellanas",
+                "tipo": "Playa",
+                "km": 3.0,
+                "maps": "https://maps.google.com/maps?cid=12766184463860504909"
+              },
+              {
+                "id": "pla-tamarindo",
+                "nombre": "Tamarindo (centro de la playa)",
+                "tipo": "Playa",
+                "km": 5.3,
+                "maps": "https://maps.google.com/maps?cid=13481700711360231571"
+              },
+              {
+                "id": "pla-pelada",
+                "nombre": "Playa Pelada (Nosara)",
+                "tipo": "Playa",
+                "km": 36.8,
+                "maps": "https://maps.google.com/maps?cid=15349365431833568651"
+              }
+            ]
+          },
+          {
+            "id": "hospital_publico",
+            "etiqueta": "Salud pública (CCSS)",
+            "items": [
+              {
+                "id": "hp-nicoya",
+                "nombre": "Hospital La Anexión (Nicoya)",
+                "tipo": "Hospital",
+                "km": 42.2,
+                "maps": "https://maps.google.com/maps?cid=10570290269631029785"
+              },
+              {
+                "id": "hp-liberia",
+                "nombre": "Hospital Dr. Enrique Baltodano Briceño (Liberia)",
+                "tipo": "Hospital",
+                "km": 60.8,
+                "maps": "https://maps.google.com/maps?cid=5499959445651321446"
+              },
+              {
+                "id": "hp-puntarenas",
+                "nombre": "Hospital Monseñor Sanabria (Puntarenas)",
+                "tipo": "Hospital",
+                "km": 124.5,
+                "maps": "https://maps.google.com/maps?cid=846815636983020732"
+              }
+            ]
+          },
+          {
+            "id": "hospital_privado",
+            "etiqueta": "Salud privada",
+            "items": [
+              {
+                "id": "hv-gmc",
+                "nombre": "Guanacaste Medical Center (Tamarindo, 24 h)",
+                "tipo": "Clínica",
+                "km": 5.6,
+                "maps": "https://maps.google.com/maps?cid=14413031368772492842"
+              },
+              {
+                "id": "hv-lifeguard",
+                "nombre": "Lifeguard Costa Rica (Nosara, 24 h)",
+                "tipo": "Clínica",
+                "km": 38.2,
+                "maps": "https://maps.google.com/maps?cid=15014870748867763608"
+              },
+              {
+                "id": "hv-biblica",
+                "nombre": "Hospital Clínica Bíblica (sede Santa Ana)",
+                "tipo": "Hospital",
+                "km": 182.3,
+                "maps": "https://maps.google.com/maps?cid=6868200895331662010"
+              }
+            ]
+          },
+          {
+            "id": "restaurante",
+            "etiqueta": "Restaurantes populares",
+            "items": [
+              {
+                "id": "res-14",
+                "nombre": "La Cabane (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 2.0,
+                "maps": "https://maps.google.com/maps?cid=6204574755071013219"
+              },
+              {
+                "id": "res-13",
+                "nombre": "Fuego Vivo Grill (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 2.7,
+                "maps": "https://maps.google.com/maps?cid=5418211485472863768"
+              },
+              {
+                "id": "res-15",
+                "nombre": "Lola's (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.1,
+                "maps": "https://maps.google.com/maps?cid=14754113381433584347"
+              },
+              {
+                "id": "res-12",
+                "nombre": "MANTA (Playa Avellanas)",
+                "tipo": "Restaurante",
+                "km": 3.1,
+                "maps": "https://maps.google.com/maps?cid=1307202159261247791"
+              },
+              {
+                "id": "res-21",
+                "nombre": "Sofia Mediterráneo (Playa Langosta)",
+                "tipo": "Restaurante",
+                "km": 5.2,
+                "maps": "https://maps.google.com/maps?cid=13250739132445202007"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

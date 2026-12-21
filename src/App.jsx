@@ -728,6 +728,34 @@ function UnitCard({ unit }) {
   );
 }
 
+function CercaniasCard({ cercanias }) {
+  const cats = (cercanias?.categorias || []).filter((c) => c.items && c.items.length);
+  if (!cats.length) return null;
+  const emoji = { aeropuerto: "✈️", parque: "🌳", playa: "🏖️", hospital_publico: "🏥", hospital_privado: "🏥", restaurante: "🍽️" };
+  const fmt = (km) => (km < 10 ? km.toFixed(1) : String(Math.round(km))).replace(".", ",");
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3">
+      {cats.map((c) => (
+        <div key={c.id}>
+          <p className="text-xs font-semibold text-slate-500 mb-1">{emoji[c.id] || "📍"} {c.etiqueta}</p>
+          <ul className="space-y-1">
+            {c.items.map((it) => (
+              <li key={it.id} className="text-sm text-slate-700 flex items-baseline justify-between gap-3">
+                <span className="min-w-0">
+                  {it.maps ? <a href={it.maps} target="_blank" rel="noopener noreferrer" className="text-blue-800 hover:underline"><Highlight text={it.nombre} /></a> : <Highlight text={it.nombre} />}
+                  {it.tipo ? <span className="text-slate-400"> · {it.tipo}</span> : null}
+                </span>
+                <span className="shrink-0 font-semibold tabular-nums text-slate-900">{fmt(it.km)} km</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p className="text-[11px] text-slate-400">Distancias aproximadas en línea recta desde el pin de la propiedad; por carretera suele ser más.</p>
+    </div>
+  );
+}
+
 function PropertyView({ property }) {
   const gm = GROUP_META[property.group];
   return (
@@ -877,6 +905,13 @@ function PropertyView({ property }) {
         <div className="space-y-2">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Guía digital del huésped</p>
           <GuiaDigitalCard guia={property.guiaDigital} />
+        </div>
+      )}
+
+      {property.cercanias && (
+        <div className="space-y-2">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Lugares cercanos</p>
+          <CercaniasCard cercanias={property.cercanias} />
         </div>
       )}
 
@@ -2314,6 +2349,9 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
       correoTemplate: tieneCorreo ? correoTemplate : undefined,
       guiaDigital: tieneGuia ? guiaDigitalProp : undefined,
       note: notaInterna || undefined,
+      // Lo calcula el servidor desde el pin; el formulario no lo edita, pero hay que devolverlo
+      // o el guardado lo borraría de la propiedad.
+      cercanias: base.cercanias || undefined,
     });
   };
 
