@@ -3557,6 +3557,8 @@ function _fechaCorta(iso) {
   if (Number.isNaN(d.getTime())) return String(iso);
   return d.toLocaleString("es-CR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
+// Por ahora los reportes no piden cambios de ubicación (pin / "cómo llegar") ni de títulos o nombres de anuncio.
+const _DATOS_FUERA_REPORTE = /ubicaci|\bpin\b|t[ií]tulo|nombre del anuncio/i;
 const _PROPS_FUERA_REPORTE = ["farmstay"]; // Heavenly Highlands: la administra otra persona por ahora
 
 function ReporteInconsistencias({ resultados, propiedades }) {
@@ -3568,7 +3570,7 @@ function ReporteInconsistencias({ resultados, propiedades }) {
     .filter((r) => !fuera.includes(r.id))
     .map((r) => {
       const prop = propiedades.find((p) => p.id === r.id) || {};
-      const filas = r.items.filter((it) => it.det && it.det.dest === d);
+      const filas = r.items.filter((it) => it.det && it.det.dest === d && !_DATOS_FUERA_REPORTE.test(it.det.dato || ""));
       const unidadesProp = prop.units || [];
       const enlaces = (it) => {
         const etiquetas = it.unidad === "Todas las unidades" ? unidadesProp.map((u) => u.name || u.num || u.id) : String(it.unidad || "").split(", ").filter(Boolean);
@@ -3591,12 +3593,10 @@ function ReporteInconsistencias({ resultados, propiedades }) {
     consolidado: ["Reporte consolidado de inconsistencias", "Datos que no coinciden entre el anuncio de Airbnb, la Guía Huésped Zafiro y la información que usa Zafiro. Primero se listan las solicitudes para Airbnb y después las de la Guía Huésped Zafiro."],
     airbnb: ["Solicitudes para el administrador del anuncio de Airbnb", "Datos que no coinciden entre el anuncio de Airbnb y la información que usa Zafiro."],
     guia: ["Solicitudes para el administrador de la Guía Huésped Zafiro", "Datos de la guía (la que el huésped recibe por mensaje automático) que no coinciden con las otras fuentes, y guías que aún no existen."],
-    interno: ["Anexo interno: datos por completar en Información Sofía", "Uso interno de Zafiro. No requiere acción de Airbnb ni de la guía."],
   };
   const PARTES_META = {
     airbnb: { rotulo: "ANUNCIO DE AIRBNB", dirigido: "Dirigido al administrador del anuncio de Airbnb", color: "#b42318" },
     guia: { rotulo: "GUÍA HUÉSPED ZAFIRO", dirigido: "Dirigido al administrador de la Guía Huésped Zafiro", color: "#0f766e" },
-    interno: { rotulo: "INTERNO", dirigido: "Uso interno de Zafiro", color: "#1e3a8a" },
   };
 
   const imprimir = () => {
@@ -3654,7 +3654,7 @@ function ReporteInconsistencias({ resultados, propiedades }) {
         <p className="text-sm font-semibold text-slate-800">Reporte de inconsistencias para enviar</p>
         <p className="text-xs text-slate-500 mt-1">Elegí el reporte. El consolidado trae primero lo de Airbnb y después lo de la Guía Huésped Zafiro, cada parte identificada. En la ventana de impresión escogé "Guardar como PDF". El reporte no incluye claves de WiFi ni códigos de acceso.</p>
         <div className="flex flex-wrap gap-2 mt-3">
-          {[["consolidado", "Consolidado (Airbnb + Guía)"], ["airbnb", "Solo Anuncio de Airbnb"], ["guia", "Solo Guía Huésped Zafiro"], ["interno", "Interno (Información Sofía)"]].map(([id, label]) => (
+          {[["consolidado", "Consolidado (Airbnb + Guía)"], ["airbnb", "Solo Anuncio de Airbnb"], ["guia", "Solo Guía Huésped Zafiro"]].map(([id, label]) => (
             <button key={id} onClick={() => setDest(id)} className={`px-3 py-1.5 rounded-full text-xs font-medium ${dest === id ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}>{label}</button>
           ))}
           <button onClick={imprimir} disabled={total === 0} className="ml-auto flex items-center gap-1.5 rounded-lg bg-blue-900 text-white text-sm font-medium px-3 py-1.5 disabled:opacity-50">
@@ -3677,7 +3677,7 @@ function ReporteInconsistencias({ resultados, propiedades }) {
         <p style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>Zafiro Property Management · {fecha}</p>
         <p style={{ fontSize: 12, marginTop: 8 }}>{titulos[dest][1]}</p>
         <p style={{ fontSize: 11, color: "#334155", marginTop: 6 }}>
-          Se compararon tres fuentes de cada unidad: <b>Información Sofía</b> (la información interna de Zafiro), el <b>Anuncio de Airbnb</b> y la <b>Guía Huésped Zafiro</b>. En cada fila se muestra lo que dice cada fuente y qué se solicita. Toda propuesta debe ser validada por Zafiro antes de aplicarla.
+          Se compararon tres fuentes de cada unidad: <b>Información Sofía</b>, el <b>Anuncio de Airbnb</b> y la <b>Guía Huésped Zafiro</b>. En cada fila se muestra lo que dice cada fuente y qué se solicita. Toda propuesta debe ser validada por Zafiro antes de aplicarla.
           {total > 0 ? ` En total: ${total} ${total === 1 ? "punto" : "puntos"} en ${nProps} ${nProps === 1 ? "propiedad" : "propiedades"}.` : ""}
         </p>
         {dest === "consolidado" && total > 0 && (
