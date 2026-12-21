@@ -2260,6 +2260,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
 }
 
 function CamposPersonalizadosPanel({ campos, adminKey, onCambio }) {
+  const [abierto, setAbierto] = useState(false);
   const [nuevaEtiqueta, setNuevaEtiqueta] = useState("");
   const [nuevoNivel, setNuevoNivel] = useState("propiedad");
   const [creando, setCreando] = useState(false);
@@ -2295,9 +2296,13 @@ function CamposPersonalizadosPanel({ campos, adminKey, onCambio }) {
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-        Campos personalizados
-      </p>
+      <button type="button" onClick={() => setAbierto(!abierto)} className="w-full flex items-center justify-between text-left">
+        <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+          Campos personalizados ({campos.length})
+        </span>
+        {abierto ? <ChevronUp size={18} className="text-slate-400 shrink-0" /> : <ChevronDown size={18} className="text-slate-400 shrink-0" />}
+      </button>
+      {abierto && (<>
       <p className="text-xs text-slate-400">
         "Propiedad" agrega el campo una vez por propiedad. "Unidad" agrega el campo a cada casa/apartamento por separado.
       </p>
@@ -2350,6 +2355,7 @@ function CamposPersonalizadosPanel({ campos, adminKey, onCambio }) {
         </button>
       </div>
       {error && <p className="text-xs text-red-600">{error}</p>}
+      </>)}
     </div>
   );
 }
