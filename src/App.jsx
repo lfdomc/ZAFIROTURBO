@@ -1774,7 +1774,8 @@ function evaluarCompletitud(prop) {
     const urlZafiro = String(l.url || "");
     // Las propiedades de San José no tienen ficha en Zafiro PM (reservas.zafiropm.com).
     if (prop.group !== "sanjose" && (!urlZafiro.trim() || urlZafiro.toLowerCase().includes("airbnb."))) add(`${nombre}: falta el link de la ficha en Zafiro PM.`, u.id);
-    if (!(_utilDato(u.guiaDigital?.url) || _utilDato(prop.guiaDigital?.url))) add(`${nombre}: falta la guía de huéspedes (auditoria.zafiropm.com).`, u.id);
+    // Las propiedades de San José, por ahora, no tienen Guía Huésped Zafiro.
+    if (prop.group !== "sanjose" && !(_utilDato(u.guiaDigital?.url) || _utilDato(prop.guiaDigital?.url))) add(`${nombre}: falta la guía de huéspedes (auditoria.zafiropm.com).`, u.id);
     if (!(_utilDato(l.beds) || _utilDato(l.bedrooms))) add(`${nombre}: falta la cantidad de camas/habitaciones.`, u.id);
     if (!_utilDato(l.bathrooms)) add(`${nombre}: falta la cantidad de baños.`, u.id);
   });
@@ -3337,7 +3338,7 @@ function compararFuentes(prop, REF = REFERENCIA) {
 
     if (!l.airbnbUrl) add("faltante", "Sin link de Airbnb en Información Sofía: no se pudo revisar el anuncio.", etiqueta,
       _D("interno", "Enlace del anuncio de Airbnb", "No registrado", "—", "—", "Registrar el enlace del anuncio en Admin para poder revisarlo."));
-    if (!(((u.guiaDigital || {}).url) || ((prop.guiaDigital || {}).url))) add("faltante", "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe su guía automática.", etiqueta,
+    if (prop.group !== "sanjose" && !(((u.guiaDigital || {}).url) || ((prop.guiaDigital || {}).url))) add("faltante", "Falta la guía de huéspedes (auditoria.zafiropm.com): el huésped no recibe su guía automática.", etiqueta,
       _D("guia", "Guía de huéspedes de la unidad", "—", "—", "No existe", "Crear la guía de esta unidad en auditoria.zafiropm.com para que el huésped la reciba en el mensaje automático."));
 
     if (ab) {
@@ -3659,7 +3660,8 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
   const totalGuia = resultados.reduce((a, r) => a + contar(r, "guia"), 0);
   const totalFalt = resultados.reduce((a, r) => a + contar(r, "faltante"), 0);
   const todasUnidades = propiedades.flatMap((p) => (p.units || []).map((u) => ({ u, p })));
-  const sinGuia = todasUnidades.filter(({ u, p }) => !(((u.guiaDigital || {}).url) || ((p.guiaDigital || {}).url))).length;
+  const unidadesConGuiaAplica = todasUnidades.filter(({ p }) => p.group !== "sanjose"); // San José no tiene guía por ahora
+  const sinGuia = unidadesConGuiaAplica.filter(({ u, p }) => !(((u.guiaDigital || {}).url) || ((p.guiaDigital || {}).url))).length;
   const pill = { color: "#000" };
   const botones = [
     ["sofia", "Información Sofía", hora ? `actualizada a las ${hora}` : "sin traer", () => actualizarSofia(), "Trae lo último de la app (lo que se edita en Admin)."],
@@ -3695,7 +3697,7 @@ function RevisionAnunciosContenido({ adminKey, onOpenProperty }) {
           <span style={pill} className="text-xs rounded-full bg-red-100 px-2.5 py-1">{totalDif} diferencias</span>
           <span style={pill} className="text-xs rounded-full bg-violet-100 px-2.5 py-1">{totalGuia} de la guía</span>
           <span style={pill} className="text-xs rounded-full bg-amber-100 px-2.5 py-1">{totalFalt} datos que faltan</span>
-          <span style={pill} className="text-xs rounded-full bg-sky-100 px-2.5 py-1">Guías: {todasUnidades.length - sinGuia} con guía · {sinGuia} sin guía</span>
+          <span style={pill} className="text-xs rounded-full bg-sky-100 px-2.5 py-1">Guías: {unidadesConGuiaAplica.length - sinGuia} con guía · {sinGuia} sin guía</span>
           <span style={pill} className="text-xs rounded-full bg-emerald-100 px-2.5 py-1">{resultados.length - conPendientes.length} propiedades sin pendientes</span>
         </div>
         <div className="flex gap-2 mt-3">
