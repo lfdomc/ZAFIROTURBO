@@ -4282,6 +4282,528 @@ function CorreccionesView() {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Retroalimentación: calificación 👍/👎 que la persona que atiende da en
+// Telegram a cada respuesta de Sofía. Muestra cuántas fueron buenas y malas,
+// cómo se comporta el bot en el tiempo y deja revisar las malas (la pregunta,
+// lo que contestó el bot y lo que Sofía cambiaría) antes de tocar ninguna ficha.
+// ---------------------------------------------------------------------------
+const PERIODOS_RETRO = [7, 30, 90];
+const ETIQUETA_MOTIVO_RETRO = { dato_incorrecto: "Dato incorrecto", dato_faltante: "Dato faltante", tono: "Tono", sin_motivo: "Sin motivo indicado" };
+const COLOR_RETRO = { buenas: "var(--green-fill)", malas: "var(--red-fill)", sin_calificar: "var(--fill2)" };
+
+function _fechaCortaRetro(iso) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString("es-CR", { day: "numeric", month: "short" });
+}
+
+// Tope "redondo" para el eje Y: números pares para que la marca del medio sea entera.
+function _topeEje(max) {
+  return [2, 4, 8, 10, 20, 40, 60, 100, 200, 400, 600, 1000, 2000, 4000].find((n) => n >= max) || Math.ceil(max / 100) * 100;
+}
+
+function _barraRedondeada(x, y, w, h, r) {
+  const rr = Math.max(0, Math.min(r, w / 2, h));
+  return `M${x},${y + h} L${x},${y + rr} Q${x},${y} ${x + rr},${y} L${x + w - rr},${y} Q${x + w},${y} ${x + w},${y + rr} L${x + w},${y + h} Z`;
+}
+
+function TooltipRetro({ izquierda, children }) {
+  return (
+    <div
+      className="pointer-events-none absolute top-0 z-10 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-lg text-xs"
+      style={{ left: `${izquierda}%`, transform: `translateX(${izquierda > 70 ? "-100%" : izquierda < 30 ? "0%" : "-50%"})` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function FilaTooltipRetro({ color, nombre, valor }) {
+  return (
+    <p className="flex items-center gap-2 mt-0.5">
+      <span className="inline-block w-3 h-[3px] rounded" style={{ background: color }} />
+      <span className="font-semibold text-slate-900">{valor}</span>
+      <span className="text-slate-500">{nombre}</span>
+    </p>
+  );
+}
+
+function GraficoDiarioRetro({ dias }) {
+  const [hover, setHover] = useState(null);
+  const W = 640, H = 220, M = { l: 30, r: 8, t: 10, b: 24 };
+  const pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const n = dias.length;
+  const tope = _topeEje(Math.max(1, ...dias.map((d) => d.buenas + d.malas + d.sin_calificar)));
+  const escala = ph / tope;
+  const slot = pw / n;
+  const bw = Math.min(24, slot * 0.7);
+  const paso = Math.ceil(n / 6);
+
+  return (
+    <div className="relative">
+      {hover !== null && (
+        <TooltipRetro izquierda={((M.l + slot * (hover + 0.5)) / W) * 100}>
+          <p className="text-slate-500">{_fechaCortaRetro(dias[hover].fecha)}</p>
+          <FilaTooltipRetro color={COLOR_RETRO.buenas} nombre="buenas" valor={dias[hover].buenas} />
+          <FilaTooltipRetro color={COLOR_RETRO.malas} nombre="malas" valor={dias[hover].malas} />
+          <FilaTooltipRetro color={COLOR_RETRO.sin_calificar} nombre="sin calificar" valor={dias[hover].sin_calificar} />
+        </TooltipRetro>
+      )}
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Respuestas del bot por día: buenas, malas y sin calificar">
+        {[0, tope / 2, tope].map((v) => (
+          <g key={v}>
+            <line x1={M.l} x2={W - M.r} y1={M.t + ph - v * escala} y2={M.t + ph - v * escala} stroke="var(--sep)" strokeWidth="1" />
+            <text x={M.l - 6} y={M.t + ph - v * escala + 4} textAnchor="end" fontSize="11" fill="var(--label2)">{v}</text>
+          </g>
+        ))}
+        {dias.map((d, i) => {
+          const x = M.l + slot * i + (slot - bw) / 2;
+          let base = M.t + ph; // y donde termina (abajo) el siguiente segmento
+          const segmentos = ["buenas", "malas", "sin_calificar"].filter((k) => d[k] > 0);
+          return (
+            <g key={d.fecha}>
+              {hover === i && <rect x={M.l + slot * i} y={M.t} width={slot} height={ph} fill="var(--fill)" opacity="0.7" />}
+              {segmentos.map((k, j) => {
+                const h = d[k] * escala;
+                const y = base - h;
+                const alto = j === 0 ? h : Math.max(1, h - 2); // 2px de aire entre segmentos
+                const arriba = j === segmentos.length - 1;
+                base = y;
+                const forma = arriba
+                  ? <path d={_barraRedondeada(x, y, bw, alto, 4)} fill={COLOR_RETRO[k]} />
+                  : <rect x={x} y={y} width={bw} height={alto} fill={COLOR_RETRO[k]} />;
+                return <g key={k}>{forma}</g>;
+              })}
+              {(i % paso === 0 || i === n - 1) && (
+                <text x={M.l + slot * (i + 0.5)} y={H - 6} textAnchor="middle" fontSize="11" fill="var(--label2)">{_fechaCortaRetro(d.fecha)}</text>
+              )}
+              <rect
+                x={M.l + slot * i} y={M.t} width={slot} height={ph + M.b} fill="transparent"
+                onPointerEnter={() => setHover(i)} onPointerMove={() => setHover(i)} onPointerLeave={() => setHover(null)}
+              />
+            </g>
+          );
+        })}
+        <line x1={M.l} x2={W - M.r} y1={M.t + ph} y2={M.t + ph} stroke="var(--label2)" strokeWidth="1" opacity="0.5" />
+      </svg>
+    </div>
+  );
+}
+
+// Tendencia del % de buenas: por día si el período es corto, por semana si es largo.
+function _agruparTendencia(dias) {
+  const tamano = dias.length <= 14 ? 1 : 7;
+  const grupos = [];
+  for (let fin = dias.length; fin > 0; fin -= tamano) {
+    const trozo = dias.slice(Math.max(0, fin - tamano), fin);
+    const buenas = trozo.reduce((s, d) => s + d.buenas, 0);
+    const malas = trozo.reduce((s, d) => s + d.malas, 0);
+    grupos.unshift({
+      desde: trozo[0].fecha, hasta: trozo[trozo.length - 1].fecha, buenas, malas,
+      pct: buenas + malas ? Math.round((buenas / (buenas + malas)) * 100) : null,
+    });
+  }
+  return { grupos, porSemana: tamano > 1 };
+}
+
+function GraficoTendenciaRetro({ dias }) {
+  const [hover, setHover] = useState(null);
+  const { grupos, porSemana } = useMemo(() => _agruparTendencia(dias), [dias]);
+  const W = 640, H = 170, M = { l: 34, r: 40, t: 12, b: 24 };
+  const pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const slot = pw / grupos.length;
+  const px = (i) => M.l + slot * (i + 0.5);
+  const py = (v) => M.t + ph - (v / 100) * ph;
+  const tramos = [];
+  grupos.forEach((g, i) => {
+    if (g.pct === null) { tramos.push(null); return; }
+    if (!tramos.length || tramos[tramos.length - 1] === null) tramos.push([]);
+    tramos[tramos.length - 1].push([px(i), py(g.pct)]);
+  });
+  const ultimo = [...grupos.keys()].reverse().find((i) => grupos[i].pct !== null);
+  const rotulo = (g) => (porSemana ? `${_fechaCortaRetro(g.desde)} – ${_fechaCortaRetro(g.hasta)}` : _fechaCortaRetro(g.desde));
+
+  if (ultimo === undefined) return <p className="text-xs text-slate-400">Todavía no hay respuestas calificadas en este período.</p>;
+
+  return (
+    <div className="relative">
+      {hover !== null && (
+        <TooltipRetro izquierda={(px(hover) / W) * 100}>
+          <p className="text-slate-500">{rotulo(grupos[hover])}</p>
+          {grupos[hover].pct === null ? (
+            <p className="mt-0.5 text-slate-500">Sin calificaciones</p>
+          ) : (
+            <FilaTooltipRetro color="var(--tint)" nombre={`buenas (${grupos[hover].buenas} de ${grupos[hover].buenas + grupos[hover].malas})`} valor={`${grupos[hover].pct}%`} />
+          )}
+        </TooltipRetro>
+      )}
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Porcentaje de respuestas buenas en el tiempo">
+        {[0, 50, 100].map((v) => (
+          <g key={v}>
+            <line x1={M.l} x2={W - M.r} y1={py(v)} y2={py(v)} stroke="var(--sep)" strokeWidth="1" />
+            <text x={M.l - 6} y={py(v) + 4} textAnchor="end" fontSize="11" fill="var(--label2)">{v}%</text>
+          </g>
+        ))}
+        {tramos.filter(Boolean).map((t, k) => (
+          <polyline key={k} points={t.map((p) => p.join(",")).join(" ")} fill="none" stroke="var(--tint)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        ))}
+        {grupos.map((g, i) => g.pct !== null && (
+          <circle key={g.desde} cx={px(i)} cy={py(g.pct)} r={hover === i ? 5 : 4} fill="var(--tint)" stroke="var(--card)" strokeWidth="2" />
+        ))}
+        <text x={px(ultimo) + 9} y={py(grupos[ultimo].pct) + 4} fontSize="12" fontWeight="600" fill="var(--label)">{grupos[ultimo].pct}%</text>
+        {grupos.map((g, i) => (i % Math.ceil(grupos.length / 6) === 0 || i === grupos.length - 1) && (
+          <text key={`x${g.desde}`} x={px(i)} y={H - 6} textAnchor="middle" fontSize="11" fill="var(--label2)">{_fechaCortaRetro(g.desde)}</text>
+        ))}
+        {grupos.map((g, i) => (
+          <rect
+            key={`h${g.desde}`} x={M.l + slot * i} y={M.t} width={slot} height={ph + M.b} fill="transparent"
+            onPointerEnter={() => setHover(i)} onPointerMove={() => setHover(i)} onPointerLeave={() => setHover(null)}
+          />
+        ))}
+      </svg>
+      <p className="text-[11px] text-slate-400 mt-1">{porSemana ? "Cada punto es una semana." : "Cada punto es un día."} Los períodos sin calificaciones no se dibujan.</p>
+    </div>
+  );
+}
+
+function BarrasMotivosRetro({ porMotivo }) {
+  const filas = Object.entries(porMotivo).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...filas.map(([, v]) => v));
+  if (!filas.length) return <p className="text-xs text-slate-400">Todavía no hay respuestas malas con motivo.</p>;
+  return (
+    <div className="space-y-2">
+      {filas.map(([motivo, valor]) => (
+        <div key={motivo} className="flex items-center gap-2 text-xs">
+          <span className="w-32 shrink-0 text-slate-600">{ETIQUETA_MOTIVO_RETRO[motivo]}</span>
+          <div className="flex-1 h-4">
+            <div className="h-4" style={{ width: `${(valor / max) * 100}%`, background: "var(--tint)", borderRadius: "0 4px 4px 0", minWidth: 4 }} />
+          </div>
+          <span className="w-8 text-right font-semibold text-slate-800">{valor}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TarjetaKpiRetro({ icono, titulo, valor, detalle, color }) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-3">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">{icono}{titulo}</p>
+      <p className="text-3xl font-bold mt-1" style={{ color: color || "var(--label)" }}>{valor}</p>
+      {detalle && <p className="text-[11px] text-slate-400 mt-0.5">{detalle}</p>}
+    </div>
+  );
+}
+
+function ResumenRetroalimentacion({ resumen }) {
+  if (!resumen) return null;
+  const r = resumen;
+  return (
+    <div className="space-y-4">
+      {r.total === 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+          Todavía no hay respuestas registradas en este período. Los botones 👍 / 👎 aparecen debajo de cada respuesta de Sofía en Telegram
+          (en el mensaje de confianza).
+        </div>
+      )}
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
+        <TarjetaKpiRetro titulo="Respuestas" valor={r.total} detalle="del bot en el período" />
+        <TarjetaKpiRetro titulo="Calificadas" valor={r.calificadas} detalle={r.pct_calificadas === null ? "—" : `${r.pct_calificadas}% del total`} />
+        <TarjetaKpiRetro icono={<ThumbsUp size={12} />} titulo="Buenas" valor={r.buenas} color="var(--green)" />
+        <TarjetaKpiRetro icono={<ThumbsDown size={12} />} titulo="Malas" valor={r.malas} color="var(--red)" detalle={r.por_revisar ? `${r.por_revisar} por revisar` : "ninguna por revisar"} />
+        <div className="col-span-2 lg:col-span-1">
+          <TarjetaKpiRetro titulo="% de buenas" valor={r.pct_buenas === null ? "—" : `${r.pct_buenas}%`} detalle="de las calificadas" />
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="text-sm font-semibold text-slate-800">Comportamiento del bot por día</p>
+        <p className="text-xs text-slate-400 mb-2">Cada columna es un día; se divide en buenas, malas y las que nadie calificó.</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 mb-2 text-xs text-slate-600">
+          {[["buenas", "Buenas", <ThumbsUp key="u" size={11} />], ["malas", "Malas", <ThumbsDown key="d" size={11} />], ["sin_calificar", "Sin calificar", null]].map(([k, nombre, ic]) => (
+            <span key={k} className="flex items-center gap-1.5">
+              <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ background: COLOR_RETRO[k] }} />{ic}{nombre}
+            </span>
+          ))}
+        </div>
+        <GraficoDiarioRetro dias={r.por_dia} />
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <p className="text-sm font-semibold text-slate-800">¿Está mejorando?</p>
+        <p className="text-xs text-slate-400 mb-2">Porcentaje de respuestas buenas entre las que sí se calificaron.</p>
+        <GraficoTendenciaRetro dias={r.por_dia} />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-sm font-semibold text-slate-800 mb-2">Por qué fallaron las malas</p>
+          <BarrasMotivosRetro porMotivo={r.por_motivo} />
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-4">
+          <p className="text-sm font-semibold text-slate-800 mb-2">Por casa</p>
+          {r.por_propiedad.length === 0 ? (
+            <p className="text-xs text-slate-400">Todavía no hay calificaciones con casa identificada.</p>
+          ) : (
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-left text-slate-400">
+                  <th className="font-semibold pb-1">Casa</th>
+                  <th className="font-semibold pb-1 text-right">👍</th>
+                  <th className="font-semibold pb-1 text-right">👎</th>
+                  <th className="font-semibold pb-1 text-right">% buenas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.por_propiedad.slice(0, 10).map((p) => (
+                  <tr key={p.property_id} className="border-t border-slate-100">
+                    <td className="py-1 pr-2 text-slate-700">{p.nombre}</td>
+                    <td className="py-1 text-right tabular-nums">{p.buenas}</td>
+                    <td className="py-1 text-right tabular-nums">{p.malas}</td>
+                    <td className="py-1 text-right tabular-nums font-semibold">{p.pct_buenas === null ? "—" : `${p.pct_buenas}%`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </div>
+
+      <details className="rounded-2xl border border-slate-200 bg-white p-4">
+        <summary className="text-sm font-semibold text-slate-800 cursor-pointer">Ver los datos del gráfico en tabla</summary>
+        <div className="overflow-x-auto mt-2">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="text-left text-slate-400">
+                <th className="font-semibold pb-1">Día</th><th className="font-semibold pb-1 text-right">Buenas</th>
+                <th className="font-semibold pb-1 text-right">Malas</th><th className="font-semibold pb-1 text-right">Sin calificar</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.por_dia.map((d) => (
+                <tr key={d.fecha} className="border-t border-slate-100">
+                  <td className="py-1">{_fechaCortaRetro(d.fecha)}</td>
+                  <td className="py-1 text-right tabular-nums">{d.buenas}</td>
+                  <td className="py-1 text-right tabular-nums">{d.malas}</td>
+                  <td className="py-1 text-right tabular-nums">{d.sin_calificar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <p className="text-[11px] text-slate-400">
+        "Sin calificar" son respuestas que nadie marcó: no cuentan en el % de buenas. Un 👍 dice que la respuesta se vio bien,
+        no que se haya usado.
+      </p>
+    </div>
+  );
+}
+
+const FILTROS_REVISION_RETRO = {
+  pendientes: { etiqueta: "Por revisar", query: "calificacion=mala&estado=pendiente" },
+  revisadas: { etiqueta: "Revisadas", query: "calificacion=mala&estado=revisada" },
+  en_ficha: { etiqueta: "Guardadas en ficha", query: "calificacion=mala&estado=en_ficha" },
+  buenas: { etiqueta: "Buenas", query: "calificacion=buena&estado=todas" },
+};
+
+function TarjetaRevisionRetro({ fila, adminKey, onCambio }) {
+  const [texto, setTexto] = useState(fila.respuesta_sugerida || "");
+  const [trabajando, setTrabajando] = useState(false);
+  const [error, setError] = useState("");
+  const [verRespuesta, setVerRespuesta] = useState(false);
+  const esMala = fila.calificacion === "mala";
+  const puedeFicha = esMala && fila.estado === "pendiente" && fila.property_id && fila.motivo !== "tono";
+
+  const ejecutar = async (ruta, cuerpo, confirmacion) => {
+    if (confirmacion && !confirm(confirmacion)) return;
+    setTrabajando(true);
+    setError("");
+    try {
+      await adminFetch(`/feedback/${fila.id}/${ruta}`, adminKey, { method: "POST", body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+      onCambio(ruta === "guardar-en-ficha"
+        ? "Guardado en la ficha. Sofía ya puede usarlo; el sitio se actualiza en unos minutos."
+        : "Marcada como revisada.");
+    } catch (e) {
+      setError(e.message);
+      setTrabajando(false);
+    }
+  };
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
+      <div className="flex items-start justify-between gap-2 flex-wrap">
+        <p className="text-sm font-medium text-slate-800">{fila.nombre_propiedad || "Casa sin identificar"}</p>
+        <div className="flex items-center gap-1.5 text-[11px]">
+          {fila.motivo && <span className="rounded-full bg-slate-100 text-slate-600 px-2 py-0.5">{ETIQUETA_MOTIVO_RETRO[fila.motivo]}</span>}
+          <span className="text-slate-400">{new Date(fila.creado_en).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+        </div>
+      </div>
+
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Pregunta</p>
+        <p className="text-sm text-slate-700 whitespace-pre-line break-words">{fila.pregunta}</p>
+      </div>
+
+      <div>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Respuesta del bot</p>
+        <p className={`text-sm text-slate-700 whitespace-pre-line break-words ${verRespuesta ? "" : "line-clamp-4"}`}>{fila.respuesta_bot}</p>
+        {fila.respuesta_bot.length > 280 && (
+          <button onClick={() => setVerRespuesta((v) => !v)} className="text-xs text-blue-900 font-medium mt-0.5">{verRespuesta ? "Ver menos" : "Ver completa"}</button>
+        )}
+      </div>
+
+      {esMala && (
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Lo que Sofía cambiaría</p>
+          {fila.estado === "pendiente" && fila.motivo !== "tono" ? (
+            <textarea
+              value={texto} onChange={(e) => setTexto(e.target.value)} rows={3}
+              placeholder={fila.respuesta_sugerida ? "" : "No dejó sugerencia. Podés escribir acá la respuesta correcta."}
+              className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+            />
+          ) : (
+            <p className="text-sm text-slate-700 whitespace-pre-line break-words">{fila.respuesta_sugerida || "No dejó sugerencia."}</p>
+          )}
+          {fila.motivo === "tono" && fila.estado === "pendiente" && (
+            <p className="text-xs text-slate-400 mt-1">Es un tema de tono, no de datos de la casa: no se guarda en la ficha. Ajustalo en la instrucción del bot o con una corrección por reply.</p>
+          )}
+        </div>
+      )}
+
+      {esMala && fila.estado === "pendiente" && (
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          {puedeFicha && (
+            <button
+              onClick={() => ejecutar("guardar-en-ficha", { respuesta: texto.trim() }, `Se guarda en la ficha de ${fila.nombre_propiedad} y Sofía la va a usar para responder. ¿Continuar?`)}
+              disabled={trabajando || !texto.trim()}
+              className="text-sm rounded-lg bg-blue-900 text-white px-3 py-1.5 disabled:opacity-40"
+            >
+              {trabajando ? "Guardando…" : "Guardar en la ficha"}
+            </button>
+          )}
+          <button onClick={() => ejecutar("revisada")} disabled={trabajando} className="text-sm rounded-lg border border-slate-300 text-slate-700 px-3 py-1.5 disabled:opacity-40">
+            Marcar revisada
+          </button>
+        </div>
+      )}
+      {error && <p className="text-xs text-red-600">{error}</p>}
+    </div>
+  );
+}
+
+function RevisionRetroalimentacion({ adminKey, dias, onCambio }) {
+  const [filtro, setFiltro] = useState("pendientes");
+  const [filas, setFilas] = useState(null);
+  const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
+
+  const cargar = () => {
+    setError("");
+    adminFetch(`/feedback/lista?dias=${dias}&${FILTROS_REVISION_RETRO[filtro].query}&limite=100`, adminKey)
+      .then(setFilas)
+      .catch((e) => setError(e.message));
+  };
+  useEffect(() => { setFilas(null); cargar(); }, [filtro, dias, adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <div className="space-y-3">
+      <div className="flex gap-2 overflow-x-auto">
+        {Object.entries(FILTROS_REVISION_RETRO).map(([id, f]) => (
+          <button
+            key={id} onClick={() => setFiltro(id)}
+            className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap ${filtro === id ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}
+          >
+            {f.etiqueta}
+          </button>
+        ))}
+      </div>
+      {aviso && <p className="text-xs text-emerald-700">{aviso}</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      {!filas && !error && <p className="text-sm text-slate-400">Cargando…</p>}
+      {filas && filas.length === 0 && (
+        <p className="text-sm text-slate-400">
+          {filtro === "pendientes" ? "🎉 No hay respuestas malas por revisar en este período." : "No hay respuestas en esta lista para este período."}
+        </p>
+      )}
+      {filas && filas.map((fila) => (
+        <TarjetaRevisionRetro
+          key={fila.id} fila={fila} adminKey={adminKey}
+          onCambio={(mensaje) => { setAviso(mensaje); setFilas((l) => l.filter((x) => x.id !== fila.id)); onCambio(); }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function RetroalimentacionView() {
+  const [adminKey, setAdminKey] = useAdminKey();
+  const [dias, setDias] = useState(30);
+  const [subvista, setSubvista] = useState("resumen");
+  const [resumen, setResumen] = useState(null);
+  const [error, setError] = useState("");
+  const [recargando, setRecargando] = useState(false);
+
+  const cargarResumen = () => {
+    setError("");
+    setRecargando(true);
+    adminFetch(`/feedback/resumen?dias=${dias}`, adminKey)
+      .then(setResumen)
+      .catch((e) => setError(e.message))
+      .finally(() => setRecargando(false));
+  };
+  useEffect(() => { if (adminKey) cargarResumen(); }, [dias, adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
+      <div className="space-y-4 pb-10">
+        <div>
+          <h2 className="text-[28px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><ThumbsUp size={18} /> Retroalimentación</h2>
+          <p className="text-sm text-slate-500">
+            Cómo califica tu equipo las respuestas de Sofía en Telegram con 👍 / 👎, y qué cambiaría en las que salieron mal.
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex gap-1.5">
+            {PERIODOS_RETRO.map((p) => (
+              <button
+                key={p} onClick={() => setDias(p)}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium ${dias === p ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}
+              >
+                Últimos {p} días
+              </button>
+            ))}
+          </div>
+          <button onClick={cargarResumen} disabled={recargando} className="flex items-center gap-1.5 text-xs text-blue-900 font-medium disabled:opacity-50">
+            <RefreshCw size={13} className={recargando ? "animate-spin" : ""} /> Actualizar
+          </button>
+        </div>
+
+        <div className="flex gap-2 border-b border-slate-200">
+          {[["resumen", "Resumen"], ["revision", `Revisar${resumen && resumen.por_revisar ? ` (${resumen.por_revisar})` : ""}`]].map(([id, nombre]) => (
+            <button
+              key={id} onClick={() => setSubvista(id)}
+              className={`px-3 py-2 text-sm font-semibold border-b-2 -mb-px whitespace-nowrap ${subvista === id ? "border-blue-900 text-blue-900" : "border-transparent text-slate-400"}`}
+            >
+              {nombre}
+            </button>
+          ))}
+        </div>
+
+        {error && <p className="text-sm text-red-600">{error}</p>}
+        <div style={{ opacity: recargando && resumen ? 0.6 : 1, transition: "opacity 150ms" }}>
+          {subvista === "resumen" ? (
+            resumen ? <ResumenRetroalimentacion resumen={resumen} /> : !error && <p className="text-sm text-slate-400">Cargando…</p>
+          ) : (
+            <RevisionRetroalimentacion adminKey={adminKey} dias={dias} onCambio={cargarResumen} />
+          )}
+        </div>
+      </div>
+    </AdminKeyGate>
+  );
+}
+
 const DASHBOARD_CACHE_KEY = "sofia_dashboard_cache";
 const DASHBOARD_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos — suficiente para no repetir la consulta al ir y venir de pestañas, pero sigue "casi en vivo"
 const RANGOS_DASHBOARD = [
@@ -5265,6 +5787,7 @@ export default function App() {
                     { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard },
                     { id: "admin", label: "Admin", Icono: Settings },
                     { id: "correcciones", label: "Correcciones", Icono: Wand2 },
+                    { id: "retroalimentacion", label: "Retroalimentación", Icono: ThumbsUp },
                     { id: "revision", label: "Revisión de anuncios", Icono: ClipboardCheck },
                   ].map(({ id, label, Icono }, k) => (
                     <button
@@ -5325,6 +5848,8 @@ export default function App() {
             <AdminView />
           ) : selected === "correcciones" ? (
             <CorreccionesView />
+          ) : selected === "retroalimentacion" ? (
+            <RetroalimentacionView />
           ) : selected === "revision" ? (
             <RevisionAnunciosView onOpenProperty={goToProperty} />
           ) : selectedProperty ? (
@@ -5344,7 +5869,7 @@ export default function App() {
             { id: "props", label: "Propiedades", Icono: Building2, on: () => setHoja("props"), activo: hoja === "props" || (!!selectedProperty && !hoja) },
             { id: "mapa", label: "Mapa", Icono: MapPin, on: () => goToProperty("mapa"), activo: selected === "mapa" && !hoja },
             { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard, on: () => goToProperty("dashboard"), activo: selected === "dashboard" && !hoja },
-            { id: "mas", label: "Más", Icono: Ellipsis, on: () => setHoja("mas"), activo: hoja === "mas" || (["admin", "correcciones", "revision"].includes(selected) && !hoja) },
+            { id: "mas", label: "Más", Icono: Ellipsis, on: () => setHoja("mas"), activo: hoja === "mas" || (["admin", "correcciones", "retroalimentacion", "revision"].includes(selected) && !hoja) },
           ].map(({ id, label, Icono, on, activo }) => (
             <button key={id} type="button" onClick={on} aria-current={activo ? "page" : undefined} className={`flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium ${activo ? "text-blue-900" : "text-slate-500"}`}>
               <Icono size={24} strokeWidth={activo ? 2.2 : 1.8} />
@@ -5366,6 +5891,7 @@ export default function App() {
           filas={[
             { id: "admin", nombre: "Admin", Icono: Settings, activo: selected === "admin", onClick: () => goToProperty("admin") },
             { id: "correcciones", nombre: "Correcciones", Icono: Wand2, activo: selected === "correcciones", onClick: () => goToProperty("correcciones") },
+            { id: "retroalimentacion", nombre: "Retroalimentación", Icono: ThumbsUp, activo: selected === "retroalimentacion", onClick: () => goToProperty("retroalimentacion") },
             { id: "revision", nombre: "Revisión de anuncios", Icono: ClipboardCheck, activo: selected === "revision", onClick: () => goToProperty("revision") },
           ]}
         />
