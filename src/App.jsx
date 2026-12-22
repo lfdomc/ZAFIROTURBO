@@ -3419,6 +3419,12 @@ function ListaPorRevisar({ ejemplos, resueltas = [], resueltasTotal = 0, adminKe
   const [verResueltas, setVerResueltas] = useState(false);
   const [reabriendo, setReabriendo] = useState(null);
   const [errorRev, setErrorRev] = useState("");
+  // Respuesta en el lugar: id de la pregunta abierta, texto, casa elegida y lista de casas.
+  const [abierta, setAbierta] = useState(null);
+  const [textoResp, setTextoResp] = useState("");
+  const [casaSel, setCasaSel] = useState("");
+  const [casas, setCasas] = useState([]);
+  const [guardando, setGuardando] = useState(false);
 
   const corriendo = !!estado?.corriendo;
 
@@ -3462,6 +3468,38 @@ function ListaPorRevisar({ ejemplos, resueltas = [], resueltasTotal = 0, adminKe
       setErrorRev(e.message);
     } finally {
       setReabriendo(null);
+    }
+  };
+
+  const abrirRespuesta = async (e) => {
+    setAbierta(e.id);
+    setTextoResp("");
+    setCasaSel(e.property_id || "");
+    setErrorRev("");
+    if (!e.property_id && casas.length === 0) {
+      try {
+        const lista = await adminFetch("/admin/propiedades", adminKey);
+        setCasas((lista || []).map((c) => ({ id: c.id, nombre: c.nombre })));
+      } catch (err) {
+        setErrorRev(err.message);
+      }
+    }
+  };
+
+  const guardarRespuesta = async (e) => {
+    setGuardando(true);
+    setErrorRev("");
+    try {
+      await adminFetch(`/admin/revision-auto/${e.id}/responder`, adminKey, {
+        method: "POST",
+        body: JSON.stringify({ respuesta: textoResp, property_id: casaSel || undefined }),
+      });
+      setAbierta(null);
+      onCambio?.();
+    } catch (err) {
+      setErrorRev(err.message);
+    } finally {
+      setGuardando(false);
     }
   };
 
@@ -3516,6 +3554,50 @@ function ListaPorRevisar({ ejemplos, resueltas = [], resueltasTotal = 0, adminKe
               <p className="text-xs text-slate-500 mt-0.5">{e.mensaje}</p>
               {etiquetaRevision(e.estado_revision) && (
                 <p className="text-[11px] text-slate-400 mt-0.5 italic">{etiquetaRevision(e.estado_revision)}</p>
+              )}
+              {abierta === e.id ? (
+                <div className="mt-2 space-y-2">
+                  {!e.property_id && (
+                    <select
+                      value={casaSel}
+                      onChange={(ev) => setCasaSel(ev.target.value)}
+                      className="w-full rounded-lg border border-slate-300 bg-white text-xs px-2 py-1.5"
+                    >
+                      <option value="">¿De qué casa es esta pregunta?</option>
+                      {casas.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+                    </select>
+                  )}
+                  <textarea
+                    value={textoResp}
+                    onChange={(ev) => setTextoResp(ev.target.value)}
+                    rows={3}
+                    placeholder="Escribí la respuesta correcta: se guarda en la ficha y Sofía la usa desde ya."
+                    className="w-full rounded-lg border border-slate-300 bg-white text-xs px-2.5 py-2"
+                  />
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => guardarRespuesta(e)}
+                      disabled={guardando || !textoResp.trim() || (!e.property_id && !casaSel)}
+                      className="rounded-lg bg-emerald-600 text-white text-xs font-semibold px-3 py-1.5 disabled:opacity-50"
+                    >
+                      {guardando ? "Guardando…" : "Guardar en la ficha"}
+                    </button>
+                    <button
+                      onClick={() => setAbierta(null)}
+                      disabled={guardando}
+                      className="rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold px-3 py-1.5"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  onClick={() => abrirRespuesta(e)}
+                  className="mt-1.5 text-[11px] font-semibold text-emerald-700 underline"
+                >
+                  Contestar y guardar en la ficha
+                </button>
               )}
             </div>
           ))}
