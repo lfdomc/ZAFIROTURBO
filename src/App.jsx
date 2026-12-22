@@ -4833,6 +4833,19 @@ function TarjetaRevisionRetro({ fila, adminKey, onCambio }) {
     }
   };
 
+  const borrar = async () => {
+    if (!confirm("¿Borrar esta respuesta? Se quita de Retroalimentación y de los conteos. No cambia ninguna ficha. No se puede deshacer.")) return;
+    setTrabajando(true);
+    setError("");
+    try {
+      await adminFetch(`/feedback/${fila.id}`, adminKey, { method: "DELETE" });
+      onCambio("Respuesta borrada.");
+    } catch (e) {
+      setError(e.message);
+      setTrabajando(false);
+    }
+  };
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2">
       <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -4890,6 +4903,11 @@ function TarjetaRevisionRetro({ fila, adminKey, onCambio }) {
           </button>
         </div>
       )}
+      <div className="flex justify-end">
+        <button onClick={borrar} disabled={trabajando} className="text-xs text-red-600 font-medium disabled:opacity-40">
+          Borrar
+        </button>
+      </div>
       {error && <p className="text-xs text-red-600">{error}</p>}
     </div>
   );
