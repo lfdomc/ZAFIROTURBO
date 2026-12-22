@@ -2729,6 +2729,16 @@ function ImportarJsonPanel({ adminKey }) {
     }
   };
 
+  const reindexarTodo = async () => {
+    setError("");
+    try {
+      const r = await adminFetch("/admin/reindexar", adminKey, { method: "POST" });
+      setEstado({ corriendo: true, completadas: 0, total: r.total, error: null, propiedad_actual: null });
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
   const [descargando, setDescargando] = useState(false);
 
   const descargarJson = async () => {
@@ -2759,6 +2769,16 @@ function ImportarJsonPanel({ adminKey }) {
         Sube tu propiedades.json completo. Reemplaza TODAS las propiedades y la info general en Supabase.
         Puede tardar varios minutos — se hace en segundo plano, podés cerrar esta pestaña y volver después.
       </p>
+
+      <div className="space-y-1">
+        <button onClick={reindexarTodo} disabled={estado?.corriendo}
+          className="text-sm rounded-lg bg-blue-900 text-white px-3 py-2 font-semibold disabled:opacity-40">
+          ↻ Reindexar todas las propiedades
+        </button>
+        <p className="text-xs text-slate-400">
+          Regenera lo que Sofía consulta usando los datos que ya están en Supabase. No cambia ningún dato ni reemplaza nada. Usalo después de corregir datos directo en la base.
+        </p>
+      </div>
 
       <button onClick={descargarJson} disabled={descargando}
         className="text-sm rounded-lg border border-slate-300 px-3 py-2 text-slate-600 disabled:opacity-40">
