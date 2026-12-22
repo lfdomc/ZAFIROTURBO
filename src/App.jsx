@@ -3414,36 +3414,157 @@ function TarjetaAlerta({ vacia, tituloVacio, subtituloVacio, tituloConDatos, dat
 // Mismo contenido que la sección "Por revisar — confianza media o baja"
 // del informe PDF/mensual (ver _lista_ejemplos en admin.py) — acá en vivo,
 // con los mismos datos que ya trae /admin/informe-mensual (ejemplos_por_revisar).
-function ListaPorRevisar({ ejemplos }) {
-  if (!ejemplos || ejemplos.length === 0) {
-    return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-4">
-        <p className="text-sm font-semibold text-slate-800">Ninguna en este período — todo en orden.</p>
-      </div>
-    );
-  }
+function ListaPorRevisar({ ejemplos, resueltas = [], resueltasTotal = 0, adminKey, onCambio }) {
+  const [estado, setEstado] = useState(null); // estado de la revisión automática (polling)
+  const [verResueltas, setVerResueltas] = useState(false);
+  const [reabriendo, setReabriendo] = useState(null);
+  const [errorRev, setErrorRev] = useState("");
+
+  const corriendo = !!estado?.corriendo;
+
+  // Mientras hay una revisión corriendo se consulta el avance cada 2 s; al terminar
+  // se recarga el informe para que lo resuelto salga de la lista.
+  useEffect(() => {
+    if (!corriendo) return undefined;
+    const t = setInterval(async () => {
+      try {
+        const e = await adminFetch("/admin/revision-auto/estado", adminKey);
+        setEstado(e);
+        if (!e.corriendo) onCambio?.();
+      } catch {
+        /* se reintenta en el próximo ciclo */
+      }
+    }, 2000);
+    return () => clearInterval(t);
+  }, [corriendo, adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const revisarAhora = async () => {
+    setErrorRev("");
+    try {
+      setEstado(await adminFetch("/admin/revision-auto", adminKey, { method: "POST" }));
+    } catch (e) {
+      // 409 = ya hay una corriendo (por un guardado reciente): solo se muestra su avance
+      if (/409|en curso/i.test(e.message)) {
+        try { setEstado(await adminFetch("/admin/revision-auto/estado", adminKey)); } catch { /* sin avance */ }
+      } else {
+        setErrorRev(e.message);
+      }
+    }
+  };
+
+  const reabrir = async (id) => {
+    setReabriendo(id);
+    setErrorRev("");
+    try {
+      await adminFetch(`/admin/revision-auto/${id}/reabrir`, adminKey, { method: "POST" });
+      onCambio?.();
+    } catch (e) {
+      setErrorRev(e.message);
+    } finally {
+      setReabriendo(null);
+    }
+  };
+
+  const etiquetaRevision = (r) =>
+    r === "sin_casa" ? "No se pudo identificar la casa de esta pregunta"
+      : r === "pendiente" ? "Revisada: la información actual todavía no la contesta"
+        : null;
+
+  const hayEjemplos = ejemplos && ejemplos.length > 0;
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
-      <p className="text-xs text-slate-400 mb-3">
-        Contexto real de la pregunta para poder revisar la conversación y ver si falta completar
-        información en esa unidad.
-      </p>
-      <div className="space-y-3">
-        {ejemplos.map((e, i) => (
-          <div key={i} className="pb-3 border-b border-slate-100 last:border-0 last:pb-0">
-            <p className="text-xs">
-              <span className="font-semibold text-slate-800">{e.propiedad}</span>
-              {e.confianza && (
-                <span className="ml-1.5 font-semibold" style={{ color: COLOR_CONFIANZA[e.confianza] || "#94a3b8" }}>
-                  ● {e.confianza === "media" ? "Media" : "Baja"}
-                </span>
-              )}
-              <span className="text-slate-400"> · {e.tipo} · {e.fecha}</span>
-            </p>
-            <p className="text-xs text-slate-500 mt-0.5">{e.mensaje}</p>
-          </div>
-        ))}
+      <div className="flex items-start justify-between gap-3 mb-3">
+        <p className="text-xs text-slate-400">
+          Contexto real de la pregunta para poder revisar la conversación y ver si falta completar
+          información en esa unidad. El app revisa solo, después de cada cambio, si la información
+          ya contesta lo pendiente.
+        </p>
+        <button
+          onClick={revisarAhora}
+          disabled={corriendo || !adminKey}
+          className="shrink-0 rounded-lg border border-slate-300 text-slate-600 text-xs font-semibold px-2.5 py-1.5 disabled:opacity-50"
+        >
+          {corriendo ? `Revisando ${estado.hechas}/${estado.total}…` : "Revisar ahora"}
+        </button>
       </div>
+
+      {estado && !corriendo && estado.terminado_en && (
+        <p className="text-[11px] mb-2" style={{ color: estado.error ? "#dc2626" : "#059669" }}>
+          {estado.error
+            ? `La revisión falló: ${estado.error}`
+            : `Revisión terminada: ${estado.resueltas} pregunta(s) resuelta(s)${estado.vacios_resueltos ? ` y ${estado.vacios_resueltos} vacío(s) de información cerrado(s)` : ""}.`}
+        </p>
+      )}
+      {errorRev && <p className="text-[11px] mb-2 text-red-600">{errorRev}</p>}
+
+      {!hayEjemplos ? (
+        <p className="text-sm font-semibold text-slate-800">Ninguna en este período — todo en orden.</p>
+      ) : (
+        <div className="space-y-3">
+          {ejemplos.map((e, i) => (
+            <div key={e.id ?? i} className="pb-3 border-b border-slate-100 last:border-0 last:pb-0">
+              <p className="text-xs">
+                <span className="font-semibold text-slate-800">{e.propiedad}</span>
+                {e.confianza && (
+                  <span className="ml-1.5 font-semibold" style={{ color: COLOR_CONFIANZA[e.confianza] || "#94a3b8" }}>
+                    ● {e.confianza === "media" ? "Media" : "Baja"}
+                  </span>
+                )}
+                <span className="text-slate-400"> · {e.tipo} · {e.fecha}</span>
+              </p>
+              <p className="text-xs text-slate-500 mt-0.5">{e.mensaje}</p>
+              {etiquetaRevision(e.estado_revision) && (
+                <p className="text-[11px] text-slate-400 mt-0.5 italic">{etiquetaRevision(e.estado_revision)}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {resueltasTotal > 0 && (
+        <div className="mt-4 pt-3 border-t border-slate-100">
+          <button
+            onClick={() => setVerResueltas((v) => !v)}
+            className="text-xs font-semibold text-emerald-700 flex items-center gap-1"
+          >
+            <span>{verResueltas ? "▾" : "▸"}</span>
+            Resueltas automáticamente ({resueltasTotal})
+          </button>
+          {verResueltas && (
+            <div className="space-y-3 mt-3">
+              <p className="text-[11px] text-slate-400">
+                La información actual ya contesta estas preguntas; la frase en verde es la que lo demuestra.
+                Si alguna no está bien resuelta, volvela a pendiente y el app no la dará por resuelta otra vez.
+              </p>
+              {resueltas.map((e) => (
+                <div key={e.id} className="pb-3 border-b border-slate-100 last:border-0 last:pb-0">
+                  <p className="text-xs">
+                    <span className="font-semibold text-slate-800">{e.propiedad}</span>
+                    <span className="text-slate-400"> · {e.tipo} · {e.fecha}</span>
+                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">{e.mensaje}</p>
+                  {e.evidencia && (
+                    <p className="text-xs mt-1 rounded-lg px-2.5 py-1.5" style={{ background: "var(--green-fill, #ecfdf5)", color: "var(--green, #047857)" }}>
+                      “{e.evidencia}”
+                    </p>
+                  )}
+                  <button
+                    onClick={() => reabrir(e.id)}
+                    disabled={reabriendo === e.id}
+                    className="mt-1.5 text-[11px] font-semibold text-slate-500 underline disabled:opacity-50"
+                  >
+                    Volver a pendiente
+                  </button>
+                </div>
+              ))}
+              {resueltasTotal > resueltas.length && (
+                <p className="text-[11px] text-slate-400">Se muestran las {resueltas.length} más recientes.</p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -5105,7 +5226,13 @@ function DashboardLive({ adminKey }) {
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1.5 pt-1">
                 <span style={{ color: "#d97706" }}>●</span><span style={{ color: "#dc2626" }}>●</span> Por revisar — confianza media o baja
               </p>
-              <ListaPorRevisar ejemplos={informe.ejemplos_por_revisar} />
+              <ListaPorRevisar
+                ejemplos={informe.ejemplos_por_revisar}
+                resueltas={informe.ejemplos_resueltos_auto || []}
+                resueltasTotal={informe.revision_auto?.resueltas || 0}
+                adminKey={adminKey}
+                onCambio={() => cargar(true)}
+              />
             </>
           )}
 
