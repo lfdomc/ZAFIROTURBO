@@ -5004,7 +5004,7 @@ function _fechaLarga(iso) {
 /* Resumen de entradas (check-in) de un día, para ver qué ingresos hay que atender y marcar los que ya se hicieron.
    Sale del multicalendario; solo se muestra si este navegador tiene la clave de administrador.
    Urban y Qbo no se incluyen (así se avisa en la leyenda). Las marcas "hecho" se guardan en el servidor, así que se
-   comparten entre todos los navegadores (se refrescan solas cada 10 s y al volver a la pestaña). */
+   comparten entre todos los navegadores: el servidor avisa en vivo solo cuando alguien marca algo. */
 const PROPIEDADES_FUERA_DEL_RESUMEN = ["urban-escalante", "qbo"];
 const DIAS_RESUMEN = 14;
 const DIAS_SEMANA_LARGO = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -5024,11 +5024,21 @@ function EntradasDelDia() {
   const guardandoMarca = React.useRef(0); // mientras se guarda una marca no se pisa el estado con una lectura vieja
   const dia = _sumarDias(hoy, offset);
 
+  // Marcas compartidas: el servidor avisa por una conexión abierta (Server-Sent Events) solo cuando alguien marca
+  // o desmarca; no hay consultas periódicas. Si la conexión se corta, se reconecta y se vuelve a leer la lista.
   useEffect(() => {
     if (!adminKey) return undefined;
     let vivo = true;
-    const traer = async () => {
-      if (guardandoMarca.current > 0 || document.visibilityState === "hidden") return;
+    let control = null;
+    let reintento = null;
+    const aplicar = (clave, hecha) => setHechas((h) => {
+      if (Boolean(h[clave]) === hecha) return h;
+      const sig = { ...h };
+      if (hecha) sig[clave] = true; else delete sig[clave];
+      return sig;
+    });
+    const traerLista = async () => {
+      if (guardandoMarca.current > 0) return;
       try {
         const r = await adminFetch(`/admin/entradas-hechas?desde=${hoy}`, adminKey);
         if (vivo && guardandoMarca.current === 0) {
@@ -5039,11 +5049,40 @@ function EntradasDelDia() {
         if (vivo) setErrorMarcas(e.message);
       }
     };
-    traer();
-    const t = setInterval(traer, 10000);
-    document.addEventListener("visibilitychange", traer);
-    window.addEventListener("focus", traer);
-    return () => { vivo = false; clearInterval(t); document.removeEventListener("visibilitychange", traer); window.removeEventListener("focus", traer); };
+    const conectar = async () => {
+      control = new AbortController();
+      try {
+        const resp = await fetch(`${BOT_API_URL}/admin/entradas-hechas/eventos`, { headers: { "X-Admin-Key": adminKey }, signal: control.signal });
+        if (!resp.ok || !resp.body) throw new Error(`${resp.status}`);
+        traerLista(); // ya estamos suscritos: se lee el estado actual y de ahí en adelante llegan los cambios
+        const lector = resp.body.getReader();
+        const decodificador = new TextDecoder();
+        let pendiente = "";
+        while (vivo) {
+          const { done, value } = await lector.read();
+          if (done) break;
+          pendiente += decodificador.decode(value, { stream: true });
+          let corte;
+          while ((corte = pendiente.indexOf("\n\n")) >= 0) {
+            const bloque = pendiente.slice(0, corte);
+            pendiente = pendiente.slice(corte + 2);
+            const linea = bloque.split("\n").find((l) => l.startsWith("data: "));
+            if (!linea) continue; // latido del servidor
+            try { const ev = JSON.parse(linea.slice(6)); aplicar(ev.clave, Boolean(ev.hecha)); } catch { /* mensaje ilegible */ }
+          }
+        }
+      } catch { /* se corta al cerrar la pestaña o si cae la red: se reconecta abajo */ }
+      if (vivo) reintento = setTimeout(conectar, 3000);
+    };
+    conectar();
+    const alVolver = () => { if (document.visibilityState === "visible") traerLista(); }; // por si la conexión se cayó en silencio
+    document.addEventListener("visibilitychange", alVolver);
+    return () => {
+      vivo = false;
+      clearTimeout(reintento);
+      if (control) control.abort();
+      document.removeEventListener("visibilitychange", alVolver);
+    };
   }, [adminKey, hoy]);
 
   useEffect(() => {
