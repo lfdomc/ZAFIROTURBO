@@ -4939,6 +4939,11 @@ function RevisionRetroalimentacion({ adminKey, dias, onCambio }) {
           </button>
         ))}
       </div>
+      {filtro === "buenas" && (
+        <p className="text-xs text-slate-400">
+          Las respuestas buenas se quitan solas de esta lista a los 7 días. Siguen contando en el resumen y en los gráficos.
+        </p>
+      )}
       {aviso && <p className="text-xs text-emerald-700">{aviso}</p>}
       {error && <p className="text-sm text-red-600">{error}</p>}
       {!filas && !error && <p className="text-sm text-slate-400">Cargando…</p>}
@@ -4954,6 +4959,278 @@ function RevisionRetroalimentacion({ adminKey, dias, onCambio }) {
         />
       ))}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Multicalendario: reservas y bloqueos de todas las casas a partir de los enlaces
+// iCal (backend: app/ical_calendarios.py). Una fila por casa. El enlace iCal es una
+// llave de lectura: el panel nunca lo recibe completo, solo una versión enmascarada.
+// ---------------------------------------------------------------------------
+const ANCHO_DIA = 30;
+const ANCHO_NOMBRE = 128;
+const COLORES_ORIGEN = {
+  Airbnb: "#e11d48", Booking: "#1d4ed8", VRBO: "#4338ca", Directa: "#059669", Otro: "#475569",
+};
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+function _isoLocal(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function _diasEntre(aIso, bIso) {
+  const [ya, ma, da] = aIso.split("-").map(Number);
+  const [yb, mb, db] = bIso.split("-").map(Number);
+  return Math.round((Date.UTC(yb, mb - 1, db) - Date.UTC(ya, ma - 1, da)) / 86400000);
+}
+function _fechaLarga(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MESES_CORTOS[m - 1]} ${y}`;
+}
+
+function MulticalendarioView() {
+  const [adminKey, setAdminKey] = useAdminKey();
+  const [dias, setDias] = useState(60);
+  const [datos, setDatos] = useState(null);
+  const [calendarios, setCalendarios] = useState([]);
+  const [casas, setCasas] = useState([]);
+  const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
+  const [cargando, setCargando] = useState(false);
+  const [sincronizando, setSincronizando] = useState(false);
+  const [elegido, setElegido] = useState(null);
+  const [form, setForm] = useState({ property_id: "", origen: "Airbnb", url: "" });
+  const [agregando, setAgregando] = useState(false);
+
+  const cargar = async () => {
+    setError("");
+    setCargando(true);
+    try {
+      const [mc, lista, props] = await Promise.all([
+        adminFetch(`/admin/multicalendario?dias=${dias}`, adminKey),
+        adminFetch("/admin/calendarios", adminKey),
+        adminFetch("/admin/propiedades", adminKey),
+      ]);
+      setDatos(mc);
+      setCalendarios(lista.calendarios || []);
+      setCasas((props || []).map((c) => ({ id: c.id, nombre: c.nombre })));
+      setSincronizando(Boolean(lista.sincronizacion && lista.sincronizacion.corriendo));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setCargando(false);
+    }
+  };
+  useEffect(() => { if (adminKey) cargar(); }, [dias, adminKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const actualizarAhora = async () => {
+    setError(""); setAviso("");
+    try {
+      await adminFetch("/admin/calendarios/sincronizar", adminKey, { method: "POST" });
+    } catch (e) {
+      if (!String(e.message).startsWith("409")) { setError(e.message); return; }
+    }
+    setSincronizando(true);
+    for (let i = 0; i < 90; i++) {
+      await new Promise((r) => setTimeout(r, 2000));
+      try {
+        const e = await adminFetch("/admin/calendarios/estado", adminKey);
+        if (!e.corriendo) {
+          setAviso(e.con_error ? `Listo, pero ${e.con_error} calendario(s) no se pudieron leer.` : "Calendarios actualizados.");
+          break;
+        }
+      } catch { /* sin avance */ }
+    }
+    setSincronizando(false);
+    cargar();
+  };
+
+  const agregar = async () => {
+    setError(""); setAviso(""); setAgregando(true);
+    try {
+      const r = await adminFetch("/admin/calendarios", adminKey, { method: "POST", body: JSON.stringify(form) });
+      setAviso(r.lectura.ok ? `Calendario guardado: ${r.lectura.eventos} eventos leídos.` : `Se guardó, pero no se pudo leer: ${r.lectura.error}`);
+      setForm((f) => ({ ...f, url: "" }));
+      cargar();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setAgregando(false);
+    }
+  };
+
+  const borrar = async (c) => {
+    const nombre = (casas.find((x) => x.id === c.property_id) || {}).nombre || c.property_id;
+    if (!confirm(`¿Quitar este calendario de ${nombre}? Sus reservas dejan de verse acá. No cambia nada en Airbnb.`)) return;
+    try {
+      await adminFetch(`/admin/calendarios/${c.id}`, adminKey, { method: "DELETE" });
+      cargar();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  const hoy = _isoLocal(new Date());
+  const columnas = useMemo(() => {
+    if (!datos) return [];
+    const [y, m, d] = datos.desde.split("-").map(Number);
+    return Array.from({ length: datos.dias }, (_, i) => {
+      const f = new Date(y, m - 1, d + i);
+      return { iso: _isoLocal(f), dia: f.getDate(), mes: f.getMonth(), semana: f.getDay() };
+    });
+  }, [datos]);
+
+  const anchoTotal = columnas.length * ANCHO_DIA;
+  const posX = (iso) => _diasEntre(datos.desde, iso) * ANCHO_DIA + ANCHO_DIA / 2; // mediodía: entrada y salida encajan
+  const sinCalendario = casas.filter((c) => !calendarios.some((k) => k.property_id === c.id));
+
+  return (
+    <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
+      <div className="space-y-4 pb-10">
+        <div>
+          <h2 className="text-[28px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Calendar size={18} /> Multicalendario</h2>
+          <p className="text-sm text-slate-500">Reservas y bloqueos de todas las casas, leídos de sus calendarios iCal. Se actualiza solo cada 3 horas.</p>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex gap-1.5">
+            {[30, 60, 90].map((p) => (
+              <button key={p} onClick={() => setDias(p)} className={`px-3 py-1.5 rounded-full text-xs font-medium ${dias === p ? "bg-blue-900 text-white" : "bg-slate-100 text-slate-600"}`}>
+                {p} días
+              </button>
+            ))}
+          </div>
+          <button onClick={actualizarAhora} disabled={sincronizando || cargando} className="flex items-center gap-1.5 text-xs text-blue-900 font-medium disabled:opacity-50">
+            <RefreshCw size={13} className={sincronizando || cargando ? "animate-spin" : ""} /> {sincronizando ? "Leyendo calendarios…" : "Actualizar ahora"}
+          </button>
+        </div>
+
+        {error && <p className="text-sm text-red-600">{error}</p>}
+        {aviso && <p className="text-sm text-emerald-700">{aviso}</p>}
+
+        {datos && datos.casas.length > 0 && (
+          <div className="rounded-xl border border-slate-200 bg-white overflow-x-auto">
+            <div style={{ width: ANCHO_NOMBRE + anchoTotal }} className="relative">
+              <div className="flex sticky top-0 z-10 bg-white border-b border-slate-200">
+                <div style={{ width: ANCHO_NOMBRE }} className="shrink-0 sticky left-0 z-20 bg-white border-r border-slate-200" />
+                {columnas.map((c, i) => (
+                  <div key={c.iso} style={{ width: ANCHO_DIA }} className={`shrink-0 text-center text-[10px] leading-tight py-1 ${c.iso === hoy ? "bg-blue-900 text-white font-bold" : c.semana === 0 || c.semana === 6 ? "bg-slate-50 text-slate-500" : "text-slate-500"}`}>
+                    <div className="h-3 font-semibold">{i === 0 || c.dia === 1 ? MESES_CORTOS[c.mes] : ""}</div>
+                    <div>{c.dia}</div>
+                  </div>
+                ))}
+              </div>
+              {datos.casas.map((casa) => (
+                <div key={casa.property_id} className="flex border-b border-slate-100 last:border-0">
+                  <div style={{ width: ANCHO_NOMBRE }} className="shrink-0 sticky left-0 z-10 bg-white border-r border-slate-200 px-2 py-1.5 flex flex-col justify-center">
+                    <span className="text-xs font-semibold text-slate-800 leading-tight">{casa.nombre}</span>
+                    {casa.errores > 0 && <span className="text-[10px] text-amber-600">No se pudo leer {casa.errores > 1 ? `${casa.errores} calendarios` : "el calendario"}</span>}
+                  </div>
+                  <div style={{ width: anchoTotal }} className="relative h-11 shrink-0">
+                    {columnas.map((c, i) => (
+                      <div key={c.iso} style={{ left: i * ANCHO_DIA, width: ANCHO_DIA }} className={`absolute top-0 bottom-0 ${c.iso === hoy ? "bg-blue-50" : c.semana === 0 || c.semana === 6 ? "bg-slate-50" : ""}`} />
+                    ))}
+                    {casa.eventos.map((ev) => {
+                      const izq = Math.max(0, posX(ev.inicio));
+                      const der = Math.min(anchoTotal, posX(ev.fin));
+                      if (der <= izq) return null;
+                      const bloqueo = ev.tipo === "bloqueo";
+                      const id = `${casa.property_id}|${ev.uid}|${ev.inicio}`;
+                      return (
+                        <button
+                          key={id}
+                          onClick={() => setElegido({ ...ev, casa: casa.nombre, id })}
+                          title={`${casa.nombre}: ${_fechaLarga(ev.inicio)} → ${_fechaLarga(ev.fin)}`}
+                          style={{
+                            left: izq + 1, width: der - izq - 2,
+                            ...(bloqueo
+                              ? { backgroundImage: "repeating-linear-gradient(45deg,#cbd5e1 0 4px,#e2e8f0 4px 8px)", color: "#475569" }
+                              : { backgroundColor: COLORES_ORIGEN[ev.origen] || COLORES_ORIGEN.Otro, color: "#fff" }),
+                          }}
+                          className={`absolute top-1.5 bottom-1.5 rounded-md text-[10px] font-semibold px-1.5 overflow-hidden whitespace-nowrap text-left ${elegido && elegido.id === id ? "ring-2 ring-offset-1 ring-blue-900" : ""}`}
+                        >
+                          {bloqueo ? "Bloqueado" : `${_diasEntre(ev.inicio, ev.fin)} n${ev.cambio_mismo_dia ? " ⟲" : ""}`}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {datos && datos.casas.length === 0 && !cargando && (
+          <p className="text-sm text-slate-500 rounded-xl border border-dashed border-slate-300 p-4">Todavía no hay calendarios conectados. Agregá el primero abajo.</p>
+        )}
+        {!datos && !error && <p className="text-sm text-slate-400">Cargando…</p>}
+
+        {datos && datos.casas.length > 0 && (
+          <p className="text-[11px] text-slate-500 flex flex-wrap gap-x-3 gap-y-1">
+            {Object.entries(COLORES_ORIGEN).map(([o, c]) => <span key={o} className="flex items-center gap-1"><span style={{ backgroundColor: c }} className="inline-block w-2.5 h-2.5 rounded-sm" />{o}</span>)}
+            <span>▨ Bloqueado</span><span>⟲ Cambio de huésped el mismo día</span>
+          </p>
+        )}
+
+        {elegido && (
+          <div className="rounded-xl border border-slate-200 bg-white p-3 text-sm space-y-1">
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-semibold text-slate-800">{elegido.casa}</p>
+              <button onClick={() => setElegido(null)} className="text-slate-400"><X size={16} /></button>
+            </div>
+            <p className="text-slate-600">{elegido.tipo === "bloqueo" ? "Bloqueado" : `Reserva ${elegido.origen}`} · {_fechaLarga(elegido.inicio)} → {_fechaLarga(elegido.fin)} ({_diasEntre(elegido.inicio, elegido.fin)} noches)</p>
+            {elegido.cambio_mismo_dia && <p className="text-amber-700">Entra el mismo día que sale otro huésped.</p>}
+            {elegido.telefono_ult4 && <p className="text-slate-600">Teléfono del huésped termina en {elegido.telefono_ult4}</p>}
+            {elegido.reserva_url && (
+              <a href={elegido.reserva_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-blue-900 font-medium">
+                Abrir la reserva en {elegido.origen} <ExternalLink size={13} />
+              </a>
+            )}
+          </div>
+        )}
+
+        <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-3">
+          <p className="text-sm font-semibold text-slate-800">Calendarios conectados ({calendarios.length})</p>
+          {calendarios.map((c) => {
+            const nombre = (casas.find((x) => x.id === c.property_id) || {}).nombre || c.property_id;
+            return (
+              <div key={c.id} className="flex items-center justify-between gap-2 text-xs">
+                <div className="min-w-0">
+                  <p className="font-medium text-slate-800 truncate">{nombre} · {c.origen}</p>
+                  <p className="text-slate-400 truncate">{c.url_enmascarada} · {c.eventos} eventos{c.ultima_lectura ? ` · leído ${new Date(c.ultima_lectura).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short" })}` : " · sin leer"}</p>
+                  {c.ultimo_error && <p className="text-amber-600">Último error: {c.ultimo_error}</p>}
+                </div>
+                <button onClick={() => borrar(c)} className="w-8 h-8 shrink-0 rounded-lg flex items-center justify-center text-red-600 hover:bg-red-50"><Trash2 size={15} /></button>
+              </div>
+            );
+          })}
+
+          <div className="pt-3 border-t border-slate-100 space-y-2">
+            <p className="text-xs font-semibold text-slate-600">Agregar un calendario</p>
+            <select value={form.property_id} onChange={(e) => setForm({ ...form, property_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option value="">Elegí la casa…</option>
+              {casas.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+            </select>
+            <select value={form.origen} onChange={(e) => setForm({ ...form, origen: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+              {["Airbnb", "Booking", "VRBO", "Directa", "Otro"].map((o) => <option key={o}>{o}</option>)}
+            </select>
+            <input
+              type="password" autoComplete="off" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })}
+              placeholder="Enlace iCal (https://…ics)" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+            <p className="text-[11px] text-slate-400">El enlace es una llave de lectura del calendario: se guarda solo en el servidor y acá se muestra recortado.</p>
+            <button onClick={agregar} disabled={agregando || !form.property_id || !form.url.trim()} className="w-full rounded-lg bg-blue-900 text-white text-sm font-semibold py-2 disabled:opacity-40">
+              {agregando ? "Guardando y leyendo…" : "Guardar y leer"}
+            </button>
+          </div>
+
+          {sinCalendario.length > 0 && casas.length > 0 && (
+            <details className="text-xs text-slate-500">
+              <summary className="cursor-pointer">Casas sin calendario ({sinCalendario.length})</summary>
+              <p className="mt-1">{sinCalendario.map((c) => c.nombre).join(" · ")}</p>
+            </details>
+          )}
+        </div>
+      </div>
+    </AdminKeyGate>
   );
 }
 
@@ -6012,6 +6289,7 @@ export default function App() {
                     { id: "home", label: "Inicio", Icono: Home },
                     { id: "mapa", label: "Mapa", Icono: MapPin },
                     { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard },
+                    { id: "multicalendario", label: "Multicalendario", Icono: Calendar },
                     { id: "admin", label: "Admin", Icono: Settings },
                     { id: "correcciones", label: "Correcciones", Icono: Wand2 },
                     { id: "retroalimentacion", label: "Retroalimentación", Icono: ThumbsUp },
@@ -6071,6 +6349,8 @@ export default function App() {
             <MapaView onOpenProperty={goToProperty} />
           ) : selected === "dashboard" ? (
             <DashboardView />
+          ) : selected === "multicalendario" ? (
+            <MulticalendarioView />
           ) : selected === "admin" ? (
             <AdminView />
           ) : selected === "correcciones" ? (
@@ -6096,7 +6376,7 @@ export default function App() {
             { id: "props", label: "Propiedades", Icono: Building2, on: () => setHoja("props"), activo: hoja === "props" || (!!selectedProperty && !hoja) },
             { id: "mapa", label: "Mapa", Icono: MapPin, on: () => goToProperty("mapa"), activo: selected === "mapa" && !hoja },
             { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard, on: () => goToProperty("dashboard"), activo: selected === "dashboard" && !hoja },
-            { id: "mas", label: "Más", Icono: Ellipsis, on: () => setHoja("mas"), activo: hoja === "mas" || (["admin", "correcciones", "retroalimentacion", "revision"].includes(selected) && !hoja) },
+            { id: "mas", label: "Más", Icono: Ellipsis, on: () => setHoja("mas"), activo: hoja === "mas" || (["multicalendario", "admin", "correcciones", "retroalimentacion", "revision"].includes(selected) && !hoja) },
           ].map(({ id, label, Icono, on, activo }) => (
             <button key={id} type="button" onClick={on} aria-current={activo ? "page" : undefined} className={`flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium ${activo ? "text-blue-900" : "text-slate-500"}`}>
               <Icono size={24} strokeWidth={activo ? 2.2 : 1.8} />
@@ -6116,6 +6396,7 @@ export default function App() {
       <HojaInferior abierta={hoja === "mas"} onCerrar={() => setHoja(null)} titulo="Más">
         <ListaIOS
           filas={[
+            { id: "multicalendario", nombre: "Multicalendario", Icono: Calendar, activo: selected === "multicalendario", onClick: () => goToProperty("multicalendario") },
             { id: "admin", nombre: "Admin", Icono: Settings, activo: selected === "admin", onClick: () => goToProperty("admin") },
             { id: "correcciones", nombre: "Correcciones", Icono: Wand2, activo: selected === "correcciones", onClick: () => goToProperty("correcciones") },
             { id: "retroalimentacion", nombre: "Retroalimentación", Icono: ThumbsUp, activo: selected === "retroalimentacion", onClick: () => goToProperty("retroalimentacion") },
