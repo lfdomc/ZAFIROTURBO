@@ -5003,7 +5003,8 @@ function _fechaLarga(iso) {
 
 /* Resumen de entradas (check-in) de un día, para ver qué ingresos hay que atender y marcar los que ya se hicieron.
    Sale del multicalendario; solo se muestra si este navegador tiene la clave de administrador.
-   Urban y Qbo no se incluyen (así se avisa en la leyenda). Las marcas "hecho" quedan solo en este navegador. */
+   Urban y Qbo no se incluyen (así se avisa en la leyenda). Las marcas "hecho" se guardan en el servidor, así que se
+   comparten entre todos los navegadores (se refrescan solas cada 30 s). */
 const PROPIEDADES_FUERA_DEL_RESUMEN = ["urban-escalante", "qbo"];
 const DIAS_RESUMEN = 14;
 const DIAS_SEMANA_LARGO = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -5012,18 +5013,37 @@ function _sumarDias(iso, n) {
   const [y, m, d] = iso.split("-").map(Number);
   return _isoLocal(new Date(y, m - 1, d + n));
 }
-function _leerHechas() {
-  try { return JSON.parse(localStorage.getItem("zafiro_entradas_hechas") || "{}") || {}; } catch { return {}; }
-}
-
 function EntradasDelDia() {
   const [adminKey] = useAdminKey();
   const hoy = _isoLocal(new Date());
   const [offset, setOffset] = useState(0);
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState("");
-  const [hechas, setHechas] = useState(_leerHechas);
+  const [hechas, setHechas] = useState({});
+  const [errorMarcas, setErrorMarcas] = useState("");
+  const guardandoMarca = React.useRef(0); // mientras se guarda una marca no se pisa el estado con una lectura vieja
   const dia = _sumarDias(hoy, offset);
+
+  useEffect(() => {
+    if (!adminKey) return undefined;
+    let vivo = true;
+    const traer = async () => {
+      if (guardandoMarca.current > 0 || document.visibilityState === "hidden") return;
+      try {
+        const r = await adminFetch(`/admin/entradas-hechas?desde=${hoy}`, adminKey);
+        if (vivo && guardandoMarca.current === 0) {
+          setHechas(Object.fromEntries((r.hechas || []).map((k) => [k, true])));
+          setErrorMarcas("");
+        }
+      } catch (e) {
+        if (vivo) setErrorMarcas(e.message);
+      }
+    };
+    traer();
+    const t = setInterval(traer, 30000);
+    document.addEventListener("visibilitychange", traer);
+    return () => { vivo = false; clearInterval(t); document.removeEventListener("visibilitychange", traer); };
+  }, [adminKey, hoy]);
 
   useEffect(() => {
     if (!adminKey) return undefined;
@@ -5046,14 +5066,20 @@ function EntradasDelDia() {
   entradas.sort((a, b) => a.casa.nombre.localeCompare(b.casa.nombre, "es"));
   const claveHecha = (e) => `${dia}|${e.casa.property_id}|${e.casa.unit_id}|${e.ev.fin}`;
   const pendientes = entradas.filter((e) => !hechas[claveHecha(e)]).length;
-  const marcar = (e) => {
+  const marcar = async (e) => {
     const k = claveHecha(e);
-    const sig = { ...hechas };
-    if (sig[k]) delete sig[k]; else sig[k] = true;
-    // se limpian las marcas de días ya pasados para que la lista no crezca
-    for (const kk of Object.keys(sig)) if (kk.slice(0, 10) < hoy) delete sig[kk];
-    setHechas(sig);
-    try { localStorage.setItem("zafiro_entradas_hechas", JSON.stringify(sig)); } catch { /* sin almacenamiento */ }
+    const nueva = !hechas[k];
+    setHechas((h) => { const sig = { ...h }; if (nueva) sig[k] = true; else delete sig[k]; return sig; });
+    guardandoMarca.current += 1;
+    try {
+      await adminFetch("/admin/entradas-hechas", adminKey, { method: "POST", body: JSON.stringify({ clave: k, hecha: nueva }) });
+      setErrorMarcas("");
+    } catch (err) {
+      setHechas((h) => { const sig = { ...h }; if (nueva) delete sig[k]; else sig[k] = true; return sig; }); // se revierte
+      setErrorMarcas(err.message);
+    } finally {
+      guardandoMarca.current -= 1;
+    }
   };
   const [y, m, d] = dia.split("-").map(Number);
   const etiquetaDia = `${offset === 0 ? "Hoy" : offset === 1 ? "Mañana" : DIAS_SEMANA_LARGO[new Date(y, m - 1, d).getDay()]} · ${d} ${MESES_CORTOS[m - 1]}`;
@@ -5125,8 +5151,9 @@ function EntradasDelDia() {
             </ul>
           )}
           <p className="text-[11px] text-slate-400 mt-3 pt-2 border-t border-slate-100">
-            Los departamentos de Urban y Qbo no salen reflejados en este resumen. Las marcas de «hecho» se guardan solo en este navegador.
+            Los departamentos de Urban y Qbo no salen reflejados en este resumen. Las marcas de «hecho» se comparten entre todos los navegadores.
           </p>
+          {errorMarcas && <p className="text-xs text-amber-600 mt-1">No se pudo sincronizar la marca: {errorMarcas}</p>}
         </>
       )}
     </div>
