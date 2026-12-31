@@ -1638,6 +1638,7 @@ function AdminKeyGate({ adminKey, onSave, children }) {
 }
 
 function ListaConEdicion({ items, renderLabel, onEdit, onDelete, addLabel, onAdd }) {
+  // onDelete es opcional: sin él no se muestra el botón de borrar (así no se borra nada por error).
   return (
     <div className="space-y-2">
       {items.map((it) => (
@@ -1647,9 +1648,11 @@ function ListaConEdicion({ items, renderLabel, onEdit, onDelete, addLabel, onAdd
             <button onClick={() => onEdit(it)} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100">
               <Pencil size={15} />
             </button>
-            <button onClick={() => onDelete(it)} className="w-8 h-8 rounded-lg flex items-center justify-center text-red-600 hover:bg-red-50">
-              <Trash2 size={15} />
-            </button>
+            {onDelete && (
+              <button onClick={() => onDelete(it)} className="w-8 h-8 rounded-lg flex items-center justify-center text-red-600 hover:bg-red-50">
+                <Trash2 size={15} />
+              </button>
+            )}
           </div>
         </div>
       ))}
@@ -5083,17 +5086,6 @@ function MulticalendarioView() {
     }
   };
 
-  const borrar = async (c) => {
-    const nombre = nombreCalendario(c);
-    if (!confirm(`¿Quitar este calendario de ${nombre}? Sus reservas dejan de verse acá. No cambia nada en Airbnb.`)) return;
-    try {
-      await adminFetch(`/admin/calendarios/${c.id}`, adminKey, { method: "DELETE" });
-      cargar();
-    } catch (e) {
-      setError(e.message);
-    }
-  };
-
   const hoy = _isoLocal(new Date());
   const columnas = useMemo(() => {
     if (!datos) return [];
@@ -5240,7 +5232,6 @@ function MulticalendarioView() {
                   <p className="text-slate-400 truncate">{c.url_enmascarada} · {c.eventos} eventos{c.ultima_lectura ? ` · leído ${new Date(c.ultima_lectura).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short" })}` : " · sin leer"}</p>
                   {c.ultimo_error && <p className="text-amber-600">Último error: {c.ultimo_error}</p>}
                 </div>
-                <button onClick={() => borrar(c)} className="w-8 h-8 shrink-0 rounded-lg flex items-center justify-center text-red-600 hover:bg-red-50"><Trash2 size={15} /></button>
               </div>
             );
           })}
@@ -5822,18 +5813,6 @@ function AdminView() {
     }
   };
 
-  const eliminarPropiedad = async (resumen) => {
-    if (!confirm(`¿Eliminar "${resumen.nombre}"? Esto la quita del sitio y del bot.`)) return;
-    setError("");
-    try {
-      await adminFetch(`/admin/propiedades/${resumen.id}`, adminKey, { method: "DELETE" });
-      setAviso("Propiedad eliminada. El sitio se va a actualizar solo en unos minutos.");
-      cargarListas();
-    } catch (e) {
-      setError(e.message);
-    }
-  };
-
   const guardarPropiedad = async (datos) => {
     setGuardando(true);
     setError("");
@@ -5899,7 +5878,6 @@ function AdminView() {
                   </div>
                 )}
                 onEdit={abrirEdicion}
-                onDelete={eliminarPropiedad}
                 addLabel="Agregar propiedad"
                 onAdd={() => { setPropiedadEditando(null); setVista("nueva-intro"); }}
               />
