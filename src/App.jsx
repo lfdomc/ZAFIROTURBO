@@ -5151,7 +5151,7 @@ function MulticalendarioView() {
               : zpm.ultimo_error
                 ? `Lector de Zafiro PM: ${zpm.ultimo_error}${zpm.ultimo_ok ? ` (última lectura buena: ${new Date(zpm.ultimo_ok).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short" })})` : ""}`
                 : zpm.ultimo_ok
-                  ? `Zafiro PM se lee solo cada ${zpm.intervalo_horas} h. Última lectura: ${new Date(zpm.ultimo_ok).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short" })}.`
+                  ? `Zafiro PM se lee solo a las ${(zpm.horarios || []).map((h) => h.replace(/^0/, "")).join(", ")} (hora de Costa Rica). Última lectura: ${new Date(zpm.ultimo_ok).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short" })}.`
                   : "Lector de Zafiro PM activo: todavía no hizo su primera lectura."}
           </p>
         )}
