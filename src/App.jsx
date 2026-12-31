@@ -5258,7 +5258,7 @@ function MulticalendarioView() {
     const u = UNIDADES_CALENDARIO.find((x) => x.property_id === c.property_id && (!x.multiple || x.unit_id === c.unit_id));
     return u ? u.nombre : c.property_id;
   };
-  const sinCalendario = UNIDADES_CALENDARIO.filter((u) => !calendarios.some((k) => k.property_id === u.property_id && (!u.multiple || k.unit_id === u.unit_id)));
+  const sinCalendario = UNIDADES_CALENDARIO.filter((u) => u.property_id !== "farmstay" /* Heavenly Highlands: no se administra */ && !calendarios.some((k) => k.property_id === u.property_id && (!u.multiple || k.unit_id === u.unit_id)));
 
   return (
     <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
