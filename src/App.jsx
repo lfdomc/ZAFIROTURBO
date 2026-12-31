@@ -5015,6 +5015,24 @@ function MulticalendarioView() {
   const [agregando, setAgregando] = useState(false);
   const [subiendo, setSubiendo] = useState(false);
   const [zpm, setZpm] = useState(null); // estado del lector automático del portal de Zafiro PM
+  const [leyendoZpm, setLeyendoZpm] = useState(false);
+
+  const leerZafiroAhora = async () => {
+    setError(""); setAviso(""); setLeyendoZpm(true);
+    try {
+      const z = await adminFetch("/admin/zafiro-pm/leer", adminKey, { method: "POST" });
+      if (z.ultimo_error) setError(`Portal de Zafiro PM: ${z.ultimo_error}`);
+      else {
+        const sin = Object.entries(z.sin_equivalencia || {}).map(([k, v]) => `${k} (${v})`).join(", ");
+        setAviso(`Portal de Zafiro PM leído: ${z.reservas_guardadas} reservas guardadas.${sin ? ` Sin casa equivalente en el panel: ${sin}.` : ""}`);
+      }
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLeyendoZpm(false);
+      cargar();
+    }
+  };
 
   const subirFoto = async (archivo) => {
     if (!archivo) return;
@@ -5136,6 +5154,11 @@ function MulticalendarioView() {
               <Plus size={13} /> {subiendo ? "Cargando…" : "Cargar foto de Zafiro PM"}
               <input type="file" accept=".json,application/json" className="hidden" onChange={(e) => { subirFoto(e.target.files[0]); e.target.value = ""; }} />
             </label>
+            {zpm && zpm.configurado && (
+              <button onClick={leerZafiroAhora} disabled={leyendoZpm || sincronizando} className="flex items-center gap-1.5 text-xs text-blue-900 font-medium disabled:opacity-50">
+                <RefreshCw size={13} className={leyendoZpm ? "animate-spin" : ""} /> {leyendoZpm ? "Leyendo portal…" : "Leer portal Zafiro PM"}
+              </button>
+            )}
             <button onClick={actualizarAhora} disabled={sincronizando || cargando} className="flex items-center gap-1.5 text-xs text-blue-900 font-medium disabled:opacity-50">
               <RefreshCw size={13} className={sincronizando || cargando ? "animate-spin" : ""} /> {sincronizando ? "Leyendo calendarios…" : "Actualizar ahora"}
             </button>
