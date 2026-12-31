@@ -5004,7 +5004,7 @@ function _fechaLarga(iso) {
 /* Resumen de entradas (check-in) de un día, para ver qué ingresos hay que atender y marcar los que ya se hicieron.
    Sale del multicalendario; solo se muestra si este navegador tiene la clave de administrador.
    Urban y Qbo no se incluyen (así se avisa en la leyenda). Las marcas "hecho" se guardan en el servidor, así que se
-   comparten entre todos los navegadores (se refrescan solas cada 30 s). */
+   comparten entre todos los navegadores (se refrescan solas cada 10 s y al volver a la pestaña). */
 const PROPIEDADES_FUERA_DEL_RESUMEN = ["urban-escalante", "qbo"];
 const DIAS_RESUMEN = 14;
 const DIAS_SEMANA_LARGO = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -5040,9 +5040,10 @@ function EntradasDelDia() {
       }
     };
     traer();
-    const t = setInterval(traer, 30000);
+    const t = setInterval(traer, 10000);
     document.addEventListener("visibilitychange", traer);
-    return () => { vivo = false; clearInterval(t); document.removeEventListener("visibilitychange", traer); };
+    window.addEventListener("focus", traer);
+    return () => { vivo = false; clearInterval(t); document.removeEventListener("visibilitychange", traer); window.removeEventListener("focus", traer); };
   }, [adminKey, hoy]);
 
   useEffect(() => {
