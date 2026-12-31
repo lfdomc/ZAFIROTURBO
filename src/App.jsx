@@ -1456,6 +1456,8 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
         <p className="text-xs sm:text-sm text-slate-500">Información general y acceso rápido a cada propiedad</p>
       </div>
 
+      <EntradasDelDia />
+
       <MapaView compacto onOpenProperty={onOpenProperty} />
 
       <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
@@ -4997,6 +4999,131 @@ function _diasEntre(aIso, bIso) {
 function _fechaLarga(iso) {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${MESES_CORTOS[m - 1]} ${y}`;
+}
+
+/* Resumen de entradas (check-in) de un día, para ver qué ingresos hay que atender y marcar los que ya se hicieron.
+   Sale del multicalendario; solo se muestra si este navegador tiene la clave de administrador.
+   Urban y Qbo no se incluyen (así se avisa en la leyenda). Las marcas "hecho" quedan solo en este navegador. */
+const PROPIEDADES_FUERA_DEL_RESUMEN = ["urban-escalante", "qbo"];
+const DIAS_RESUMEN = 14;
+const DIAS_SEMANA_LARGO = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+
+function _sumarDias(iso, n) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return _isoLocal(new Date(y, m - 1, d + n));
+}
+function _leerHechas() {
+  try { return JSON.parse(localStorage.getItem("zafiro_entradas_hechas") || "{}") || {}; } catch { return {}; }
+}
+
+function EntradasDelDia() {
+  const [adminKey] = useAdminKey();
+  const hoy = _isoLocal(new Date());
+  const [offset, setOffset] = useState(0);
+  const [datos, setDatos] = useState(null);
+  const [error, setError] = useState("");
+  const [hechas, setHechas] = useState(_leerHechas);
+  const dia = _sumarDias(hoy, offset);
+
+  useEffect(() => {
+    if (!adminKey) return undefined;
+    let vivo = true;
+    adminFetch(`/admin/multicalendario?desde=${hoy}&dias=${DIAS_RESUMEN}`, adminKey)
+      .then((d) => { if (vivo) { setDatos(d); setError(""); } })
+      .catch((e) => { if (vivo) setError(e.message); });
+    return () => { vivo = false; };
+  }, [adminKey, hoy]);
+
+  if (!adminKey) return null;
+
+  const entradas = [];
+  for (const casa of (datos && datos.casas) || []) {
+    if (PROPIEDADES_FUERA_DEL_RESUMEN.includes(casa.property_id)) continue;
+    for (const ev of casa.eventos || []) {
+      if (ev.tipo === "reserva" && ev.inicio === dia) entradas.push({ casa, ev });
+    }
+  }
+  entradas.sort((a, b) => a.casa.nombre.localeCompare(b.casa.nombre, "es"));
+  const claveHecha = (e) => `${dia}|${e.casa.property_id}|${e.casa.unit_id}|${e.ev.fin}`;
+  const pendientes = entradas.filter((e) => !hechas[claveHecha(e)]).length;
+  const marcar = (e) => {
+    const k = claveHecha(e);
+    const sig = { ...hechas };
+    if (sig[k]) delete sig[k]; else sig[k] = true;
+    // se limpian las marcas de días ya pasados para que la lista no crezca
+    for (const kk of Object.keys(sig)) if (kk.slice(0, 10) < hoy) delete sig[kk];
+    setHechas(sig);
+    try { localStorage.setItem("zafiro_entradas_hechas", JSON.stringify(sig)); } catch { /* sin almacenamiento */ }
+  };
+  const [y, m, d] = dia.split("-").map(Number);
+  const etiquetaDia = `${offset === 0 ? "Hoy" : offset === 1 ? "Mañana" : DIAS_SEMANA_LARGO[new Date(y, m - 1, d).getDay()]} · ${d} ${MESES_CORTOS[m - 1]}`;
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Entradas del día</p>
+          <p className="text-base font-bold text-slate-900 capitalize">{etiquetaDia}</p>
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
+          <button type="button" aria-label="Día anterior" disabled={offset === 0} onClick={() => setOffset(offset - 1)} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 bg-slate-100 disabled:opacity-30">
+            <ChevronLeft size={16} />
+          </button>
+          <button type="button" aria-label="Día siguiente" disabled={offset >= DIAS_RESUMEN - 1} onClick={() => setOffset(offset + 1)} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 bg-slate-100 disabled:opacity-30">
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      </div>
+
+      {error && <p className="text-xs text-amber-600 mt-2">No se pudo cargar el resumen: {error}</p>}
+      {!error && !datos && <p className="text-xs text-slate-400 mt-2">Cargando…</p>}
+      {datos && (
+        <>
+          <p className={`text-sm mt-2 font-medium ${entradas.length === 0 ? "text-slate-500" : pendientes === 0 ? "text-emerald-700" : "text-slate-800"}`}>
+            {entradas.length === 0
+              ? "Sin entradas este día."
+              : pendientes === 0
+                ? `Listo: ${entradas.length === 1 ? "la entrada" : `las ${entradas.length} entradas`} están atendidas.`
+                : `${pendientes} pendiente${pendientes === 1 ? "" : "s"} de ${entradas.length} entrada${entradas.length === 1 ? "" : "s"}.`}
+          </p>
+          {entradas.length > 0 && (
+            <ul className="mt-2 divide-y divide-slate-100">
+              {entradas.map((e) => {
+                const hecha = Boolean(hechas[claveHecha(e)]);
+                const noches = _diasEntre(e.ev.inicio, e.ev.fin);
+                const dueno = e.ev.origen === "Dueño";
+                const quien = e.ev.huesped || (dueno ? "Estadía del dueño" : "Reserva sin nombre");
+                const detalle = [
+                  dueno ? null : e.ev.origen,
+                  `${noches} noche${noches === 1 ? "" : "s"} (sale ${e.ev.fin.slice(8)} ${MESES_CORTOS[Number(e.ev.fin.slice(5, 7)) - 1]})`,
+                  e.ev.telefono_ult4 ? `tel. …${e.ev.telefono_ult4}` : null,
+                ].filter(Boolean).join(" · ");
+                return (
+                  <li key={claveHecha(e)} className="py-2">
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input type="checkbox" checked={hecha} onChange={() => marcar(e)} className="mt-1 h-4 w-4 shrink-0 accent-blue-900" />
+                      <span className={`min-w-0 flex-1 ${hecha ? "opacity-50" : ""}`}>
+                        <span className={`block text-sm font-semibold text-slate-800 ${hecha ? "line-through" : ""}`}>{e.casa.nombre}</span>
+                        <span className="block text-sm text-slate-700">{quien}</span>
+                        <span className="block text-xs text-slate-500">{detalle}</span>
+                        {e.ev.cambio_mismo_dia && <span className="block text-xs font-medium text-amber-600">Mismo día sale otro huésped: coordinar la limpieza.</span>}
+                      </span>
+                      {e.ev.reserva_url && (
+                        <a href={e.ev.reserva_url} target="_blank" rel="noreferrer" onClick={(ev) => ev.stopPropagation()} className="text-xs text-blue-900 font-medium underline shrink-0">Ver ↗</a>
+                      )}
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <p className="text-[11px] text-slate-400 mt-3 pt-2 border-t border-slate-100">
+            Los departamentos de Urban y Qbo no salen reflejados en este resumen. Las marcas de «hecho» se guardan solo en este navegador.
+          </p>
+        </>
+      )}
+    </div>
+  );
 }
 
 function MulticalendarioView() {
