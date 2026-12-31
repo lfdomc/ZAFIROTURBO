@@ -6486,8 +6486,8 @@ export default function App() {
                   {[
                     { id: "home", label: "Inicio", Icono: Home },
                     { id: "mapa", label: "Mapa", Icono: MapPin },
-                    { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard },
                     { id: "multicalendario", label: "Multicalendario", Icono: Calendar },
+                    { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard },
                     { id: "admin", label: "Admin", Icono: Settings },
                     { id: "correcciones", label: "Correcciones", Icono: Wand2 },
                     { id: "retroalimentacion", label: "Retroalimentación", Icono: ThumbsUp },
@@ -6573,8 +6573,8 @@ export default function App() {
             { id: "home", label: "Inicio", Icono: Home, on: () => goToProperty("home"), activo: selected === "home" && !hoja },
             { id: "props", label: "Propiedades", Icono: Building2, on: () => setHoja("props"), activo: hoja === "props" || (!!selectedProperty && !hoja) },
             { id: "mapa", label: "Mapa", Icono: MapPin, on: () => goToProperty("mapa"), activo: selected === "mapa" && !hoja },
-            { id: "dashboard", label: "Dashboard", Icono: LayoutDashboard, on: () => goToProperty("dashboard"), activo: selected === "dashboard" && !hoja },
-            { id: "mas", label: "Más", Icono: Ellipsis, on: () => setHoja("mas"), activo: hoja === "mas" || (["multicalendario", "admin", "correcciones", "retroalimentacion", "revision"].includes(selected) && !hoja) },
+            { id: "multicalendario", label: "Calendario", Icono: Calendar, on: () => goToProperty("multicalendario"), activo: selected === "multicalendario" && !hoja },
+            { id: "mas", label: "Más", Icono: Ellipsis, on: () => setHoja("mas"), activo: hoja === "mas" || (["dashboard", "admin", "correcciones", "retroalimentacion", "revision"].includes(selected) && !hoja) },
           ].map(({ id, label, Icono, on, activo }) => (
             <button key={id} type="button" onClick={on} aria-current={activo ? "page" : undefined} className={`flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-medium ${activo ? "text-blue-900" : "text-slate-500"}`}>
               <Icono size={24} strokeWidth={activo ? 2.2 : 1.8} />
@@ -6594,7 +6594,7 @@ export default function App() {
       <HojaInferior abierta={hoja === "mas"} onCerrar={() => setHoja(null)} titulo="Más">
         <ListaIOS
           filas={[
-            { id: "multicalendario", nombre: "Multicalendario", Icono: Calendar, activo: selected === "multicalendario", onClick: () => goToProperty("multicalendario") },
+            { id: "dashboard", nombre: "Dashboard", Icono: LayoutDashboard, activo: selected === "dashboard", onClick: () => goToProperty("dashboard") },
             { id: "admin", nombre: "Admin", Icono: Settings, activo: selected === "admin", onClick: () => goToProperty("admin") },
             { id: "correcciones", nombre: "Correcciones", Icono: Wand2, activo: selected === "correcciones", onClick: () => goToProperty("correcciones") },
             { id: "retroalimentacion", nombre: "Retroalimentación", Icono: ThumbsUp, activo: selected === "retroalimentacion", onClick: () => goToProperty("retroalimentacion") },
