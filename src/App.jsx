@@ -5106,7 +5106,14 @@ function EntradasDelDia() {
                         <span className={`block text-sm font-semibold text-slate-800 ${hecha ? "line-through" : ""}`}>{e.casa.nombre}</span>
                         <span className="block text-sm text-slate-700">{quien}</span>
                         <span className="block text-xs text-slate-500">{detalle}</span>
-                        {e.ev.cambio_mismo_dia && <span className="block text-xs font-medium text-amber-600">Mismo día sale otro huésped: coordinar la limpieza.</span>}
+                        {e.ev.cambio_mismo_dia && (() => {
+                          const sale = (e.casa.eventos || []).find((x) => x.tipo === "reserva" && x.fin === e.ev.inicio);
+                          return (
+                            <span className="block text-xs font-medium text-amber-600">
+                              Mismo día sale {sale && sale.huesped ? `${sale.huesped}` : "otro huésped"}: no se aceptan check-in anticipados ni se da check-out tardío.
+                            </span>
+                          );
+                        })()}
                       </span>
                       {e.ev.reserva_url && (
                         <a href={e.ev.reserva_url} target="_blank" rel="noreferrer" onClick={(ev) => ev.stopPropagation()} className="text-xs text-blue-900 font-medium underline shrink-0">Ver ↗</a>
