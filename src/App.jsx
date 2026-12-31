@@ -5014,6 +5014,7 @@ function MulticalendarioView() {
   const unidadesForm = propiedadForm && (propiedadForm.units || []).length > 1 ? propiedadForm.units : [];
   const [agregando, setAgregando] = useState(false);
   const [subiendo, setSubiendo] = useState(false);
+  const [zpm, setZpm] = useState(null); // estado del lector automático del portal de Zafiro PM
 
   const subirFoto = async (archivo) => {
     if (!archivo) return;
@@ -5042,6 +5043,7 @@ function MulticalendarioView() {
       setDatos(mc);
       setCalendarios(lista.calendarios || []);
       setSincronizando(Boolean(lista.sincronizacion && lista.sincronizacion.corriendo));
+      try { setZpm(await adminFetch("/admin/zafiro-pm/estado", adminKey)); } catch { setZpm(null); }
     } catch (e) {
       setError(e.message);
     } finally {
@@ -5067,6 +5069,15 @@ function MulticalendarioView() {
           break;
         }
       } catch { /* sin avance */ }
+    }
+    if (zpm && zpm.configurado) {
+      try {
+        const z = await adminFetch("/admin/zafiro-pm/leer", adminKey, { method: "POST" });
+        if (z.ultimo_error) setError(`Portal de Zafiro PM: ${z.ultimo_error}`);
+        else setAviso((a) => `${a ? `${a} ` : ""}Portal de Zafiro PM leído: ${z.reservas_guardadas} reservas.`);
+      } catch (e) {
+        if (!String(e.message).startsWith("409")) setError(e.message);
+      }
     }
     setSincronizando(false);
     cargar();
@@ -5133,6 +5144,17 @@ function MulticalendarioView() {
 
         {error && <p className="text-sm text-red-600">{error}</p>}
         {aviso && <p className="text-sm text-emerald-700">{aviso}</p>}
+        {zpm && (
+          <p className={`text-xs ${zpm.configurado && zpm.ultimo_error ? "text-amber-600" : "text-slate-500"}`}>
+            {!zpm.configurado
+              ? "Lector automático de Zafiro PM apagado: faltan las variables ZAFIRO_PM_USUARIO y ZAFIRO_PM_CLAVE en Railway. Mientras tanto podés cargar la foto a mano."
+              : zpm.ultimo_error
+                ? `Lector de Zafiro PM: ${zpm.ultimo_error}${zpm.ultimo_ok ? ` (última lectura buena: ${new Date(zpm.ultimo_ok).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short" })})` : ""}`
+                : zpm.ultimo_ok
+                  ? `Zafiro PM se lee solo cada ${zpm.intervalo_horas} h. Última lectura: ${new Date(zpm.ultimo_ok).toLocaleString("es-CR", { dateStyle: "short", timeStyle: "short" })}.`
+                  : "Lector de Zafiro PM activo: todavía no hizo su primera lectura."}
+          </p>
+        )}
 
         {datos && datos.casas.length > 0 && (
           <div className="rounded-xl border border-slate-200 bg-white overflow-x-auto">
