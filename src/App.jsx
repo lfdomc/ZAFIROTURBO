@@ -4974,6 +4974,15 @@ const COLORES_ORIGEN = {
 };
 const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
+// Unidades que se pueden conectar a un calendario. Propiedades con varias unidades (Praia, Oasis...)
+// tienen un calendario por unidad; las de una sola unidad, uno por propiedad.
+const UNIDADES_CALENDARIO = DATA.properties.flatMap((p) => {
+  const us = p.units || [];
+  return us.length > 1
+    ? us.map((u) => ({ property_id: p.id, unit_id: u.id, nombre: (u.name || u.id).trim(), multiple: true }))
+    : [{ property_id: p.id, unit_id: us.length === 1 ? us[0].id : "", nombre: p.name, multiple: false }];
+});
+
 function _isoLocal(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
@@ -4992,27 +5001,26 @@ function MulticalendarioView() {
   const [dias, setDias] = useState(60);
   const [datos, setDatos] = useState(null);
   const [calendarios, setCalendarios] = useState([]);
-  const [casas, setCasas] = useState([]);
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
   const [cargando, setCargando] = useState(false);
   const [sincronizando, setSincronizando] = useState(false);
   const [elegido, setElegido] = useState(null);
-  const [form, setForm] = useState({ property_id: "", origen: "Airbnb", url: "" });
+  const [form, setForm] = useState({ property_id: "", unit_id: "", origen: "Airbnb", url: "" });
+  const propiedadForm = DATA.properties.find((p) => p.id === form.property_id);
+  const unidadesForm = propiedadForm && (propiedadForm.units || []).length > 1 ? propiedadForm.units : [];
   const [agregando, setAgregando] = useState(false);
 
   const cargar = async () => {
     setError("");
     setCargando(true);
     try {
-      const [mc, lista, props] = await Promise.all([
+      const [mc, lista] = await Promise.all([
         adminFetch(`/admin/multicalendario?dias=${dias}`, adminKey),
         adminFetch("/admin/calendarios", adminKey),
-        adminFetch("/admin/propiedades", adminKey),
       ]);
       setDatos(mc);
       setCalendarios(lista.calendarios || []);
-      setCasas((props || []).map((c) => ({ id: c.id, nombre: c.nombre })));
       setSincronizando(Boolean(lista.sincronizacion && lista.sincronizacion.corriendo));
     } catch (e) {
       setError(e.message);
@@ -5049,7 +5057,7 @@ function MulticalendarioView() {
     try {
       const r = await adminFetch("/admin/calendarios", adminKey, { method: "POST", body: JSON.stringify(form) });
       setAviso(r.lectura.ok ? `Calendario guardado: ${r.lectura.eventos} eventos leídos.` : `Se guardó, pero no se pudo leer: ${r.lectura.error}`);
-      setForm((f) => ({ ...f, url: "" }));
+      setForm((f) => ({ ...f, url: "", unit_id: "" }));
       cargar();
     } catch (e) {
       setError(e.message);
@@ -5059,7 +5067,7 @@ function MulticalendarioView() {
   };
 
   const borrar = async (c) => {
-    const nombre = (casas.find((x) => x.id === c.property_id) || {}).nombre || c.property_id;
+    const nombre = nombreCalendario(c);
     if (!confirm(`¿Quitar este calendario de ${nombre}? Sus reservas dejan de verse acá. No cambia nada en Airbnb.`)) return;
     try {
       await adminFetch(`/admin/calendarios/${c.id}`, adminKey, { method: "DELETE" });
@@ -5081,7 +5089,11 @@ function MulticalendarioView() {
 
   const anchoTotal = columnas.length * ANCHO_DIA;
   const posX = (iso) => _diasEntre(datos.desde, iso) * ANCHO_DIA + ANCHO_DIA / 2; // mediodía: entrada y salida encajan
-  const sinCalendario = casas.filter((c) => !calendarios.some((k) => k.property_id === c.id));
+  const nombreCalendario = (c) => {
+    const u = UNIDADES_CALENDARIO.find((x) => x.property_id === c.property_id && (!x.multiple || x.unit_id === c.unit_id));
+    return u ? u.nombre : c.property_id;
+  };
+  const sinCalendario = UNIDADES_CALENDARIO.filter((u) => !calendarios.some((k) => k.property_id === u.property_id && (!u.multiple || k.unit_id === u.unit_id)));
 
   return (
     <AdminKeyGate adminKey={adminKey} onSave={setAdminKey}>
@@ -5120,7 +5132,7 @@ function MulticalendarioView() {
                 ))}
               </div>
               {datos.casas.map((casa) => (
-                <div key={casa.property_id} className="flex border-b border-slate-100 last:border-0">
+                <div key={`${casa.property_id}|${casa.unit_id}`} className="flex border-b border-slate-100 last:border-0">
                   <div style={{ width: ANCHO_NOMBRE }} className="shrink-0 sticky left-0 z-10 bg-white border-r border-slate-200 px-2 py-1.5 flex flex-col justify-center">
                     <span className="text-xs font-semibold text-slate-800 leading-tight">{casa.nombre}</span>
                     {casa.errores > 0 && <span className="text-[10px] text-amber-600">No se pudo leer {casa.errores > 1 ? `${casa.errores} calendarios` : "el calendario"}</span>}
@@ -5134,7 +5146,7 @@ function MulticalendarioView() {
                       const der = Math.min(anchoTotal, posX(ev.fin));
                       if (der <= izq) return null;
                       const bloqueo = ev.tipo === "bloqueo";
-                      const id = `${casa.property_id}|${ev.uid}|${ev.inicio}`;
+                      const id = `${casa.property_id}|${casa.unit_id}|${ev.uid}|${ev.inicio}`;
                       return (
                         <button
                           key={id}
@@ -5190,7 +5202,7 @@ function MulticalendarioView() {
         <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-3">
           <p className="text-sm font-semibold text-slate-800">Calendarios conectados ({calendarios.length})</p>
           {calendarios.map((c) => {
-            const nombre = (casas.find((x) => x.id === c.property_id) || {}).nombre || c.property_id;
+            const nombre = nombreCalendario(c);
             return (
               <div key={c.id} className="flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
@@ -5205,10 +5217,16 @@ function MulticalendarioView() {
 
           <div className="pt-3 border-t border-slate-100 space-y-2">
             <p className="text-xs font-semibold text-slate-600">Agregar un calendario</p>
-            <select value={form.property_id} onChange={(e) => setForm({ ...form, property_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+            <select value={form.property_id} onChange={(e) => setForm({ ...form, property_id: e.target.value, unit_id: "" })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               <option value="">Elegí la casa…</option>
-              {casas.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+              {[...DATA.properties].sort((a, b) => a.name.localeCompare(b.name, "es")).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
+            {unidadesForm.length > 0 && (
+              <select value={form.unit_id} onChange={(e) => setForm({ ...form, unit_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="">Elegí la unidad…</option>
+                {unidadesForm.map((u) => <option key={u.id} value={u.id}>{(u.name || u.id).trim()}</option>)}
+              </select>
+            )}
             <select value={form.origen} onChange={(e) => setForm({ ...form, origen: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               {["Airbnb", "Booking", "VRBO", "Directa", "Otro"].map((o) => <option key={o}>{o}</option>)}
             </select>
@@ -5217,15 +5235,15 @@ function MulticalendarioView() {
               placeholder="Enlace iCal (https://…ics)" className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <p className="text-[11px] text-slate-400">El enlace es una llave de lectura del calendario: se guarda solo en el servidor y acá se muestra recortado.</p>
-            <button onClick={agregar} disabled={agregando || !form.property_id || !form.url.trim()} className="w-full rounded-lg bg-blue-900 text-white text-sm font-semibold py-2 disabled:opacity-40">
+            <button onClick={agregar} disabled={agregando || !form.property_id || !form.url.trim() || (unidadesForm.length > 0 && !form.unit_id)} className="w-full rounded-lg bg-blue-900 text-white text-sm font-semibold py-2 disabled:opacity-40">
               {agregando ? "Guardando y leyendo…" : "Guardar y leer"}
             </button>
           </div>
 
-          {sinCalendario.length > 0 && casas.length > 0 && (
+          {sinCalendario.length > 0 && (
             <details className="text-xs text-slate-500">
               <summary className="cursor-pointer">Casas sin calendario ({sinCalendario.length})</summary>
-              <p className="mt-1">{sinCalendario.map((c) => c.nombre).join(" · ")}</p>
+              <p className="mt-1">{sinCalendario.map((u) => u.nombre).join(" · ")}</p>
             </details>
           )}
         </div>
