@@ -4970,7 +4970,7 @@ function RevisionRetroalimentacion({ adminKey, dias, onCambio }) {
 const ANCHO_DIA = 30;
 const ANCHO_NOMBRE = 128;
 const COLORES_ORIGEN = {
-  Airbnb: "#e11d48", Booking: "#1d4ed8", VRBO: "#4338ca", Directa: "#059669", Otro: "#475569",
+  Airbnb: "#e11d48", Booking: "#1d4ed8", VRBO: "#4338ca", Directa: "#059669", "Dueño": "#d97706", Otro: "#475569",
 };
 const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
@@ -5010,6 +5010,23 @@ function MulticalendarioView() {
   const propiedadForm = DATA.properties.find((p) => p.id === form.property_id);
   const unidadesForm = propiedadForm && (propiedadForm.units || []).length > 1 ? propiedadForm.units : [];
   const [agregando, setAgregando] = useState(false);
+  const [subiendo, setSubiendo] = useState(false);
+
+  const subirFoto = async (archivo) => {
+    if (!archivo) return;
+    setError(""); setAviso(""); setSubiendo(true);
+    try {
+      const cuerpo = JSON.parse(await archivo.text());
+      const r = await adminFetch("/admin/multicalendario/foto", adminKey, { method: "POST", body: JSON.stringify(cuerpo) });
+      const sin = Object.entries(r.sin_equivalencia || {}).map(([k, v]) => `${k} (${v})`).join(", ");
+      setAviso(`Foto cargada: ${r.guardadas} reservas.${sin ? ` Sin casa equivalente en el panel: ${sin}.` : ""}`);
+      cargar();
+    } catch (e) {
+      setError(e instanceof SyntaxError ? "El archivo no es un JSON válido." : e.message);
+    } finally {
+      setSubiendo(false);
+    }
+  };
 
   const cargar = async () => {
     setError("");
@@ -5100,7 +5117,7 @@ function MulticalendarioView() {
       <div className="space-y-4 pb-10">
         <div>
           <h2 className="text-[28px] leading-[1.1] lg:text-xl lg:leading-normal font-bold text-slate-900 flex items-center gap-2"><Calendar size={18} /> Multicalendario</h2>
-          <p className="text-sm text-slate-500">Reservas y bloqueos de todas las casas, leídos de sus calendarios iCal. Se actualiza solo cada 3 horas.</p>
+          <p className="text-sm text-slate-500">Reservas y bloqueos de todas las casas. Las que tienen calendario iCal se actualizan solas cada 3 horas; las demás salen de la última foto de Zafiro PM.</p>
         </div>
 
         <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -5111,9 +5128,15 @@ function MulticalendarioView() {
               </button>
             ))}
           </div>
-          <button onClick={actualizarAhora} disabled={sincronizando || cargando} className="flex items-center gap-1.5 text-xs text-blue-900 font-medium disabled:opacity-50">
-            <RefreshCw size={13} className={sincronizando || cargando ? "animate-spin" : ""} /> {sincronizando ? "Leyendo calendarios…" : "Actualizar ahora"}
-          </button>
+          <div className="flex items-center gap-4">
+            <label className={`flex items-center gap-1.5 text-xs text-blue-900 font-medium cursor-pointer ${subiendo ? "opacity-50 pointer-events-none" : ""}`}>
+              <Plus size={13} /> {subiendo ? "Cargando…" : "Cargar foto de Zafiro PM"}
+              <input type="file" accept=".json,application/json" className="hidden" onChange={(e) => { subirFoto(e.target.files[0]); e.target.value = ""; }} />
+            </label>
+            <button onClick={actualizarAhora} disabled={sincronizando || cargando} className="flex items-center gap-1.5 text-xs text-blue-900 font-medium disabled:opacity-50">
+              <RefreshCw size={13} className={sincronizando || cargando ? "animate-spin" : ""} /> {sincronizando ? "Leyendo calendarios…" : "Actualizar ahora"}
+            </button>
+          </div>
         </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
@@ -5135,7 +5158,9 @@ function MulticalendarioView() {
                 <div key={`${casa.property_id}|${casa.unit_id}`} className="flex border-b border-slate-100 last:border-0">
                   <div style={{ width: ANCHO_NOMBRE }} className="shrink-0 sticky left-0 z-10 bg-white border-r border-slate-200 px-2 py-1.5 flex flex-col justify-center">
                     <span className="text-xs font-semibold text-slate-800 leading-tight">{casa.nombre}</span>
-                    {casa.errores > 0 && <span className="text-[10px] text-amber-600">No se pudo leer {casa.errores > 1 ? `${casa.errores} calendarios` : "el calendario"}</span>}
+                    {casa.fuente === "zafiro"
+                      ? <span className="text-[10px] text-slate-400">Foto de Zafiro PM{casa.ultima_lectura ? ` · ${new Date(casa.ultima_lectura).toLocaleDateString("es-CR", { day: "numeric", month: "short" })}` : ""}</span>
+                      : casa.errores > 0 && <span className="text-[10px] text-amber-600">No se pudo leer {casa.errores > 1 ? `${casa.errores} calendarios` : "el calendario"}</span>}
                   </div>
                   <div style={{ width: anchoTotal }} className="relative h-11 shrink-0">
                     {columnas.map((c, i) => (
@@ -5145,7 +5170,9 @@ function MulticalendarioView() {
                       const izq = Math.max(0, posX(ev.inicio));
                       const der = Math.min(anchoTotal, posX(ev.fin));
                       if (der <= izq) return null;
-                      const bloqueo = ev.tipo === "bloqueo";
+                      const bloqueo = ev.tipo === "bloqueo" && !ev.huesped;
+                      const consulta = ev.tipo === "consulta";
+                      const colorOrigen = COLORES_ORIGEN[ev.origen] || COLORES_ORIGEN.Otro;
                       const id = `${casa.property_id}|${casa.unit_id}|${ev.uid}|${ev.inicio}`;
                       return (
                         <button
@@ -5156,11 +5183,13 @@ function MulticalendarioView() {
                             left: izq + 1, width: der - izq - 2,
                             ...(bloqueo
                               ? { backgroundImage: "repeating-linear-gradient(45deg,#cbd5e1 0 4px,#e2e8f0 4px 8px)", color: "#475569" }
-                              : { backgroundColor: COLORES_ORIGEN[ev.origen] || COLORES_ORIGEN.Otro, color: "#fff" }),
+                              : consulta
+                                ? { backgroundColor: "#fff", border: `2px dashed ${colorOrigen}`, color: colorOrigen }
+                                : { backgroundColor: colorOrigen, color: "#fff" }),
                           }}
                           className={`absolute top-1.5 bottom-1.5 rounded-md text-[10px] font-semibold px-1.5 overflow-hidden whitespace-nowrap text-left ${elegido && elegido.id === id ? "ring-2 ring-offset-1 ring-blue-900" : ""}`}
                         >
-                          {bloqueo ? "Bloqueado" : `${_diasEntre(ev.inicio, ev.fin)} n${ev.cambio_mismo_dia ? " ⟲" : ""}`}
+                          {bloqueo ? "Bloqueado" : `${ev.huesped ? `${ev.huesped.split(" ")[0]} · ` : ""}${_diasEntre(ev.inicio, ev.fin)} n${ev.cambio_mismo_dia ? " ⟲" : ""}${consulta ? " ?" : ""}`}
                         </button>
                       );
                     })}
@@ -5171,14 +5200,14 @@ function MulticalendarioView() {
           </div>
         )}
         {datos && datos.casas.length === 0 && !cargando && (
-          <p className="text-sm text-slate-500 rounded-xl border border-dashed border-slate-300 p-4">Todavía no hay calendarios conectados. Agregá el primero abajo.</p>
+          <p className="text-sm text-slate-500 rounded-xl border border-dashed border-slate-300 p-4">Todavía no hay calendarios ni foto cargada. Agregá un calendario abajo o cargá la foto de Zafiro PM.</p>
         )}
         {!datos && !error && <p className="text-sm text-slate-400">Cargando…</p>}
 
         {datos && datos.casas.length > 0 && (
           <p className="text-[11px] text-slate-500 flex flex-wrap gap-x-3 gap-y-1">
             {Object.entries(COLORES_ORIGEN).map(([o, c]) => <span key={o} className="flex items-center gap-1"><span style={{ backgroundColor: c }} className="inline-block w-2.5 h-2.5 rounded-sm" />{o}</span>)}
-            <span>▨ Bloqueado</span><span>⟲ Cambio de huésped el mismo día</span>
+            <span>▨ Bloqueado</span><span>┄ Consulta sin confirmar</span><span>⟲ Cambio de huésped el mismo día</span>
           </p>
         )}
 
@@ -5188,7 +5217,8 @@ function MulticalendarioView() {
               <p className="font-semibold text-slate-800">{elegido.casa}</p>
               <button onClick={() => setElegido(null)} className="text-slate-400"><X size={16} /></button>
             </div>
-            <p className="text-slate-600">{elegido.tipo === "bloqueo" ? "Bloqueado" : `Reserva ${elegido.origen}`} · {_fechaLarga(elegido.inicio)} → {_fechaLarga(elegido.fin)} ({_diasEntre(elegido.inicio, elegido.fin)} noches)</p>
+            {elegido.huesped && <p className="text-slate-800 font-medium">{elegido.huesped}</p>}
+            <p className="text-slate-600">{elegido.tipo === "bloqueo" ? "Bloqueado" : elegido.tipo === "consulta" ? `Consulta sin confirmar · ${elegido.origen}` : `Reserva ${elegido.origen}`} · {_fechaLarga(elegido.inicio)} → {_fechaLarga(elegido.fin)} ({_diasEntre(elegido.inicio, elegido.fin)} noches)</p>
             {elegido.cambio_mismo_dia && <p className="text-amber-700">Entra el mismo día que sale otro huésped.</p>}
             {elegido.telefono_ult4 && <p className="text-slate-600">Teléfono del huésped termina en {elegido.telefono_ult4}</p>}
             {elegido.reserva_url && (
