@@ -5013,6 +5013,58 @@ function _sumarDias(iso, n) {
   const [y, m, d] = iso.split("-").map(Number);
   return _isoLocal(new Date(y, m - 1, d + n));
 }
+// Datos del registro que llena el huésped (llegan por correo desde Zafiro PM). Desplegable por entrada; el parqueo sale de la ficha de la casa.
+function parqueoDeCasa(propertyId) {
+  const p = DATA.properties.find((x) => x.id === propertyId);
+  const fila = p && (p.quickInfo || []).find((q) => /parqueo/i.test(q[0]));
+  return fila ? fila[1] : "";
+}
+
+function RegistroHuespedes({ registro, propertyId }) {
+  if (!registro) {
+    return <p className="mt-1 ml-7 text-xs text-slate-400">Registro del huésped: aún no llega.</p>;
+  }
+  const d = registro.datos || {};
+  const filas = [
+    ["Personas", d.personas],
+    ["Correo", d.correo],
+    ["Teléfono", d.telefono],
+    ["Placa", d.placa],
+    ["Parqueo de la casa", parqueoDeCasa(propertyId)],
+    ["Información adicional", d.info_adicional],
+    ["Contrato", d.contrato],
+  ].filter(([, v]) => v);
+  return (
+    <details className="mt-1 ml-7 group">
+      <summary className="cursor-pointer select-none text-xs font-medium text-blue-900 flex items-center gap-1 list-none [&::-webkit-details-marker]:hidden">
+        <ChevronRight size={14} className="transition-transform group-open:rotate-90" />
+        Datos del registro ({(d.huespedes || []).length} huésped{(d.huespedes || []).length === 1 ? "" : "es"}{d.placa ? ` · placa ${d.placa}` : ""})
+      </summary>
+      <div className="mt-2 rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+        {(d.huespedes || []).length > 0 && (
+          <ul className="space-y-1">
+            {d.huespedes.map((h, i) => (
+              <li key={i} className="text-sm text-slate-800">
+                <span className="font-medium">{h.nombre}</span>
+                {h.documento && <span className="text-slate-600"> · {h.tipo_documento || "Documento"} {h.documento}{h.pais ? ` (${h.pais})` : ""}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <dl className="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+          {filas.map(([k, v]) => (
+            <React.Fragment key={k}>
+              <dt className="text-slate-500">{k}</dt>
+              <dd className="text-slate-800 break-words">{v}</dd>
+            </React.Fragment>
+          ))}
+        </dl>
+        <p className="text-[11px] text-slate-400">Datos sensibles: se borran solos 7 días después de la salida.</p>
+      </div>
+    </details>
+  );
+}
+
 function EntradasDelDia() {
   const [adminKey] = useAdminKey();
   const hoy = _isoLocal(new Date());
@@ -5022,7 +5074,31 @@ function EntradasDelDia() {
   const [hechas, setHechas] = useState({});
   const [errorMarcas, setErrorMarcas] = useState("");
   const guardandoMarca = React.useRef(0); // mientras se guarda una marca no se pisa el estado con una lectura vieja
+  const [registros, setRegistros] = useState({});
+  const [errorRegistros, setErrorRegistros] = useState("");
   const dia = _sumarDias(hoy, offset);
+
+  // Registros de huéspedes (correo): se leen al abrir y al volver a la pestaña; no hay consultas periódicas.
+  useEffect(() => {
+    if (!adminKey) return undefined;
+    let vivo = true;
+    const traer = async () => {
+      try {
+        const r = await adminFetch(`/admin/registros?desde=${hoy}&dias=${DIAS_RESUMEN}`, adminKey);
+        if (!vivo) return;
+        const porClave = {};
+        for (const reg of r.registros || []) if (reg.property_id) porClave[`${reg.property_id}|${reg.unit_id}|${reg.entrada}`] = reg;
+        setRegistros(porClave);
+        setErrorRegistros("");
+      } catch (e) {
+        if (vivo) setErrorRegistros(e.message);
+      }
+    };
+    traer();
+    const alVolver = () => { if (document.visibilityState === "visible") traer(); };
+    document.addEventListener("visibilitychange", alVolver);
+    return () => { vivo = false; document.removeEventListener("visibilitychange", alVolver); };
+  }, [adminKey, hoy]);
 
   // Marcas compartidas: el servidor avisa por una conexión abierta (Server-Sent Events) solo cuando alguien marca
   // o desmarca; no hay consultas periódicas. Si la conexión se corta, se reconecta y se vuelve a leer la lista.
@@ -5105,6 +5181,14 @@ function EntradasDelDia() {
   }
   entradas.sort((a, b) => a.casa.nombre.localeCompare(b.casa.nombre, "es"));
   const claveHecha = (e) => `${dia}|${e.casa.property_id}|${e.casa.unit_id}|${e.ev.fin}`;
+  // El registro se busca por casa + unidad + día de entrada; si la casa tiene una sola unidad, basta la casa.
+  const registroDe = (e) => {
+    const exacto = registros[`${e.casa.property_id}|${e.casa.unit_id}|${e.ev.inicio}`];
+    if (exacto) return exacto;
+    const prop = DATA.properties.find((x) => x.id === e.casa.property_id);
+    if (prop && (prop.units || []).length > 1) return undefined;
+    return Object.values(registros).find((r) => r.property_id === e.casa.property_id && r.entrada === e.ev.inicio);
+  };
   const pendientes = entradas.filter((e) => !hechas[claveHecha(e)]).length;
   const marcar = async (e) => {
     const k = claveHecha(e);
@@ -5185,6 +5269,7 @@ function EntradasDelDia() {
                         <a href={e.ev.reserva_url} target="_blank" rel="noreferrer" onClick={(ev) => ev.stopPropagation()} className="text-xs text-blue-900 font-medium underline shrink-0">Ver ↗</a>
                       )}
                     </label>
+                    {!dueno && <RegistroHuespedes registro={registroDe(e)} propertyId={e.casa.property_id} />}
                   </li>
                 );
               })}
@@ -5194,6 +5279,7 @@ function EntradasDelDia() {
             Los departamentos de Urban y Qbo no salen reflejados en este resumen. Las marcas de «hecho» se comparten entre todos los navegadores.
           </p>
           {errorMarcas && <p className="text-xs text-amber-600 mt-1">No se pudo sincronizar la marca: {errorMarcas}</p>}
+          {errorRegistros && <p className="text-xs text-amber-600 mt-1">No se pudieron cargar los registros de huéspedes: {errorRegistros}</p>}
         </>
       )}
     </div>
