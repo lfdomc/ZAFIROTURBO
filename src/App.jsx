@@ -5020,45 +5020,77 @@ function parqueoDeCasa(propertyId) {
   return fila ? fila[1] : "";
 }
 
-function RegistroHuespedes({ registro, propertyId }) {
+function _fechaConDia(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${DIAS_SEMANA_LARGO[new Date(y, m - 1, d).getDay()]} ${d} de ${MESES_CORTOS[m - 1]} ${y}`;
+}
+
+// Texto listo para copiar y pegar en la aplicación de ingreso: casa, fechas, personas, huéspedes, placa, parqueo e información adicional.
+// El correo, el teléfono y el contrato no van aquí: solo se ven en pantalla.
+function textoParaCopiar(registro, casaNombre, parqueo) {
+  const d = registro.datos || {};
+  const lineas = [
+    `Casa: ${casaNombre}`,
+    `Entrada: ${_fechaConDia(registro.entrada)}`,
+    `Salida: ${_fechaConDia(registro.salida)}`,
+    d.personas ? `Personas: ${d.personas}` : null,
+    "Huéspedes:",
+    ...(d.huespedes || []).map((h, i) => `${i + 1}. ${h.nombre}${h.documento ? ` · ${h.tipo_documento || "Documento"} ${h.documento}${h.pais ? ` (${h.pais})` : ""}` : ""}`),
+    d.placa ? `Placa: ${d.placa}` : null,
+    parqueo ? `Parqueo de la casa: ${parqueo}` : null,
+    d.info_adicional ? `Información adicional: ${d.info_adicional}` : null,
+  ];
+  return lineas.filter((l) => l !== null).join("\n");
+}
+
+function RegistroHuespedes({ registro, propertyId, casaNombre }) {
+  const [copiado, setCopiado] = useState(false);
   if (!registro) {
     return <p className="mt-1 ml-7 text-xs text-slate-400">Registro del huésped: aún no llega.</p>;
   }
   const d = registro.datos || {};
-  const filas = [
-    ["Personas", d.personas],
-    ["Correo", d.correo],
-    ["Teléfono", d.telefono],
-    ["Placa", d.placa],
-    ["Parqueo de la casa", parqueoDeCasa(propertyId)],
-    ["Información adicional", d.info_adicional],
-    ["Contrato", d.contrato],
-  ].filter(([, v]) => v);
+  const parqueo = parqueoDeCasa(propertyId);
+  const texto = textoParaCopiar(registro, casaNombre, parqueo);
+  const soloVer = [["Correo", d.correo], ["Teléfono", d.telefono], ["Contrato", d.contrato]].filter(([, v]) => v);
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch {
+      const ta = document.createElement("textarea"); // respaldo para navegadores sin acceso al portapapeles
+      ta.value = texto; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    }
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 2000);
+  };
   return (
     <details className="mt-1 ml-7 group">
       <summary className="cursor-pointer select-none text-xs font-medium text-blue-900 flex items-center gap-1 list-none [&::-webkit-details-marker]:hidden">
         <ChevronRight size={14} className="transition-transform group-open:rotate-90" />
         Datos del registro ({(d.huespedes || []).length} huésped{(d.huespedes || []).length === 1 ? "" : "es"}{d.placa ? ` · placa ${d.placa}` : ""})
       </summary>
-      <div className="mt-2 rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
-        {(d.huespedes || []).length > 0 && (
-          <ul className="space-y-1">
-            {d.huespedes.map((h, i) => (
-              <li key={i} className="text-sm text-slate-800">
-                <span className="font-medium">{h.nombre}</span>
-                {h.documento && <span className="text-slate-600"> · {h.tipo_documento || "Documento"} {h.documento}{h.pais ? ` (${h.pais})` : ""}</span>}
-              </li>
-            ))}
-          </ul>
+      <div className="mt-2 rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-3">
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Para copiar y pegar</p>
+            <button type="button" onClick={copiar} className="inline-flex items-center gap-1 rounded-lg bg-blue-900 px-2.5 py-1.5 text-xs font-medium text-white">
+              {copiado ? <Check size={12} /> : <Copy size={12} />} {copiado ? "Copiado" : "Copiar"}
+            </button>
+          </div>
+          <pre className="whitespace-pre-wrap break-words rounded-lg bg-white border border-slate-200 p-2.5 text-sm text-slate-800 font-sans">{texto}</pre>
+        </div>
+        {soloVer.length > 0 && (
+          <div>
+            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1">Solo para ver</p>
+            <dl className="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+              {soloVer.map(([k, v]) => (
+                <React.Fragment key={k}>
+                  <dt className="text-slate-500">{k}</dt>
+                  <dd className="text-slate-800 break-words">{v}</dd>
+                </React.Fragment>
+              ))}
+            </dl>
+          </div>
         )}
-        <dl className="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-          {filas.map(([k, v]) => (
-            <React.Fragment key={k}>
-              <dt className="text-slate-500">{k}</dt>
-              <dd className="text-slate-800 break-words">{v}</dd>
-            </React.Fragment>
-          ))}
-        </dl>
         <p className="text-[11px] text-slate-400">Datos sensibles: se borran solos 7 días después de la fecha de entrada.</p>
       </div>
     </details>
@@ -5286,7 +5318,7 @@ function EntradasDelDia() {
                         <a href={e.ev.reserva_url} target="_blank" rel="noreferrer" onClick={(ev) => ev.stopPropagation()} className="text-xs text-blue-900 font-medium underline shrink-0">Ver ↗</a>
                       )}
                     </label>
-                    {!dueno && <RegistroHuespedes registro={registroDe(e)} propertyId={e.casa.property_id} />}
+                    {!dueno && <RegistroHuespedes registro={registroDe(e)} propertyId={e.casa.property_id} casaNombre={e.casa.nombre} />}
                   </li>
                 );
               })}
