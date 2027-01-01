@@ -5544,12 +5544,15 @@ function EntradasDelDia() {
                   e.ev.telefono_ult4 ? `tel. …${e.ev.telefono_ult4}` : null,
                 ].filter(Boolean).join(" · ");
                 return (
-                  <li key={claveHecha(e)} className="py-2">
+                  <li key={claveHecha(e)} className="py-2" style={dueno ? { borderLeft: `3px solid ${COLORES_ORIGEN["Dueño"]}`, paddingLeft: 10 } : undefined}>
                     <label className="flex items-start gap-3 cursor-pointer">
                       <input type="checkbox" checked={hecha} onChange={() => marcar(e)} className="mt-1 h-4 w-4 shrink-0 accent-blue-900" />
                       <span className={`min-w-0 flex-1 ${hecha ? "opacity-50" : ""}`}>
                         <span className={`block text-sm font-semibold text-slate-800 ${hecha ? "line-through" : ""}`}>{e.casa.nombre}</span>
-                        <span className="block text-sm text-slate-700">{quien}</span>
+                        <span className="block text-sm text-slate-700" >
+                          {quien}
+                          {dueno && <span className="ml-2 align-middle text-[11px] font-semibold rounded-full px-2 py-0.5" style={{ background: "rgba(217, 119, 6, 0.16)", color: COLORES_ORIGEN["Dueño"] }}>Dueño</span>}
+                        </span>
                         <span className="block text-xs text-slate-500">{detalle}</span>
                         {e.ev.cambio_mismo_dia && (() => {
                           const sale = (e.casa.eventos || []).find((x) => x.tipo === "reserva" && x.fin === e.ev.inicio);
