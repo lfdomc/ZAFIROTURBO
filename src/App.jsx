@@ -5096,6 +5096,11 @@ function RegistroHuespedes({ registro, propertyId, casaNombre, huespedCalendario
         Verificá que sea el mismo huésped: la reserva dice «{huespedCalendario}» y el formulario lo llenó «{(registro.datos || {}).quien_lleno || "otra persona"}».
       </p>
     )}
+    {(registro.datos || {}).corregido && (
+      <p className="mt-1 ml-7 text-xs font-medium text-amber-600">
+        El huésped corrigió su registro{registro.recibido_en ? ` (${new Date(registro.recibido_en).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })})` : ""}: si ya habías copiado los datos, copialos de nuevo.
+      </p>
+    )}
     <details className="mt-1 ml-7 group">
       <summary className="cursor-pointer select-none text-xs font-medium text-blue-900 flex items-center gap-1 list-none [&::-webkit-details-marker]:hidden">
         <ChevronRight size={14} className="transition-transform group-open:rotate-90" />
