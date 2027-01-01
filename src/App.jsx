@@ -5250,7 +5250,14 @@ function PendientesDelCorreo() {
   if (error) {
     return <p className="text-xs text-slate-400">Pendientes del correo: no se pudieron leer ({error.replace(/^\d+:\s*/, "")})</p>;
   }
-  if (total === 0) return null;
+  if (total === 0) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex items-center gap-2">
+        <span className="text-sm font-semibold text-slate-900">Pendientes</span>
+        <span className="text-xs text-slate-500">Sin pendientes</span>
+      </div>
+    );
+  }
   const sinIdentificar = avisos.filter((a) => a.tipo === "sin_identificar").length;
   const diasPara = (iso) => Math.round((new Date(`${iso}T00:00:00`) - new Date(`${_isoLocal(new Date())}T00:00:00`)) / 86400000);
   const cuando = (iso) => {
