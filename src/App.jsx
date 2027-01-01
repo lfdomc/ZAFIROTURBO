@@ -5025,7 +5025,7 @@ function _fechaConDia(iso) {
   return `${DIAS_SEMANA_LARGO[new Date(y, m - 1, d).getDay()]} ${d} de ${MESES_CORTOS[m - 1]} ${y}`;
 }
 
-// Texto listo para copiar y pegar (WhatsApp) en la aplicación de ingreso: casa, fechas, personas, huéspedes, placa, parqueo e información adicional.
+// Texto listo para copiar y pegar (WhatsApp, correo) en la aplicación de ingreso: casa, fechas, personas, huéspedes, placa, parqueo e información adicional.
 // El correo, el teléfono, el contrato y la información adicional no van aquí: solo se ven en pantalla.
 function nombreConPropiedad(propertyId, casaNombre) {
   const prop = DATA.properties.find((x) => x.id === propertyId);
@@ -5039,15 +5039,15 @@ function nombreConPropiedad(propertyId, casaNombre) {
 
 function textoParaCopiar(registro, casaNombre, parqueo) {
   const d = registro.datos || {};
-  // Formato de WhatsApp: *negrita* y una línea en blanco entre bloques.
+  // Texto plano (sin asteriscos, para que también sirva por correo) con una línea en blanco entre bloques.
   const bloques = [
-    [`*Casa:* ${casaNombre}`],
-    [`*Entrada:* ${_fechaConDia(registro.entrada)}`, `*Salida:* ${_fechaConDia(registro.salida)}`],
-    d.personas ? [`*Personas:* ${d.personas}`] : null,
+    [`Casa: ${casaNombre}`],
+    [`Entrada: ${_fechaConDia(registro.entrada)}`, `Salida: ${_fechaConDia(registro.salida)}`],
+    d.personas ? [`Personas: ${d.personas}`] : null,
     (d.huespedes || []).length
-      ? ["*Huéspedes:*", ...d.huespedes.map((h, i) => `${i + 1}. ${h.nombre}${h.documento ? ` · ${h.tipo_documento || "Documento"} ${h.documento}${h.pais ? ` (${h.pais})` : ""}` : ""}`)]
+      ? ["Huéspedes:", ...d.huespedes.map((h, i) => `${i + 1}. ${h.nombre}${h.documento ? ` · ${h.tipo_documento || "Documento"} ${h.documento}${h.pais ? ` (${h.pais})` : ""}` : ""}`)]
       : null,
-    d.placa || parqueo ? [d.placa ? `*Placa:* ${d.placa}` : null, parqueo ? `*Parqueo de la casa:* ${parqueo}` : null].filter(Boolean) : null,
+    d.placa || parqueo ? [d.placa ? `Placa: ${d.placa}` : null, parqueo ? `Parqueo de la casa: ${parqueo}` : null].filter(Boolean) : null,
   ];
   return bloques.filter(Boolean).map((b) => b.join("\n")).join("\n\n");
 }
