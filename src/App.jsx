@@ -5026,7 +5026,17 @@ function _fechaConDia(iso) {
 }
 
 // Texto listo para copiar y pegar en la aplicación de ingreso: casa, fechas, personas, huéspedes, placa, parqueo e información adicional.
-// El correo, el teléfono y el contrato no van aquí: solo se ven en pantalla.
+// El correo, el teléfono, el contrato y la información adicional no van aquí: solo se ven en pantalla.
+function nombreConPropiedad(propertyId, casaNombre) {
+  const prop = DATA.properties.find((x) => x.id === propertyId);
+  const propNombre = prop ? String(prop.name || "").trim() : "";
+  const a = propNombre.toLowerCase();
+  const b = String(casaNombre || "").trim().toLowerCase();
+  if (!propNombre || b.includes(a)) return casaNombre; // el nombre de la casa ya trae la propiedad
+  if (a.includes(b)) return propNombre;
+  return `${propNombre} · ${casaNombre}`;
+}
+
 function textoParaCopiar(registro, casaNombre, parqueo) {
   const d = registro.datos || {};
   const lineas = [
@@ -5038,7 +5048,6 @@ function textoParaCopiar(registro, casaNombre, parqueo) {
     ...(d.huespedes || []).map((h, i) => `${i + 1}. ${h.nombre}${h.documento ? ` · ${h.tipo_documento || "Documento"} ${h.documento}${h.pais ? ` (${h.pais})` : ""}` : ""}`),
     d.placa ? `Placa: ${d.placa}` : null,
     parqueo ? `Parqueo de la casa: ${parqueo}` : null,
-    d.info_adicional ? `Información adicional: ${d.info_adicional}` : null,
   ];
   return lineas.filter((l) => l !== null).join("\n");
 }
@@ -5050,8 +5059,8 @@ function RegistroHuespedes({ registro, propertyId, casaNombre }) {
   }
   const d = registro.datos || {};
   const parqueo = parqueoDeCasa(propertyId);
-  const texto = textoParaCopiar(registro, casaNombre, parqueo);
-  const soloVer = [["Correo", d.correo], ["Teléfono", d.telefono], ["Contrato", d.contrato]].filter(([, v]) => v);
+  const texto = textoParaCopiar(registro, nombreConPropiedad(propertyId, casaNombre), parqueo);
+  const soloVer = [["Información adicional", d.info_adicional], ["Correo", d.correo], ["Teléfono", d.telefono], ["Contrato", d.contrato]].filter(([, v]) => v);
   const copiar = async () => {
     try {
       await navigator.clipboard.writeText(texto);
