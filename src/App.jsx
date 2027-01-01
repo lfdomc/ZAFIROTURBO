@@ -158,7 +158,7 @@ function TelegramFloat() {
 }
 
 
-function CopyButton({ text, small }) {
+function CopyButton({ text, small, label = "Copiar" }) {
   const [copied, setCopied] = useState(false);
   const onCopy = async () => {
     try {
@@ -182,7 +182,7 @@ function CopyButton({ text, small }) {
       } ${small ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"}`}
     >
       {copied ? <Check size={small ? 14 : 16} /> : <Copy size={small ? 14 : 16} />}
-      {copied ? "Copiado" : "Copiar"}
+      {copied ? "Copiado" : label}
     </button>
   );
 }
@@ -679,7 +679,54 @@ function InventarioEditor({ value, onChange }) {
   );
 }
 
-function UnitCard({ unit }) {
+// Machote de autorización de ingreso (Urban, Qbo): en vez de mostrar todo el texto, solo se escogen el check in y el check out
+// (hoy y mañana por defecto) y se copia. La plantilla vive en «Correo interno» de Admin y puede usar {checkin}, {checkout}, {unidad} y {parqueo};
+// si no los usa, se reescriben las líneas «Check in:» y «Check out:».
+function armarMachote(cuerpo, { checkin, checkout, unidad, parqueo }) {
+  const fmt = (iso) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString("es-CR", { day: "numeric", month: "long", year: "numeric" });
+  };
+  return rellenarFechas(cuerpo || "")
+    .replace(/\{check-?in\}/gi, fmt(checkin))
+    .replace(/\{check-?out\}/gi, fmt(checkout))
+    .replace(/\{unidad\}/gi, unidad || "[apartamento]")
+    .replace(/\{parqueo\}/gi, parqueo || "[parqueo]")
+    .replace(/^([•\-*\s]*)check[\s-]*in\s*:.*$/gim, `$1Check in: ${fmt(checkin)}`)
+    .replace(/^([•\-*\s]*)check[\s-]*out\s*:.*$/gim, `$1Check out: ${fmt(checkout)}`);
+}
+
+function MachoteIngreso({ plantilla, unidad, parqueo }) {
+  const hoy = _isoLocal(new Date());
+  const [checkin, setCheckin] = useState(hoy);
+  const [checkout, setCheckout] = useState(_sumarDias(hoy, 1));
+  if (!plantilla || !plantilla.body) return null;
+  const cambiarCheckin = (v) => {
+    if (!v) return;
+    setCheckin(v);
+    if (checkout <= v) setCheckout(_sumarDias(v, 1));
+  };
+  const texto = armarMachote(plantilla.body, { checkin, checkout, unidad, parqueo });
+  const campo = "w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-800";
+  return (
+    <div className="mt-3 rounded-xl border border-blue-100 bg-blue-50/60 p-3 space-y-2">
+      <p className="text-xs font-semibold text-blue-900 uppercase tracking-wide">Autorización de ingreso</p>
+      <div className="grid grid-cols-2 gap-2">
+        <label className="text-xs text-slate-600 space-y-0.5">
+          <span>Check in</span>
+          <input type="date" value={checkin} onChange={(e) => cambiarCheckin(e.target.value)} className={campo} />
+        </label>
+        <label className="text-xs text-slate-600 space-y-0.5">
+          <span>Check out</span>
+          <input type="date" value={checkout} min={_sumarDias(checkin, 1)} onChange={(e) => e.target.value && setCheckout(e.target.value)} className={campo} />
+        </label>
+      </div>
+      <CopyButton text={texto} small label="Copiar machote" />
+    </div>
+  );
+}
+
+function UnitCard({ unit, correoTemplate }) {
   const [open, setOpen] = useState(true);
   const hasDetail = (unit.rooms && unit.rooms.length) || (unit.extra && unit.extra.length) || unit.checkin || unit.listing || unit.guiaDigital;
   return (
@@ -715,6 +762,14 @@ function UnitCard({ unit }) {
         {unit.whatsapp && <InfoRow k="WhatsApp caseta" v={unit.whatsapp} />}
         {unit.app && <InfoRow k="Ingreso app" v={unit.app} />}
       </div>
+
+      {correoTemplate && (
+        <MachoteIngreso
+          plantilla={correoTemplate}
+          unidad={unit.num || ""}
+          parqueo={unit.parqueo || ((unit.extra || []).find(([k]) => /parqueo/i.test(String(k))) || [])[1] || ""}
+        />
+      )}
 
       {open && (
         <div className="mt-3 pt-3 border-t border-slate-100 space-y-3 min-w-0">
@@ -887,15 +942,15 @@ function PropertyView({ property }) {
         <div className="space-y-2 min-w-0">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Unidades</p>
           <div className={`grid gap-3 min-w-0 ${property.units.length > 1 ? "lg:grid-cols-2" : ""}`}>
-            {property.units.map((u) => <UnitCard key={u.id} unit={u} />)}
+            {property.units.map((u) => <UnitCard key={u.id} unit={u} correoTemplate={property.correoTemplate} />)}
           </div>
         </div>
       )}
 
-      {property.correoTemplate && (
+      {property.correoTemplate && !(property.units && property.units.length > 0) && (
         <div className="space-y-2">
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide px-1">Correo interno</p>
-          <MessageCard msg={property.correoTemplate} />
+          <MachoteIngreso plantilla={property.correoTemplate} unidad="" parqueo="" />
         </div>
       )}
 
@@ -2473,7 +2528,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
         <textarea value={correoTemplate.body || ""} onChange={(e) => setCorreoField("body", e.target.value)} placeholder="Cuerpo del correo" rows={4}
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-        <p className="text-xs text-slate-400">Podés escribir {"{hoy}"} y {"{manana}"}: al mostrar y copiar la plantilla se cambian por la fecha de hoy y la de mañana (se pueden corregir a mano al pegar).</p>
+        <p className="text-xs text-slate-400">En el panel esta plantilla no se muestra completa: cada apartamento tiene selector de check in / check out y el botón «Copiar machote». Podés escribir {"{checkin}"}, {"{checkout}"}, {"{unidad}"} (número del apartamento) y {"{parqueo}"} (campo Parqueo de la unidad); si no, se reescriben las líneas «Check in:» y «Check out:».</p>
       </div>
 
       </SeccionAdmin>
