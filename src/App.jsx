@@ -5345,7 +5345,7 @@ function EntradasDelDia() {
               {correo && correo.configurado && !correo.ultimo_error && (
                 <p className="text-slate-400">
                   {correo.ultimo_ok
-                    ? `Correo revisado a las ${new Date(correo.ultimo_ok).toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" })} (se revisa solo cada ${correo.intervalo_minutos} min).`
+                    ? `Correo revisado a las ${new Date(correo.ultimo_ok).toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" })} (se revisa solo cada ${correo.intervalo_minutos >= 60 ? `${Math.round(correo.intervalo_minutos / 60)} horas` : `${correo.intervalo_minutos} min`}; también podés tocar «Leer correo»).`
                     : "Correo configurado: todavía no se ha revisado."}
                   {correo.aviso ? ` ${correo.aviso}` : ""}
                 </p>
