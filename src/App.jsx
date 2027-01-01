@@ -747,6 +747,14 @@ function UnitCard({ unit, correoTemplate }) {
 
       <EnlacesAnuncio listing={unit.listing} enlaces={{ ...(unit.enlaces || {}), googleMaps: (unit.enlaces && unit.enlaces.googleMaps) || (unit.guiaDigital && unit.guiaDigital.comoLlegar) || unit.comoLlegar || "" }} guia={unit.guiaDigital && unit.guiaDigital.url} />
 
+      {correoTemplate && (
+        <MachoteIngreso
+          plantilla={correoTemplate}
+          unidad={unit.num || ""}
+          parqueo={unit.parqueo || ((unit.extra || []).find(([k]) => /parqueo/i.test(String(k))) || [])[1] || ""}
+        />
+      )}
+
       {unit.note && (
         <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">
           <Highlight text={unit.note} />
@@ -762,14 +770,6 @@ function UnitCard({ unit, correoTemplate }) {
         {unit.whatsapp && <InfoRow k="WhatsApp caseta" v={unit.whatsapp} />}
         {unit.app && <InfoRow k="Ingreso app" v={unit.app} />}
       </div>
-
-      {correoTemplate && (
-        <MachoteIngreso
-          plantilla={correoTemplate}
-          unidad={unit.num || ""}
-          parqueo={unit.parqueo || ((unit.extra || []).find(([k]) => /parqueo/i.test(String(k))) || [])[1] || ""}
-        />
-      )}
 
       {open && (
         <div className="mt-3 pt-3 border-t border-slate-100 space-y-3 min-w-0">
