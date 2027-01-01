@@ -5076,29 +5076,46 @@ function EntradasDelDia() {
   const guardandoMarca = React.useRef(0); // mientras se guarda una marca no se pisa el estado con una lectura vieja
   const [registros, setRegistros] = useState({});
   const [errorRegistros, setErrorRegistros] = useState("");
+  const [correo, setCorreo] = useState(null); // estado del lector de correo de registros
+  const [leyendoCorreo, setLeyendoCorreo] = useState(false);
+  const [avisoCorreo, setAvisoCorreo] = useState("");
   const dia = _sumarDias(hoy, offset);
 
-  // Registros de huéspedes (correo): se leen al abrir y al volver a la pestaña; no hay consultas periódicas.
+  // Registros de huéspedes (correo): se leen al abrir, al volver a la pestaña y tras «Leer correo»; no hay consultas periódicas.
+  const traerRegistros = React.useCallback(async () => {
+    try {
+      const r = await adminFetch(`/admin/registros?desde=${hoy}&dias=${DIAS_RESUMEN}`, adminKey);
+      const porClave = {};
+      for (const reg of r.registros || []) if (reg.property_id) porClave[`${reg.property_id}|${reg.unit_id}|${reg.entrada}`] = reg;
+      setRegistros(porClave);
+      setErrorRegistros("");
+    } catch (e) {
+      setErrorRegistros(e.message);
+    }
+    try { setCorreo(await adminFetch("/admin/registros/estado", adminKey)); } catch { /* sin estado */ }
+  }, [adminKey, hoy]);
+
   useEffect(() => {
     if (!adminKey) return undefined;
-    let vivo = true;
-    const traer = async () => {
-      try {
-        const r = await adminFetch(`/admin/registros?desde=${hoy}&dias=${DIAS_RESUMEN}`, adminKey);
-        if (!vivo) return;
-        const porClave = {};
-        for (const reg of r.registros || []) if (reg.property_id) porClave[`${reg.property_id}|${reg.unit_id}|${reg.entrada}`] = reg;
-        setRegistros(porClave);
-        setErrorRegistros("");
-      } catch (e) {
-        if (vivo) setErrorRegistros(e.message);
-      }
-    };
-    traer();
-    const alVolver = () => { if (document.visibilityState === "visible") traer(); };
+    traerRegistros();
+    const alVolver = () => { if (document.visibilityState === "visible") traerRegistros(); };
     document.addEventListener("visibilitychange", alVolver);
-    return () => { vivo = false; document.removeEventListener("visibilitychange", alVolver); };
-  }, [adminKey, hoy]);
+    return () => document.removeEventListener("visibilitychange", alVolver);
+  }, [adminKey, traerRegistros]);
+
+  const leerCorreo = async () => {
+    setAvisoCorreo(""); setLeyendoCorreo(true);
+    try {
+      const z = await adminFetch("/admin/registros/leer", adminKey, { method: "POST" });
+      setCorreo(z);
+      if (!z.ultimo_error) setAvisoCorreo(`Correo leído: ${z.mensajes_nuevos} nuevo${z.mensajes_nuevos === 1 ? "" : "s"}, ${z.guardados} registro${z.guardados === 1 ? "" : "s"} guardado${z.guardados === 1 ? "" : "s"}${z.ilegibles ? `, ${z.ilegibles} que no pude interpretar` : ""}.`);
+    } catch (e) {
+      setAvisoCorreo(String(e.message).startsWith("409") ? "Ya hay una lectura en curso, probá en un momento." : e.message);
+    } finally {
+      setLeyendoCorreo(false);
+      traerRegistros();
+    }
+  };
 
   // Marcas compartidas: el servidor avisa por una conexión abierta (Server-Sent Events) solo cuando alguien marca
   // o desmarca; no hay consultas periódicas. Si la conexión se corta, se reconecta y se vuelve a leer la lista.
@@ -5280,6 +5297,27 @@ function EntradasDelDia() {
           </p>
           {errorMarcas && <p className="text-xs text-amber-600 mt-1">No se pudo sincronizar la marca: {errorMarcas}</p>}
           {errorRegistros && <p className="text-xs text-amber-600 mt-1">No se pudieron cargar los registros de huéspedes: {errorRegistros}</p>}
+          <div className="mt-2 flex items-start justify-between gap-2">
+            <div className="min-w-0 text-[11px] leading-snug">
+              {correo && !correo.configurado && <p className="text-amber-600">Correo de registros apagado: faltan las variables ZAFIRO_CORREO_USUARIO y ZAFIRO_CORREO_CLAVE en Railway.</p>}
+              {correo && correo.configurado && correo.ultimo_error && <p className="text-red-600">Correo de registros: {correo.ultimo_error}</p>}
+              {correo && correo.configurado && !correo.ultimo_error && (
+                <p className="text-slate-400">
+                  {correo.ultimo_ok
+                    ? `Correo revisado a las ${new Date(correo.ultimo_ok).toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" })} (se revisa solo cada ${correo.intervalo_minutos} min).`
+                    : "Correo configurado: todavía no se ha revisado."}
+                  {correo.aviso ? ` ${correo.aviso}` : ""}
+                </p>
+              )}
+              {avisoCorreo && <p className="text-slate-600">{avisoCorreo}</p>}
+              {correo && (correo.casas_sin_equivalencia || []).length > 0 && <p className="text-amber-600">Registros sin casa equivalente en el panel: {correo.casas_sin_equivalencia.join(", ")}.</p>}
+            </div>
+            {correo && correo.configurado && (
+              <button type="button" onClick={leerCorreo} disabled={leyendoCorreo} className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-medium text-slate-700 disabled:opacity-50">
+                <RefreshCw size={12} className={leyendoCorreo ? "animate-spin" : ""} /> {leyendoCorreo ? "Leyendo…" : "Leer correo"}
+              </button>
+            )}
+          </div>
         </>
       )}
     </div>
