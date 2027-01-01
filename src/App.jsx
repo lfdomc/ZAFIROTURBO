@@ -255,6 +255,15 @@ function separarNotaInterna(body) {
   return { nota, cuerpo };
 }
 
+// En las plantillas se puede escribir {hoy} y {manana}: al mostrar y copiar se cambian por la fecha de hoy y la de mañana.
+function rellenarFechas(texto) {
+  if (!texto || !/\{(hoy|ma[ñn]ana)\}/i.test(texto)) return texto;
+  const fmt = (d) => d.toLocaleDateString("es-CR", { day: "numeric", month: "long", year: "numeric" });
+  const hoy = new Date();
+  const manana = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 1);
+  return texto.replace(/\{hoy\}/gi, fmt(hoy)).replace(/\{ma[ñn]ana\}/gi, fmt(manana));
+}
+
 function MessageCard({ msg, variantes: variantesProp, baseTitle: baseTitleProp }) {
   const variantes = variantesProp || [{ lang: esVersionEspanol(msg.title) ? "es" : "en", msg }];
   const base = baseTitleProp || tituloBase(msg.title);
@@ -262,7 +271,8 @@ function MessageCard({ msg, variantes: variantesProp, baseTitle: baseTitleProp }
   const [open, setOpen] = useState(true);
   const activa = variantes[Math.min(tab, variantes.length - 1)].msg;
   const estilo = ESTILOS_TIPO_MENSAJE[tipoDeMensaje(base)];
-  const { nota, cuerpo } = separarNotaInterna(activa.body);
+  const { nota, cuerpo: cuerpoBase } = separarNotaInterna(activa.body);
+  const cuerpo = rellenarFechas(cuerpoBase);
 
   return (
     <div className="rounded-2xl border overflow-hidden min-w-0" style={{ backgroundColor: estilo.card, borderColor: estilo.border }}>
@@ -2463,6 +2473,7 @@ function PropertyForm({ propiedadInicial, esNueva, camposPersonalizados, onGuard
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
         <textarea value={correoTemplate.body || ""} onChange={(e) => setCorreoField("body", e.target.value)} placeholder="Cuerpo del correo" rows={4}
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        <p className="text-xs text-slate-400">Podés escribir {"{hoy}"} y {"{manana}"}: al mostrar y copiar la plantilla se cambian por la fecha de hoy y la de mañana (se pueden corregir a mano al pegar).</p>
       </div>
 
       </SeccionAdmin>
