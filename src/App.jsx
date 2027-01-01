@@ -5059,7 +5059,7 @@ function RegistroHuespedes({ registro, propertyId }) {
             </React.Fragment>
           ))}
         </dl>
-        <p className="text-[11px] text-slate-400">Datos sensibles: se borran solos 7 días después de la salida.</p>
+        <p className="text-[11px] text-slate-400">Datos sensibles: se borran solos 7 días después de la fecha de entrada.</p>
       </div>
     </details>
   );
