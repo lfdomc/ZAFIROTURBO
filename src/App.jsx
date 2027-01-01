@@ -5052,7 +5052,24 @@ function textoParaCopiar(registro, casaNombre, parqueo) {
   return bloques.filter(Boolean).map((b) => b.join("\n")).join("\n\n");
 }
 
-function RegistroHuespedes({ registro, propertyId, casaNombre }) {
+function _tokensNombre(n) {
+  return String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length >= 3);
+}
+
+// true si el nombre del calendario comparte al menos 2 palabras (o la única que tiene) con alguno de los huéspedes del formulario.
+function nombreCoincide(nombreCalendario, registro) {
+  const cal = _tokensNombre(nombreCalendario);
+  if (cal.length === 0) return true; // sin nombre en el calendario no hay con qué comparar
+  const necesarias = Math.min(2, cal.length);
+  const d = registro.datos || {};
+  const candidatos = [d.quien_lleno, ...(d.huespedes || []).map((h) => h.nombre)].filter(Boolean);
+  return candidatos.some((c) => {
+    const t = new Set(_tokensNombre(c));
+    return cal.filter((x) => t.has(x)).length >= necesarias;
+  });
+}
+
+function RegistroHuespedes({ registro, propertyId, casaNombre, huespedCalendario }) {
   const [copiado, setCopiado] = useState(false);
   if (!registro) {
     return <p className="mt-1 ml-7 text-xs text-slate-400">Registro del huésped: aún no llega.</p>;
@@ -5071,7 +5088,14 @@ function RegistroHuespedes({ registro, propertyId, casaNombre }) {
     setCopiado(true);
     setTimeout(() => setCopiado(false), 2000);
   };
+  const coincide = nombreCoincide(huespedCalendario, registro);
   return (
+    <>
+    {!coincide && (
+      <p className="mt-1 ml-7 text-xs font-medium text-amber-600">
+        Verificá que sea el mismo huésped: la reserva dice «{huespedCalendario}» y el formulario lo llenó «{(registro.datos || {}).quien_lleno || "otra persona"}».
+      </p>
+    )}
     <details className="mt-1 ml-7 group">
       <summary className="cursor-pointer select-none text-xs font-medium text-blue-900 flex items-center gap-1 list-none [&::-webkit-details-marker]:hidden">
         <ChevronRight size={14} className="transition-transform group-open:rotate-90" />
@@ -5103,6 +5127,7 @@ function RegistroHuespedes({ registro, propertyId, casaNombre }) {
         <p className="text-[11px] text-slate-400">Datos sensibles: se borran solos 7 días después de la fecha de entrada.</p>
       </div>
     </details>
+    </>
   );
 }
 
@@ -5327,7 +5352,7 @@ function EntradasDelDia() {
                         <a href={e.ev.reserva_url} target="_blank" rel="noreferrer" onClick={(ev) => ev.stopPropagation()} className="text-xs text-blue-900 font-medium underline shrink-0">Ver ↗</a>
                       )}
                     </label>
-                    {!dueno && <RegistroHuespedes registro={registroDe(e)} propertyId={e.casa.property_id} casaNombre={e.casa.nombre} />}
+                    {!dueno && <RegistroHuespedes registro={registroDe(e)} propertyId={e.casa.property_id} casaNombre={e.casa.nombre} huespedCalendario={e.ev.huesped || ""} />}
                   </li>
                 );
               })}
