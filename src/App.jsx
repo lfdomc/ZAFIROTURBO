@@ -1456,6 +1456,8 @@ function HomeView({ general, checkInGeneral, checkOutGeneral, masterTable, onOpe
         <p className="text-xs sm:text-sm text-slate-500">Información general y acceso rápido a cada propiedad</p>
       </div>
 
+      <PendientesDelCorreo />
+
       <EntradasDelDia />
 
       <MapaView compacto onOpenProperty={onOpenProperty} />
@@ -5136,6 +5138,111 @@ function RegistroHuespedes({ registro, propertyId, casaNombre, huespedCalendario
   );
 }
 
+// Pendientes que llegan por correo (Zafiro PM): pagos que faltan y avisos (correos sin identificar, «falta la entrada»).
+// Va cerrado por defecto; sin pendientes no se muestra. La clave se pide en la tarjeta «Entradas del día», aquí no se repite.
+function PendientesDelCorreo() {
+  const [adminKey] = useAdminKey();
+  const [datos, setDatos] = useState({ pagos: [], avisos: [] });
+  const [error, setError] = useState("");
+  const [quitando, setQuitando] = useState("");
+  const traer = React.useCallback(async () => {
+    try {
+      const r = await adminFetch("/admin/pendientes", adminKey);
+      setDatos({ pagos: r.pagos || [], avisos: r.avisos || [] });
+      setError("");
+    } catch (e) {
+      setError(String(e.message));
+    }
+  }, [adminKey]);
+  useEffect(() => {
+    if (!adminKey) return undefined;
+    traer();
+    const alVolver = () => { if (document.visibilityState === "visible") traer(); };
+    document.addEventListener("visibilitychange", alVolver);
+    window.addEventListener("zafiro-correo-leido", traer);
+    return () => {
+      document.removeEventListener("visibilitychange", alVolver);
+      window.removeEventListener("zafiro-correo-leido", traer);
+    };
+  }, [adminKey, traer]);
+  const quitar = async (clave) => {
+    setQuitando(clave);
+    try {
+      await adminFetch("/admin/pendientes/descartar", adminKey, { method: "POST", body: JSON.stringify({ clave }) });
+      setDatos((d) => ({ pagos: d.pagos.filter((x) => x.clave !== clave), avisos: d.avisos.filter((x) => x.clave !== clave) }));
+    } catch (e) {
+      setError(String(e.message));
+    } finally {
+      setQuitando("");
+    }
+  };
+  if (!adminKey) return null;
+  const sinClave = /^(401|403)/.test(error);
+  if (sinClave) return null; // la tarjeta «Entradas del día» ya pide la clave
+  const { pagos, avisos } = datos;
+  const total = pagos.length + avisos.length;
+  if (error) {
+    return <p className="text-xs text-slate-400">Pendientes del correo: no se pudieron leer ({error.replace(/^\d+:\s*/, "")})</p>;
+  }
+  if (total === 0) return null;
+  const sinIdentificar = avisos.filter((a) => a.tipo === "sin_identificar").length;
+  const diasPara = (iso) => Math.round((new Date(`${iso}T00:00:00`) - new Date(`${_isoLocal(new Date())}T00:00:00`)) / 86400000);
+  const cuando = (iso) => {
+    const n = diasPara(iso);
+    const fecha = new Date(`${iso}T00:00:00`).toLocaleDateString("es-CR", { weekday: "short", day: "numeric", month: "short" });
+    return `${fecha} (${n === 0 ? "hoy" : n === 1 ? "mañana" : n < 0 ? `hace ${-n} día${n === -1 ? "" : "s"}` : `en ${n} días`})`;
+  };
+  const hora = (iso) => new Date(iso).toLocaleString("es-CR", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const monto = (p) => (p.monto == null ? "monto no indicado" : `${p.moneda || ""} ${Number(p.monto).toLocaleString("es-CR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`.trim());
+  return (
+    <details className={`group rounded-2xl border bg-white shadow-sm ${sinIdentificar ? "border-amber-300" : "border-slate-200"}`}>
+      <summary className="cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden px-4 py-3 flex items-center gap-2">
+        <span className="text-slate-400 transition-transform group-open:rotate-90">›</span>
+        <span className="text-sm font-semibold text-slate-900">Pendientes</span>
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${sinIdentificar ? "bg-amber-100 text-amber-700" : "bg-blue-100 text-blue-900"}`}>{total}</span>
+        <span className="ml-auto text-xs text-slate-400 group-open:hidden">Tocá para ver</span>
+      </summary>
+      <div className="px-4 pb-4 space-y-3">
+        {pagos.length > 0 && (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Pagos que faltan</p>
+            <ul className="divide-y divide-slate-100">
+              {pagos.map((p) => (
+                <li key={p.clave} className="py-2 flex items-start gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-slate-900">{p.casa} · {p.huesped}</p>
+                    <p className="text-xs text-slate-600">Falta <span className="font-semibold">{monto(p)}</span>{p.canal ? ` · ${p.canal}` : ""} · llega {cuando(p.entrada)}</p>
+                    <p className="text-[11px] text-slate-400">Último aviso: {hora(p.recibido_en)}. Mandale el link de pago por WhatsApp o por correo.</p>
+                  </div>
+                  <button type="button" disabled={quitando === p.clave} onClick={() => quitar(p.clave)} className="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">Ya pagó</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {avisos.length > 0 && (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Avisos del correo</p>
+            <ul className="divide-y divide-slate-100">
+              {avisos.map((a) => (
+                <li key={a.clave} className="py-2 flex items-start gap-3">
+                  <div className="min-w-0 flex-1">
+                    <p className={`text-xs font-semibold ${a.tipo === "sin_identificar" ? "text-amber-600" : "text-blue-900"}`}>{a.tipo === "sin_identificar" ? "Correo sin identificar" : "Entrada pendiente"}</p>
+                    <p className="text-sm text-slate-900 break-words">{a.asunto}</p>
+                    <p className="text-[11px] text-slate-400">Llegó {hora(a.recibido_en)}. Está en Gmail sin leer.</p>
+                  </div>
+                  <button type="button" disabled={quitando === a.clave} onClick={() => quitar(a.clave)} className="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50">Visto</button>
+                </li>
+              ))}
+            </ul>
+            {sinIdentificar > 0 && <p className="mt-1 text-[11px] text-slate-400">Los correos sin identificar quedan en Gmail con la etiqueta «Zafiro-sin-identificar».</p>}
+          </div>
+        )}
+      </div>
+    </details>
+  );
+}
+
 function EntradasDelDia() {
   const [adminKey, setAdminKey] = useAdminKey();
   const [claveEscrita, setClaveEscrita] = useState("");
@@ -5186,6 +5293,7 @@ function EntradasDelDia() {
     } finally {
       setLeyendoCorreo(false);
       traerRegistros();
+      window.dispatchEvent(new Event("zafiro-correo-leido")); // refresca el bloque «Pendientes»
     }
   };
 
