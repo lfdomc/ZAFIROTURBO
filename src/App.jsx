@@ -808,6 +808,11 @@ function CercaniasCard({ cercanias }) {
   const emoji = { aeropuerto: "✈️", parque: "🌳", playa: "🏖️", hospital_publico: "🏥", hospital_privado: "🏥", restaurante: "🍽️" };
   const dur = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`);
   const dist = (km) => (km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`.replace(".", ","));
+  // A pie (solo playas): mismo cálculo que el bot de Telegram (backend/cercanias.py): distancia por carretera
+  // a 5 km/h, redondeado a 5 min; pasados 2,5 km se dice que queda lejos para ir a pie.
+  const KMH_A_PIE = 5, MAX_KM_A_PIE = 2.5;
+  const minAPie = (km) => (km >= 0 && km <= MAX_KM_A_PIE ? Math.max(5, Math.ceil((km / KMH_A_PIE) * 60 / 5) * 5) : null);
+  const hayPlayas = cats.some((c) => c.id === "playa");
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3">
       {cats.map((c) => (
@@ -823,6 +828,11 @@ function CercaniasCard({ cercanias }) {
                 <span className="shrink-0 text-right tabular-nums">
                   <span className="font-semibold text-slate-900">{dur(it.min)}</span>
                   <span className="text-slate-400"> · {dist(it.km)}</span>
+                  {c.id === "playa" && (
+                    <span className="block text-xs text-slate-500">
+                      🚶 {minAPie(it.km) != null ? `~${dur(minAPie(it.km))} a pie` : "lejos para ir a pie"}
+                    </span>
+                  )}
                 </span>
               </li>
             ))}
@@ -830,6 +840,7 @@ function CercaniasCard({ cercanias }) {
         </div>
       ))}
       <p className="text-[11px] text-slate-400">Tiempo en carro y km por carretera según Google Maps ({cercanias.fecha}), con tráfico típico; pueden variar.</p>
+      {hayPlayas && <p className="text-[11px] text-slate-400">A pie (playas): estimado a {KMH_A_PIE} km/h sobre la distancia por carretera, solo hasta {String(MAX_KM_A_PIE).replace(".", ",")} km; el camino real puede variar.</p>}
     </div>
   );
 }
